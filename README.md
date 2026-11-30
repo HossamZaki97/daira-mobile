@@ -11,7 +11,9 @@ against your Odoo (`config/local.json`), the store build against production
 (`config/prod.json`). A debug build cannot replace the store app on the same
 phone (different signature): uninstall the store app before running locally.
 
-Files kept out of git: `android/key.properties` and the `.jks` upload key, `config/local.json`.
+Signing: the upload key `android/app/daira-upload.jks` and `android/key.properties` are committed on
+purpose (this repository is private). Never print or paste the values in `key.properties`.
+Kept out of git: `config/local.json` (copy `config/local.example.json`).
 
 ## Run locally
 
@@ -24,7 +26,8 @@ Files kept out of git: `android/key.properties` and the `.jks` upload key, `conf
 1. Once: `.\tool\make-keystore.ps1` (back up the key and password).
 2. Raise `version:` in `pubspec.yaml`.
 3. `.\tool\release.ps1` builds `build\app\outputs\bundle\release\app-release.aab`.
-4. Upload to Google Play, then add the build in Odoo (Daira → Settings → App Releases)
+4. Upload to Google Play. iOS builds and App Store Connect go through Fayed (Mac + Xcode).
+5. Add each build in Odoo (Daira → Configuration → App Releases), one record per platform,
    and choose optional or mandatory.
 
 ## Structure
@@ -37,7 +40,7 @@ Files kept out of git: `android/key.properties` and the `.jks` upload key, `conf
 | `lib/core/providers.dart` | Riverpod wiring, session, language/theme, start-up gates |
 | `lib/app` | `DairaApp` and the router (gates → sign-in → app) |
 | `lib/design` | Identity v2 tokens (generated colors), theme, Phosphor `AppIcons`, components |
-| `lib/features` | Screens |
+| `lib/features` | Screens (`auth/` phone-first sign-in and reverse WhatsApp proof, `contacts/` linking members by phone, `circles/payments.dart` WhatsApp reminder) |
 | `lib/l10n` | Arabic/English ARB files and message helpers |
 
 The backend decides at start-up (`GET /app/config`): maintenance, forced or
@@ -61,10 +64,22 @@ Use `context.colors` for color roles, `AppIcons` for icons, `RingLoader` for
 loading (the amber segment orbits the ring), `Skeleton` for lists and
 `MessageView` for empty/blocked states.
 
+## Store images
+
+- App Store: `flutter test test/store --dart-define=STORE_SHOTS=true` (add `--dart-define=STORE_DEVICE=ipad`
+  for iPad), then `python tool/appstore_frames.py` (`--ipad`). Output in `design/store/appstore-screenshots/`
+  (iPhone 1206×2622) and `design/store/ipad-screenshots/` (iPad 13", 2048×2732).
+- Google Play: `python tool/store_frames.py`. Listing texts: `design/store/listing.md`.
+- The app is built for iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`); on iPad it shows a phone-width column.
+
 ## Checks
 
 ```powershell
+flutter pub get
+flutter gen-l10n
 dart format lib test
 flutter analyze
 flutter test
 ```
+
+More context (product, history, open items, rules): `docs/HANDOFF.md` in the backend repository.
