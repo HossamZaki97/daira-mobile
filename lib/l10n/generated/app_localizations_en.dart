@@ -1054,6 +1054,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteForever => 'Delete my account';
 
   @override
+  String get accountDeleted => 'Your account was deleted.';
+
+  @override
   String versionLabel(String version) {
     return 'Version $version';
   }
@@ -2448,7 +2451,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneHidden =>
-      'WhatsApp did not share your phone number, so we could not confirm it. Share it if WhatsApp offers that option, then retry or contact support.';
+      'WhatsApp hid your number because you use a username. Open the Daira chat in WhatsApp and tap the button to share your number. We\'ll continue here automatically.';
 
   @override
   String get phoneInvalid => 'Check the phone number and selected country.';

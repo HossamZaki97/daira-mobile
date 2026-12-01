@@ -138,16 +138,16 @@ class AccountScreen extends ConsumerWidget {
           ]),
           const SizedBox(height: Space.lg),
           Center(child: Text(t.versionLabel(info.versionHeader), style: context.text.bodySmall)),
-          // Out of the way, so it is never tapped instead of «sign out».
+          // Out of the way, so it is never tapped instead of «sign out». Shown to every account,
+          // the review account included (App Store 5.1.1(v): deletion must be reachable in the app).
           const SizedBox(height: Space.xl),
-          if (profile?.isReview != true)
-            Center(
-              child: TextButton(
-                style: TextButton.styleFrom(foregroundColor: context.colors.danger),
-                onPressed: () => showAppSheet<void>(context, builder: (_) => const _DeleteSheet()),
-                child: Text(t.deleteAccount),
-              ),
+          Center(
+            child: TextButton(
+              style: TextButton.styleFrom(foregroundColor: context.colors.danger),
+              onPressed: () => showAppSheet<void>(context, builder: (_) => const _DeleteSheet()),
+              child: Text(t.deleteAccount),
             ),
+          ),
           if (kDebugMode)
             ValueListenableBuilder<String>(
               valueListenable: pushStatus,
@@ -303,9 +303,13 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
       _busy = true;
       _error = null;
     });
+    // Taken now: signing out replaces this screen before the confirmation is shown.
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final done = context.l10n.accountDeleted;
     try {
       await ref.read(accountRepositoryProvider).deleteAccount(_password.text);
       if (mounted) Navigator.pop(context);
+      if (messenger != null) showToastOn(messenger, done, tone: Tone.success);
     } catch (error) {
       if (mounted) setState(() => _error = error);
     } finally {

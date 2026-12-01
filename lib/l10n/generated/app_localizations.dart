@@ -1742,6 +1742,12 @@ abstract class AppLocalizations {
   /// **'Delete my account'**
   String get deleteForever;
 
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accountDeleted;
+
   /// No description provided for @versionLabel.
   ///
   /// In en, this message translates to:
@@ -3971,7 +3977,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneHidden.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp did not share your phone number, so we could not confirm it. Share it if WhatsApp offers that option, then retry or contact support.'**
+  /// **'WhatsApp hid your number because you use a username. Open the Daira chat in WhatsApp and tap the button to share your number. We\'ll continue here automatically.'**
   String get phoneHidden;
 
   /// No description provided for @phoneInvalid.
