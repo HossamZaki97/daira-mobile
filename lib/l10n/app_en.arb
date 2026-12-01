@@ -728,6 +728,7 @@
   "deleteBlocked": "You are still in an active circle. Finish it before deleting your account.",
   "wrongPassword": "The password is not correct.",
   "deleteForever": "Delete my account",
+  "accountDeleted": "Your account was deleted.",
   "versionLabel": "Version {version}",
   "@versionLabel": {
     "placeholders": {
@@ -1750,7 +1751,7 @@
   "phoneEdit": "Edit number",
   "phoneExpired": "Verification expired. Start a new request.",
   "phoneMismatch": "The message came from a different number. Send it from WhatsApp on the number shown.",
-  "phoneHidden": "WhatsApp did not share your phone number, so we could not confirm it. Share it if WhatsApp offers that option, then retry or contact support.",
+  "phoneHidden": "WhatsApp hid your number because you use a username. Open the Daira chat in WhatsApp and tap the button to share your number. We'll continue here automatically.",
   "phoneInvalid": "Check the phone number and selected country.",
   "phoneInUse": "This phone is linked to an account. Sign in or reset your password.",
   "phoneNotRegistered": "No account uses this phone. Check it or create an account.",
