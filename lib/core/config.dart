@@ -77,7 +77,7 @@ class AppConfig {
   const AppConfig(this.baseUrl, {this.allowLocalHttp = false});
 
   factory AppConfig.environment() => const AppConfig(
-    String.fromEnvironment('ODOO_URL', defaultValue: 'http://10.0.2.2:8019'),
+    String.fromEnvironment('ODOO_URL', defaultValue: 'https://daira.rs-sa.com'),
     allowLocalHttp: bool.fromEnvironment('ALLOW_LOCAL_HTTP', defaultValue: !bool.fromEnvironment('dart.vm.product')),
   );
 
