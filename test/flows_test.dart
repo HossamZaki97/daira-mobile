@@ -99,6 +99,32 @@ void main() {
       {'name': 'Sara Ali', 'shares': 1, 'contact_id': 'k1'},
     ]);
   });
+
+  testWidgets('deleting account redirects cleanly to welcome without locking the navigator', (tester) async {
+    final app = await TestHarness.start(
+      tester,
+      signedIn: true,
+      vaultClearDelay: const Duration(milliseconds: 50),
+    );
+    app.go(R.account);
+    await TestHarness.settle(tester);
+
+    await revealText(tester, 'Delete account');
+    await tapText(tester, 'Delete account', last: false);
+    await tester.enterText(find.byType(TextFormField).last, 'secret-123');
+    await tester.tap(find.text('Delete my account').last);
+    // Advance frame-by-frame so GoRouter redirects to /welcome while endSession
+    // is still clearing storage and the sheet is still mounted during transition.
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await TestHarness.settle(tester);
+
+    expect(app.account.deletedPasswords, ['secret-123']);
+    expect(find.text('Your circles, clearly'), findsOneWidget);
+    expect(find.text('Delete my account'), findsNothing);
+    expect(find.text('Your account was deleted.'), findsOneWidget);
+  });
 }
 
 /// Scrolls the page until [text] is built and on screen (lists build lazily).

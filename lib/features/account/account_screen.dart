@@ -299,21 +299,26 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
 
   Future<void> _delete() async {
     if (_busy || !(_form.currentState?.validate() ?? false)) return;
+    FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _error = null;
     });
-    // Taken now: signing out replaces this screen before the confirmation is shown.
+    // Taken now: signing out replaces this screen (and dismisses this sheet) before the confirmation is shown.
     final messenger = ScaffoldMessenger.maybeOf(context);
     final done = context.l10n.accountDeleted;
     try {
       await ref.read(accountRepositoryProvider).deleteAccount(_password.text);
-      if (mounted) Navigator.pop(context);
-      if (messenger != null) showToastOn(messenger, done, tone: Tone.success);
+      if (messenger != null && messenger.mounted) {
+        showToastOn(messenger, done, tone: Tone.success);
+      }
     } catch (error) {
-      if (mounted) setState(() => _error = error);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _error = error;
+          _busy = false;
+        });
+      }
     }
   }
 
@@ -351,7 +356,7 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
           const SizedBox(height: Space.lg),
           AppButton(kind: ButtonKind.danger, label: t.deleteForever, loading: _busy, onPressed: _delete),
           const SizedBox(height: Space.xs),
-          AppButton.text(label: t.cancel, onPressed: () => Navigator.pop(context)),
+          AppButton.text(label: t.cancel, onPressed: _busy ? null : () => Navigator.pop(context)),
         ],
       ),
     );

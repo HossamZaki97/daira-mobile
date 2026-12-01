@@ -15,17 +15,23 @@ import 'package:daira/design/theme.dart';
 import 'package:daira/l10n/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MemoryVault implements SessionVault {
+  MemoryVault({this.clearDelay = Duration.zero});
+  final Duration clearDelay;
   String? value;
   @override
   Future<String?> read() async => value;
   @override
   Future<void> write(String value) async => this.value = value;
   @override
-  Future<void> clear() async => value = null;
+  Future<void> clear() async {
+    if (clearDelay > Duration.zero) await Future<void>.delayed(clearDelay);
+    value = null;
+  }
 }
 
 const testInfo = ClientInfo(platform: 'other', version: '2.0.0', build: 1);
@@ -143,6 +149,10 @@ class FakeAuthRepository implements AuthRepository {
 }
 
 class FakeAccountRepository implements AccountRepository {
+  FakeAccountRepository(this.api);
+  final ApiClient api;
+  final deletedPasswords = <String>[];
+
   HomeData homeData = HomeData.fromJson({
     'actions': [
       {
@@ -167,6 +177,12 @@ class FakeAccountRepository implements AccountRepository {
 
   @override
   Future<Profile> me() async => Profile.fromJson(profileJson);
+
+  @override
+  Future<void> deleteAccount(String password) async {
+    deletedPasswords.add(password);
+    await api.endSession();
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -250,29 +266,37 @@ class FakeNotificationsRepository implements NotificationsRepository {
 
 /// The whole app with fake data, in English, on a phone-sized screen.
 class TestHarness {
-  TestHarness._(this.container, this.api, this.circles, this.auth);
+  TestHarness._(this.container, this.api, this.circles, this.auth, this.account);
 
   final ProviderContainer container;
   final ApiClient api;
   final FakeCirclesRepository circles;
   final FakeAuthRepository auth;
+  final FakeAccountRepository account;
 
   static Future<TestHarness> start(
     WidgetTester tester, {
     bool signedIn = false,
     Circle? circle,
     AppSettings? settings,
+    Duration vaultClearDelay = Duration.zero,
     PhoneAuthRepository Function(ApiClient)? phoneRepository,
   }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'language': 'en', 'theme': 'light'});
+    FlutterSecureStorage.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    final api = ApiClient(const AppConfig('https://daira.example.invalid'), MemoryVault(), testInfo);
+    final api = ApiClient(
+      const AppConfig('https://daira.example.invalid'),
+      MemoryVault(clearDelay: vaultClearDelay),
+      testInfo,
+    );
     if (signedIn) await api.startSession(sessionJson());
     final circles = FakeCirclesRepository(circle ?? circleFixture());
     final auth = FakeAuthRepository(api);
+    final account = FakeAccountRepository(api);
     final container = ProviderContainer(
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
@@ -281,7 +305,7 @@ class TestHarness {
         appRepositoryProvider.overrideWithValue(FakeAppRepository(settings)),
         if (phoneRepository != null) phoneAuthRepositoryProvider.overrideWithValue(phoneRepository(api)),
         authRepositoryProvider.overrideWithValue(auth),
-        accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
+        accountRepositoryProvider.overrideWithValue(account),
         circlesRepositoryProvider.overrideWithValue(circles),
         notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
         contactsRepositoryProvider.overrideWithValue(FakeContactsRepository()),
@@ -305,7 +329,7 @@ class TestHarness {
     // Splash keeps a short minimum time on screen.
     await tester.pump(const Duration(milliseconds: 1600));
     await settle(tester);
-    return TestHarness._(container, api, circles, auth);
+    return TestHarness._(container, api, circles, auth, account);
   }
 
   void go(String location) => container.read(routerProvider).go(location);
