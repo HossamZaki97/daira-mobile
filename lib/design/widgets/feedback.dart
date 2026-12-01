@@ -278,7 +278,11 @@ class SkeletonList extends StatelessWidget {
 /// Short confirmation at the bottom ("Saved", "Copied").
 void showToast(BuildContext context, String message, {Tone tone = Tone.info}) {
   final messenger = ScaffoldMessenger.maybeOf(context);
-  if (messenger == null) return;
+  if (messenger != null) showToastOn(messenger, message, tone: tone);
+}
+
+/// Same, on a messenger taken before the screen goes away (for example after signing out).
+void showToastOn(ScaffoldMessengerState messenger, String message, {Tone tone = Tone.info}) {
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(

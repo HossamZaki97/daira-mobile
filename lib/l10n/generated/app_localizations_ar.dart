@@ -1074,6 +1074,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteForever => 'احذف حسابي';
 
   @override
+  String get accountDeleted => 'تم حذف حسابك.';
+
+  @override
   String versionLabel(String version) {
     return 'الإصدار $version';
   }
@@ -2484,7 +2487,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneHidden =>
-      'واتساب لم يشارك رقم هاتفك، لذلك لم نتمكن من تأكيده. شارك رقمك إن أتاح واتساب ذلك، ثم أعد المحاولة أو تواصل مع الدعم.';
+      'أخفى واتساب رقمك لأنك تستخدم اسم مستخدم. افتح محادثة دايرة في واتساب واضغط زر مشاركة الرقم، وسنكمل هنا تلقائيًا.';
 
   @override
   String get phoneInvalid => 'راجع رقم الهاتف والدولة المختارة.';
