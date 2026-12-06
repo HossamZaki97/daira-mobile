@@ -1,3 +1,4 @@
+import 'package:daira/core/models/account.dart';
 import 'package:daira/core/models/circle.dart';
 import 'package:daira/core/models/money.dart';
 import 'package:daira/design/design.dart';
@@ -57,5 +58,18 @@ void main() {
     await tester.pumpWidget(_host(MyProof(circleId: 'c1', obligation: _obligation(hasProof: true))));
     expect(find.text('صورة التحويل مرفقة'), findsOneWidget);
     expect(find.text('عرض الصورة'), findsOneWidget);
+  });
+
+  test('a plan given by the team survives the saved session', () {
+    final profile = Profile.fromJson({
+      'id': 'p1',
+      'name': 'Mona',
+      'email': 'm@x.y',
+      'plan': {'pro': true, 'expires_at': null, 'platform': 'staff', 'auto_renew': false},
+    });
+    expect(profile.isPro, isTrue);
+    final again = Profile.fromJson(profile.toJson());
+    expect((again.isPro, again.plan?.platform, again.plan?.expiresAt), (true, 'staff', null));
+    expect(Profile.fromJson({'id': 'p2', 'name': 'Sara', 'email': 's@x.y'}).isPro, isFalse);
   });
 }

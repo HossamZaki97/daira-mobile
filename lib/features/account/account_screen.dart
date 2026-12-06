@@ -68,6 +68,7 @@ class AccountScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: Space.sm),
+          if (profile?.plan case final plan? when plan.pro) ...[_ProCard(plan), const SizedBox(height: Space.sm)],
           if (profile?.isReview == true) InlineBanner(title: t.phoneReviewNotice, tone: Tone.info),
           const AccountIdCard(),
           SectionHeader(t.circlesAndLinks),
@@ -397,4 +398,44 @@ Widget _phoneRow(BuildContext context, WidgetRef ref, Profile? profile) {
     // A confirmed number changes only through WhatsApp.
     onTap: verified && !canConfirm ? null : () => context.push(verified ? Routes.changePhone : Routes.attachPhone),
   );
+}
+
+/// «دايرة برو» is on: where it comes from and until when. Buying and managing come with the store products.
+class _ProCard extends StatelessWidget {
+  const _ProCard(this.plan);
+  final Plan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final colors = context.colors;
+    final end = plan.expiresAt;
+    final status = switch (plan.platform) {
+      'staff' => end == null ? t.proGivenNoEnd : t.proGivenUntil(t.date(end)),
+      _ when end == null => t.proActive,
+      _ => plan.autoRenew ? t.proRenews(t.date(end)) : t.proEnds(t.date(end)),
+    };
+    return AppCard(
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: colors.accentContainer, shape: BoxShape.circle),
+            child: Icon(AppIcons.organizer, size: 22, color: colors.primary),
+          ),
+          const SizedBox(width: Space.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.proName, style: context.text.titleSmall),
+                Text(status, style: context.text.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

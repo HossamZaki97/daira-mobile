@@ -4585,6 +4585,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.'**
   String get proofNote;
+
+  /// No description provided for @phoneSameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your current number and it is already confirmed. To change it, enter a new number.'**
+  String get phoneSameNumber;
+
+  /// No description provided for @proName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daira Pro'**
+  String get proName;
+
+  /// No description provided for @proActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get proActive;
+
+  /// No description provided for @proGivenNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Active · a gift from the Daira team'**
+  String get proGivenNoEnd;
+
+  /// No description provided for @proGivenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date} · a gift from the Daira team'**
+  String proGivenUntil(String date);
+
+  /// No description provided for @proRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Active · renews on {date}'**
+  String proRenews(String date);
+
+  /// No description provided for @proEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String proEnds(String date);
 }
 
 class _AppLocalizationsDelegate

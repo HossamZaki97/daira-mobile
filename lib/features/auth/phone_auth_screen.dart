@@ -405,7 +405,8 @@ class _PhoneAuthScreenState extends ConsumerState<PhoneAuthScreen> with WidgetsB
         children: [
           ?steps,
           if (errorText != null) ...[
-            InlineBanner(title: errorText, tone: Tone.danger),
+            // The current, already confirmed number is information, not a failure.
+            InlineBanner(title: errorText, tone: code == 'phone_already_verified' ? Tone.info : Tone.danger),
             const SizedBox(height: Space.md),
           ] else if (_login && notice != null) ...[
             InlineBanner(

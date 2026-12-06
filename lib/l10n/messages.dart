@@ -28,7 +28,7 @@ extension Messages on AppLocalizations {
       'invalid_phone_challenge' || 'phone_challenge_used' => phoneProofInvalid,
       'phone_completed' => phoneAlreadyFinished,
       'phone_required' => phoneAttachBody,
-      'phone_already_verified' => phoneConfirmed,
+      'phone_already_verified' => phoneSameNumber,
       'review_restricted' => phoneReviewRestricted,
       'unavailable' => errorUnavailable,
       'invalid_credentials' => errorCredentials,

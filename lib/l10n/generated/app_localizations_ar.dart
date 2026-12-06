@@ -2832,4 +2832,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get proofNote =>
       'تأكد من المبلغ والتاريخ في حسابك قبل التأكيد. الصور تُحذف بعد 90 يومًا من انتهاء الجمعية.';
+
+  @override
+  String get phoneSameNumber =>
+      'هذا رقمك الحالي وهو مؤكد بالفعل. لتغييره اكتب رقمًا جديدًا.';
+
+  @override
+  String get proName => 'دايرة برو';
+
+  @override
+  String get proActive => 'مفعّلة';
+
+  @override
+  String get proGivenNoEnd => 'مفعّلة · هدية من فريق دايرة';
+
+  @override
+  String proGivenUntil(String date) {
+    return 'مفعّلة حتى $date · هدية من فريق دايرة';
+  }
+
+  @override
+  String proRenews(String date) {
+    return 'مفعّلة · تتجدد في $date';
+  }
+
+  @override
+  String proEnds(String date) {
+    return 'مفعّلة حتى $date';
+  }
 }

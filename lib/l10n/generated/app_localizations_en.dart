@@ -2805,4 +2805,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get proofNote =>
       'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.';
+
+  @override
+  String get phoneSameNumber =>
+      'This is your current number and it is already confirmed. To change it, enter a new number.';
+
+  @override
+  String get proName => 'Daira Pro';
+
+  @override
+  String get proActive => 'Active';
+
+  @override
+  String get proGivenNoEnd => 'Active · a gift from the Daira team';
+
+  @override
+  String proGivenUntil(String date) {
+    return 'Active until $date · a gift from the Daira team';
+  }
+
+  @override
+  String proRenews(String date) {
+    return 'Active · renews on $date';
+  }
+
+  @override
+  String proEnds(String date) {
+    return 'Active until $date';
+  }
 }

@@ -12,6 +12,7 @@ class Profile {
     this.phoneVerified = false,
     this.phoneRequired = false,
     this.isReview = false,
+    this.plan,
   });
   factory Profile.fromJson(Json json) => Profile(
     id: json.str('id'),
@@ -24,6 +25,7 @@ class Profile {
     phoneVerified: json['phone_verified'] == true,
     phoneRequired: json['phone_required'] == true,
     isReview: json['is_review'] == true,
+    plan: json['plan'] is Map ? Plan.fromJson(Json.from(json['plan'] as Map)) : null,
   );
 
   final String id;
@@ -41,6 +43,11 @@ class Profile {
   final bool phoneRequired;
   final bool isReview;
 
+  /// «دايرة برو»: sent when subscriptions are on, or when this account has Pro.
+  final Plan? plan;
+
+  bool get isPro => plan?.pro == true;
+
   Profile requiringPhone() => Profile(
     id: id,
     name: name,
@@ -52,6 +59,7 @@ class Profile {
     phoneVerified: phoneVerified,
     phoneRequired: true,
     isReview: isReview,
+    plan: plan,
   );
 
   Json toJson() => {
@@ -65,6 +73,7 @@ class Profile {
     'phone_verified': phoneVerified,
     'phone_required': phoneRequired,
     'is_review': isReview,
+    if (plan != null) 'plan': plan!.toJson(),
   };
 }
 
@@ -94,4 +103,29 @@ class DeviceSession {
   final String? appVersion;
   final DateTime? lastUsedAt;
   final bool current;
+}
+
+/// The account's «دايرة برو» state, as the server checked it with the store (or the team gave it).
+class Plan {
+  const Plan({required this.pro, this.expiresAt, this.platform, this.autoRenew = false});
+  factory Plan.fromJson(Json json) => Plan(
+    pro: json['pro'] == true,
+    expiresAt: json.date('expires_at'),
+    platform: json.strOrNull('platform'),
+    autoRenew: json['auto_renew'] == true,
+  );
+
+  final bool pro;
+  final DateTime? expiresAt;
+
+  /// android, ios, or staff (given by the Daira team).
+  final String? platform;
+  final bool autoRenew;
+
+  Json toJson() => {
+    'pro': pro,
+    'expires_at': expiresAt?.toUtc().toIso8601String(),
+    'platform': platform,
+    'auto_renew': autoRenew,
+  };
 }
