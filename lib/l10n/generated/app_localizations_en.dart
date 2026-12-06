@@ -2687,4 +2687,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneManualOpen => 'WhatsApp did not open?';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String payTo(String name) {
+    return 'Pay $name';
+  }
+
+  @override
+  String get payoutDetails => 'Receiving money';
+
+  @override
+  String get payoutDetailsOrganizerBody =>
+      'Members see this when they pay you their installment.';
+
+  @override
+  String get payoutDetailsMemberBody =>
+      'The organizer sees this when they hand over your turn.';
+
+  @override
+  String get payoutInstapay => 'InstaPay';
+
+  @override
+  String get payoutWallet => 'Mobile wallet';
+
+  @override
+  String get payoutIban => 'Bank account';
+
+  @override
+  String get payoutOther => 'Other';
+
+  @override
+  String get payoutInstapayHint => 'InstaPay address or number';
+
+  @override
+  String get payoutWalletHint => 'Wallet number';
+
+  @override
+  String get payoutIbanHint => 'IBAN or account number';
+
+  @override
+  String get payoutOtherHint => 'How to pay you';
+
+  @override
+  String get payoutValueInvalid => 'Write 3 to 64 characters.';
+
+  @override
+  String get payoutPrivacy =>
+      'Only people in this circle who pay you can see it.';
+
+  @override
+  String get payoutSaved => 'Saved';
+
+  @override
+  String get payoutRemove => 'Remove my details';
+
+  @override
+  String get payoutRemoved => 'Removed';
+
+  @override
+  String get proofAttach => 'Photo of the transfer';
+
+  @override
+  String get proofAttachBody =>
+      'A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.';
+
+  @override
+  String get proofAttachOptional => 'Attach a photo of the transfer';
+
+  @override
+  String get proofFromGallery => 'Choose from photos';
+
+  @override
+  String get proofFromCamera => 'Take a photo';
+
+  @override
+  String get proofTooLarge =>
+      'This photo is too large. Try a screenshot instead.';
+
+  @override
+  String get proofPickFailed => 'Could not open the photo. Try again.';
+
+  @override
+  String get proofAttached => 'Photo attached';
+
+  @override
+  String get proofAttachedLabel => 'Transfer photo attached';
+
+  @override
+  String get proofView => 'See the photo';
+
+  @override
+  String get proofOptions => 'Photo options';
+
+  @override
+  String get proofChange => 'Change the photo';
+
+  @override
+  String get proofRemove => 'Remove the photo';
+
+  @override
+  String get proofRemoveTitle => 'Remove the photo?';
+
+  @override
+  String get proofRemoveBody => 'The organizer will no longer see it.';
+
+  @override
+  String get proofRemoved => 'Photo removed';
+
+  @override
+  String proofTitle(String name) {
+    return '$name\'s transfer';
+  }
+
+  @override
+  String get proofNote =>
+      'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.';
 }

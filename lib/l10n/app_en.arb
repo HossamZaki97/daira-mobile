@@ -1903,5 +1903,55 @@
   },
   "memberPhoneBody": "Only you see it. It is kept for WhatsApp reminders and linking later.",
   "waSaveAndSend": "Save and open WhatsApp",
-  "phoneManualOpen": "WhatsApp did not open?"
+  "phoneManualOpen": "WhatsApp did not open?",
+  "copy": "Copy",
+  "payTo": "Pay {name}",
+  "@payTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutDetails": "Receiving money",
+  "payoutDetailsOrganizerBody": "Members see this when they pay you their installment.",
+  "payoutDetailsMemberBody": "The organizer sees this when they hand over your turn.",
+  "payoutInstapay": "InstaPay",
+  "payoutWallet": "Mobile wallet",
+  "payoutIban": "Bank account",
+  "payoutOther": "Other",
+  "payoutInstapayHint": "InstaPay address or number",
+  "payoutWalletHint": "Wallet number",
+  "payoutIbanHint": "IBAN or account number",
+  "payoutOtherHint": "How to pay you",
+  "payoutValueInvalid": "Write 3 to 64 characters.",
+  "payoutPrivacy": "Only people in this circle who pay you can see it.",
+  "payoutSaved": "Saved",
+  "payoutRemove": "Remove my details",
+  "payoutRemoved": "Removed",
+  "proofAttach": "Photo of the transfer",
+  "proofAttachBody": "A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.",
+  "proofAttachOptional": "Attach a photo of the transfer",
+  "proofFromGallery": "Choose from photos",
+  "proofFromCamera": "Take a photo",
+  "proofTooLarge": "This photo is too large. Try a screenshot instead.",
+  "proofPickFailed": "Could not open the photo. Try again.",
+  "proofAttached": "Photo attached",
+  "proofAttachedLabel": "Transfer photo attached",
+  "proofView": "See the photo",
+  "proofOptions": "Photo options",
+  "proofChange": "Change the photo",
+  "proofRemove": "Remove the photo",
+  "proofRemoveTitle": "Remove the photo?",
+  "proofRemoveBody": "The organizer will no longer see it.",
+  "proofRemoved": "Photo removed",
+  "proofTitle": "{name}'s transfer",
+  "@proofTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proofNote": "Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends."
 }

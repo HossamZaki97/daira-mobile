@@ -17,9 +17,14 @@ Try on a phone and on a tablet emulator (Android Studio → Device Manager → P
 - Account → Delete account while in an active circle: first the explanation (member / organizer), then «Delete anyway».
 - Tablet landscape: the tabs are a side rail; sheets keep the content width.
 - Account → «Rate Daira» appears only when the store link is set in Odoo for that platform.
-- A completed or cancelled circle (organizer): «Repeat this circle» opens a new draft with the same members.
+- A completed or cancelled circle (organizer): «Repeat this circle» is the first round button; it opens a new draft with the same members (deleted accounts left out).
 
 The app needs the backend from `release/1.4` (local Odoo) for deletion confirmation, repeat and the new fields.
+
+**Build tools (6 Dec):** the project builds with Flutter 3.50: Android Gradle Plugin 9.3.1, Gradle 9.5.0, Kotlin
+Gradle Plugin 2.4.20, google-services 4.4.4 (`android/settings.gradle.kts`, `gradle-wrapper.properties`). Keep
+`android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` until Flutter and the plugins move to
+the new DSL. Older Flutter (3.47) also accepts these versions. iOS builds are not affected.
 
 ## 2. Crash reports on iOS (Fayed)
 

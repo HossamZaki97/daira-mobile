@@ -59,6 +59,7 @@ abstract final class AppIcons {
   static const checkboxOn = IconData(0xe186, fontFamily: 'PhosphorFill'); // check-square
   static const dueDate = IconData(0xe712, fontFamily: 'Phosphor'); // calendar-check
   static const quickDate = IconData(0xe2de, fontFamily: 'Phosphor'); // lightning
+  static const repeat = IconData(0xe3f6, fontFamily: 'Phosphor'); // repeat
 
   // people & links
   static const contacts = IconData(0xe6f8, fontFamily: 'Phosphor'); // address-book
@@ -93,6 +94,7 @@ abstract final class AppIcons {
   static const document = IconData(0xe23a, fontFamily: 'Phosphor'); // file-text
   static const privacy = IconData(0xe40c, fontFamily: 'Phosphor'); // shield-check
   static const settings = IconData(0xe272, fontFamily: 'Phosphor'); // gear-six
+  static const rate = IconData(0xe46a, fontFamily: 'Phosphor'); // star
 
   // direction-aware: wrap in DirectionalIcon so they mirror in Arabic
   static const forward = IconData(0xe13a, fontFamily: 'Phosphor'); // caret-right

@@ -13,7 +13,29 @@ Display name: «دايرة برو» / «Daira Pro». Description (both stores):
 - AR: «جمعيات بلا حد كمنظّم، كشف حساب للجمعية، منظّم مساعد، وتذكيرات أكثر. الأعضاء مجانًا دائمًا.»
 - EN: «Unlimited circles as organizer, circle statements, a co-organizer and more reminders. Members are always free.»
 
-## Before anything (both accounts)
+## Once per store account, or per app?
+
+| Once per store account (covers every app on it) | Per app |
+| --- | --- |
+| Paid Apps agreement, bank, tax, Small Business Program (Apple) | Creating the subscriptions and their prices |
+| Payments profile, bank, tax (Google) | Review screenshot and note for the subscriptions (Apple) |
+| Adding Hossam as Admin | Uploading a build with billing before creating products (Google) |
+| In-App Purchase key (Apple) and the service account (Google) | Giving the service account access to the new app (Google) |
+
+**Only Moustafa (account owner) can do:** accept the Paid Apps agreement (Apple), create the Google payments profile,
+enrol in the Small Business Program. **Everything else** Hossam can do himself once he is Admin.
+
+## Step 1 — Moustafa, today (about 15 minutes)
+
+1. App Store Connect → **Business** → accept the **Paid Apps** agreement; add bank account and tax forms.
+2. App Store Connect → **Users and Access → +** → Hossam's Apple ID, role **Admin**.
+3. Apple Small Business Program: enrol (developer.apple.com/app-store/small-business-program).
+4. Play Console → **Setup → Payments profile**: merchant profile with bank account; tax form (W-8BEN for non-US).
+5. Play Console → **Users and permissions → Invite new user** → Hossam's Gmail, **Admin** (all permissions).
+
+The rest below is for whoever is Admin (Hossam), when the app's subscription screen is ready.
+
+## Before anything (both accounts, done in step 1)
 
 - **App Store Connect → Business:** Paid Apps agreement accepted, bank account and tax forms complete.
 - **App Store Small Business Program:** enrol (15% commission instead of 30%).
@@ -21,6 +43,8 @@ Display name: «دايرة برو» / «Daira Pro». Description (both stores):
 
 ## Google Play Console
 
+0. Google only allows creating products after a build that contains billing (the app with the subscription screen)
+   is uploaded to a test track: upload it to **Internal testing** first.
 1. **Monetize → Products → Subscriptions → Create subscription**
    - Product ID `daira_pro_monthly`, name «Daira Pro». Add a **base plan**: auto-renewing, billing period 1 month.
      Set the price (EGP for Egypt; Play proposes local prices for the other countries — review the Gulf ones).

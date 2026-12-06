@@ -48,7 +48,9 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Scan Daira account QR codes to add circle members.</string>
+	<string>Scan Daira account QR codes to add circle members, and take a photo of a transfer receipt.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo or screenshot of a transfer receipt to show the circle organizer.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connect to your local Daira server.</string>
 	<key>UIApplicationSceneManifest</key>

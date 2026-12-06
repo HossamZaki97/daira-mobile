@@ -127,6 +127,22 @@ class CircleController extends AutoDisposeFamilyAsyncNotifier<Circle, String> {
   );
 
   Future<void> mute(bool muted) => perform('mute:$muted', (repo, key) => repo.mute(arg, muted, key));
+
+  // 1.4: these change no money state, so they are plain requests followed by a reload.
+  Future<void> setPayout(String memberId, {required String kind, required String value}) async {
+    await ref.read(circlesRepositoryProvider).setPayout(arg, memberId, kind: kind, value: value);
+    await reload();
+  }
+
+  Future<void> attachProof(Obligation o, String base64Image) async {
+    await ref.read(circlesRepositoryProvider).attachProof(arg, o.id, base64Image);
+    await reload();
+  }
+
+  Future<void> removeProof(Obligation o) async {
+    await ref.read(circlesRepositoryProvider).removeProof(arg, o.id);
+    await reload();
+  }
 }
 
 final circleProvider = AsyncNotifierProvider.autoDispose.family<CircleController, Circle, String>(CircleController.new);

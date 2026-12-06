@@ -125,7 +125,7 @@ class AccountScreen extends ConsumerWidget {
             NavRow(icon: AppIcons.document, title: t.terms, onTap: () => context.push(Routes.content('terms'))),
             NavRow(icon: AppIcons.privacy, title: t.privacy, onTap: () => context.push(Routes.content('privacy'))),
             if (ref.watch(settingsProvider)?.update.storeUrl case final storeUrl?)
-              NavRow(icon: AppIcons.confirmed, title: t.rateDaira, onTap: () => ReviewPrompt.openStorePage(storeUrl)),
+              NavRow(icon: AppIcons.rate, title: t.rateDaira, onTap: () => ReviewPrompt.openStorePage(storeUrl)),
           ]),
           const SizedBox(height: Space.xl),
           group([

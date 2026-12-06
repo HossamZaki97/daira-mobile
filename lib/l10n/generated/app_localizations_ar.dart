@@ -2718,4 +2718,118 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneManualOpen => 'واتساب لم يفتح؟';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String payTo(String name) {
+    return 'ادفع لـ$name';
+  }
+
+  @override
+  String get payoutDetails => 'بيانات الاستلام';
+
+  @override
+  String get payoutDetailsOrganizerBody => 'يظهر للأعضاء وقت دفع القسط لك.';
+
+  @override
+  String get payoutDetailsMemberBody => 'يظهر للمنظّم وقت تسليمك دورك.';
+
+  @override
+  String get payoutInstapay => 'إنستاباي';
+
+  @override
+  String get payoutWallet => 'محفظة موبايل';
+
+  @override
+  String get payoutIban => 'حساب بنكي';
+
+  @override
+  String get payoutOther => 'أخرى';
+
+  @override
+  String get payoutInstapayHint => 'عنوان أو رقم إنستاباي';
+
+  @override
+  String get payoutWalletHint => 'رقم المحفظة';
+
+  @override
+  String get payoutIbanHint => 'IBAN أو رقم الحساب';
+
+  @override
+  String get payoutOtherHint => 'طريقة الدفع لك';
+
+  @override
+  String get payoutValueInvalid => 'اكتب من 3 إلى 64 حرفًا.';
+
+  @override
+  String get payoutPrivacy => 'لا يراها إلا من يدفع لك في هذه الجمعية.';
+
+  @override
+  String get payoutSaved => 'تم الحفظ';
+
+  @override
+  String get payoutRemove => 'احذف بياناتي';
+
+  @override
+  String get payoutRemoved => 'تم الحذف';
+
+  @override
+  String get proofAttach => 'صورة التحويل';
+
+  @override
+  String get proofAttachBody =>
+      'لقطة شاشة أو صورة الإيصال تساعد المنظّم على تأكيد دفعك. لا يراها إلا أنت والمنظّم.';
+
+  @override
+  String get proofAttachOptional => 'أرفق صورة التحويل';
+
+  @override
+  String get proofFromGallery => 'اختر من الصور';
+
+  @override
+  String get proofFromCamera => 'التقط صورة';
+
+  @override
+  String get proofTooLarge => 'الصورة كبيرة. جرّب لقطة شاشة بدلها.';
+
+  @override
+  String get proofPickFailed => 'تعذّر فتح الصورة. حاول مرة أخرى.';
+
+  @override
+  String get proofAttached => 'تم إرفاق الصورة';
+
+  @override
+  String get proofAttachedLabel => 'صورة التحويل مرفقة';
+
+  @override
+  String get proofView => 'عرض الصورة';
+
+  @override
+  String get proofOptions => 'خيارات الصورة';
+
+  @override
+  String get proofChange => 'غيّر الصورة';
+
+  @override
+  String get proofRemove => 'احذف الصورة';
+
+  @override
+  String get proofRemoveTitle => 'حذف الصورة؟';
+
+  @override
+  String get proofRemoveBody => 'لن يراها المنظّم بعد ذلك.';
+
+  @override
+  String get proofRemoved => 'تم حذف الصورة';
+
+  @override
+  String proofTitle(String name) {
+    return 'تحويل $name';
+  }
+
+  @override
+  String get proofNote =>
+      'تأكد من المبلغ والتاريخ في حسابك قبل التأكيد. الصور تُحذف بعد 90 يومًا من انتهاء الجمعية.';
 }

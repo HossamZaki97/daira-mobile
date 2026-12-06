@@ -12,6 +12,7 @@ import '../auth/phone_widgets.dart';
 import '../common.dart';
 import '../state.dart';
 import '../whatsapp.dart';
+import 'extras.dart' show ProofButton;
 
 /// Runs a circle command: shows the error, or a short confirmation.
 Future<bool> runCircleAction(BuildContext context, Future<void> Function() action, {String? done}) async {
@@ -133,6 +134,7 @@ class _RoundPaymentsState extends ConsumerState<RoundPayments> {
       for (final o in reported)
         organizer
             ? _ReportedRow(
+                circleId: c.id,
                 obligation: o,
                 isMe: o.memberId == c.actorMemberId,
                 shares: c.member(o.memberId)?.shares ?? 1,
@@ -380,6 +382,7 @@ class _StateRow extends StatelessWidget {
 /// A member said «دفعت القسط»: the organizer confirms or says it did not arrive.
 class _ReportedRow extends StatelessWidget {
   const _ReportedRow({
+    required this.circleId,
     required this.obligation,
     required this.isMe,
     this.shares = 1,
@@ -388,6 +391,7 @@ class _ReportedRow extends StatelessWidget {
     required this.onReject,
   });
 
+  final String circleId;
   final Obligation obligation;
   final bool isMe;
   final int shares;
@@ -423,6 +427,7 @@ class _ReportedRow extends StatelessWidget {
               AmountText(o.amount),
             ],
           ),
+          if (o.hasProof) Align(alignment: AlignmentDirectional.centerStart, child: ProofButton(circleId: circleId, obligation: o)),
           const SizedBox(height: Space.sm),
           ButtonPair(
             first: AppButton(
@@ -642,6 +647,7 @@ class _PaymentDetailsSheetState extends ConsumerState<PaymentDetailsSheet> {
         if (o.approvedAt != null) line(AppIcons.clock, t.confirmedAt(relativeTime(t, o.approvedAt!))),
         if (method != null) line(methodIcon(method), methodLabel(t, method)),
         if (o.note != null) line(AppIcons.note, o.note!),
+        if (o.hasProof) Align(alignment: AlignmentDirectional.centerStart, child: ProofButton(circleId: widget.circleId, obligation: o)),
         if (widget.canUndo) ...[
           const SizedBox(height: Space.sm),
           AppButton(

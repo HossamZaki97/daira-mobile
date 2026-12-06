@@ -1,0 +1,61 @@
+import 'package:daira/core/models/circle.dart';
+import 'package:daira/core/models/money.dart';
+import 'package:daira/design/design.dart';
+import 'package:daira/features/circles/extras.dart';
+import 'package:daira/l10n/messages.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Widget _host(Widget child, {Locale locale = const Locale('ar')}) => ProviderScope(
+  child: MaterialApp(
+    theme: DairaTheme.light,
+    locale: locale,
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    home: Scaffold(body: Center(child: child)),
+  ),
+);
+
+Obligation _obligation({bool hasProof = false}) => Obligation.fromJson({
+  'id': 'o1',
+  'member_id': 'm1',
+  'member': 'Sara',
+  'amount_minor': 50000,
+  'state': 'reported',
+  'has_proof': hasProof,
+}, (minor) => Money(minor, currency: 'EGP', decimals: 2));
+
+void main() {
+  testWidgets('payout details read left to right and copy the value', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
+      return null;
+    });
+    await tester.pumpWidget(_host(const PayoutDetails(title: 'ادفع لـMona', kind: 'instapay', value: 'mona@instapay')));
+    final value = tester.widget<Text>(find.text('mona@instapay'));
+    expect(value.textDirection, TextDirection.ltr);
+    expect(find.textContaining('إنستاباي'), findsOneWidget);
+    await tester.tap(find.byType(IconButton));
+    await tester.pump();
+    expect(copied, 'mona@instapay');
+  });
+
+  test('every payout kind has a label in both languages', () async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final t = await AppLocalizations.delegate.load(locale);
+      final labels = {for (final kind in payoutKinds) payoutKindLabel(t, kind)};
+      expect(labels.length, payoutKinds.length);
+    }
+  });
+
+  testWidgets('payer sees «attach» without a photo and «attached» with one', (tester) async {
+    await tester.pumpWidget(_host(MyProof(circleId: 'c1', obligation: _obligation())));
+    expect(find.text('أرفق صورة التحويل'), findsOneWidget);
+    await tester.pumpWidget(_host(MyProof(circleId: 'c1', obligation: _obligation(hasProof: true))));
+    expect(find.text('صورة التحويل مرفقة'), findsOneWidget);
+    expect(find.text('عرض الصورة'), findsOneWidget);
+  });
+}

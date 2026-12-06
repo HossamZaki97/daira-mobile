@@ -4369,6 +4369,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp did not open?'**
   String get phoneManualOpen;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @payTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}'**
+  String payTo(String name);
+
+  /// No description provided for @payoutDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving money'**
+  String get payoutDetails;
+
+  /// No description provided for @payoutDetailsOrganizerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members see this when they pay you their installment.'**
+  String get payoutDetailsOrganizerBody;
+
+  /// No description provided for @payoutDetailsMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer sees this when they hand over your turn.'**
+  String get payoutDetailsMemberBody;
+
+  /// No description provided for @payoutInstapay.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay'**
+  String get payoutInstapay;
+
+  /// No description provided for @payoutWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get payoutWallet;
+
+  /// No description provided for @payoutIban.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get payoutIban;
+
+  /// No description provided for @payoutOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get payoutOther;
+
+  /// No description provided for @payoutInstapayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay address or number'**
+  String get payoutInstapayHint;
+
+  /// No description provided for @payoutWalletHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet number'**
+  String get payoutWalletHint;
+
+  /// No description provided for @payoutIbanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN or account number'**
+  String get payoutIbanHint;
+
+  /// No description provided for @payoutOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay you'**
+  String get payoutOtherHint;
+
+  /// No description provided for @payoutValueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 3 to 64 characters.'**
+  String get payoutValueInvalid;
+
+  /// No description provided for @payoutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in this circle who pay you can see it.'**
+  String get payoutPrivacy;
+
+  /// No description provided for @payoutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get payoutSaved;
+
+  /// No description provided for @payoutRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my details'**
+  String get payoutRemove;
+
+  /// No description provided for @payoutRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get payoutRemoved;
+
+  /// No description provided for @proofAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the transfer'**
+  String get proofAttach;
+
+  /// No description provided for @proofAttachBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.'**
+  String get proofAttachBody;
+
+  /// No description provided for @proofAttachOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a photo of the transfer'**
+  String get proofAttachOptional;
+
+  /// No description provided for @proofFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from photos'**
+  String get proofFromGallery;
+
+  /// No description provided for @proofFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get proofFromCamera;
+
+  /// No description provided for @proofTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large. Try a screenshot instead.'**
+  String get proofTooLarge;
+
+  /// No description provided for @proofPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the photo. Try again.'**
+  String get proofPickFailed;
+
+  /// No description provided for @proofAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached'**
+  String get proofAttached;
+
+  /// No description provided for @proofAttachedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer photo attached'**
+  String get proofAttachedLabel;
+
+  /// No description provided for @proofView.
+  ///
+  /// In en, this message translates to:
+  /// **'See the photo'**
+  String get proofView;
+
+  /// No description provided for @proofOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo options'**
+  String get proofOptions;
+
+  /// No description provided for @proofChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the photo'**
+  String get proofChange;
+
+  /// No description provided for @proofRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo'**
+  String get proofRemove;
+
+  /// No description provided for @proofRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo?'**
+  String get proofRemoveTitle;
+
+  /// No description provided for @proofRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer will no longer see it.'**
+  String get proofRemoveBody;
+
+  /// No description provided for @proofRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get proofRemoved;
+
+  /// No description provided for @proofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s transfer'**
+  String proofTitle(String name);
+
+  /// No description provided for @proofNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.'**
+  String get proofNote;
 }
 
 class _AppLocalizationsDelegate
