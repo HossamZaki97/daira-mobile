@@ -1,11 +1,20 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 import '../core/api/api_exception.dart';
 import '../core/models/circle.dart';
 import 'generated/app_localizations.dart';
 
 export 'generated/app_localizations.dart';
+
+/// Daira's texts plus Flutter's own (Material, Cupertino, widgets) from material_ui.
+/// Use this, not AppLocalizations.localizationsDelegates: the generated list still
+/// points at the old flutter_localizations classes, which material_ui widgets do not read.
+final List<LocalizationsDelegate<Object?>> appLocalizationsDelegates = [
+  AppLocalizations.delegate,
+  ...GlobalMaterialLocalizations.delegates,
+];
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);

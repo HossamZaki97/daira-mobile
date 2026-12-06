@@ -13,7 +13,7 @@ import 'package:daira/core/models/json.dart';
 import 'package:daira/core/providers.dart';
 import 'package:daira/design/theme.dart';
 import 'package:daira/l10n/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -296,7 +296,7 @@ class TestHarness {
             theme: DairaTheme.light,
             locale: ref.watch(localeProvider),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             routerConfig: ref.watch(routerProvider),
           ),
         ),

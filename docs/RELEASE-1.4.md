@@ -26,6 +26,11 @@ Gradle Plugin 2.4.20, google-services 4.4.4 (`android/settings.gradle.kts`, `gra
 `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` until Flutter and the plugins move to
 the new DSL. Older Flutter (3.47) also accepts these versions. iOS builds are not affected.
 
+**Material and Cupertino as packages (6 Dec):** the app imports `package:material_ui/material_ui.dart` (and
+`cupertino_ui`) instead of `package:flutter/material.dart`, as Flutter 3.50 asks. Localizations come from
+`appLocalizationsDelegates` in `lib/l10n/messages.dart`; `lib/l10n/generated/` is left out of `flutter analyze`.
+New screens and tests import `material_ui`. Whoever builds 1.4 (Fayed for iOS) needs Flutter 3.47 or newer.
+
 ## 2. Crash reports on iOS (Fayed)
 
 1. `git pull`, then in `ios/`: `pod install`.

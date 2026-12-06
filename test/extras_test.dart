@@ -4,7 +4,7 @@ import 'package:daira/core/models/money.dart';
 import 'package:daira/design/design.dart';
 import 'package:daira/features/circles/extras.dart';
 import 'package:daira/l10n/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +14,7 @@ Widget _host(Widget child, {Locale locale = const Locale('ar')}) => ProviderScop
     theme: DairaTheme.light,
     locale: locale,
     supportedLocales: AppLocalizations.supportedLocales,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: appLocalizationsDelegates,
     home: Scaffold(body: Center(child: child)),
   ),
 );

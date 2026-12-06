@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cairo type scale. Amounts, dates and counters always use tabular figures so
 /// columns of numbers line up.

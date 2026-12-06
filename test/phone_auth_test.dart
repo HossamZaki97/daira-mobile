@@ -10,7 +10,7 @@ import 'package:daira/core/providers.dart';
 import 'package:daira/features/auth/phone_auth_screen.dart';
 import 'package:daira/design/theme.dart';
 import 'package:daira/l10n/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -456,7 +456,7 @@ void main() {
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               locale: const Locale('ar'),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: DairaTheme.light,
               home: PhoneAuthScreen(key: ValueKey(purpose), purpose: purpose),
@@ -515,7 +515,7 @@ void main() {
             container: container,
             child: MaterialApp(
               locale: Locale(lang),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: dark ? DairaTheme.dark : DairaTheme.light,
               builder: (context, child) => MediaQuery(
