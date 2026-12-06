@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app/router.dart';
+import '../../core/api/api_client.dart' show newCommandId;
 import '../../core/models/circle.dart';
 import '../../core/models/money.dart';
 import '../../core/providers.dart';
+import '../../core/review_prompt.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
 import '../common.dart';
@@ -117,10 +119,23 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
     if (ok) await _run('dispute:${r.number}', () => _controller.disputeReceipt(r.number), done: t.disputeDone);
   }
 
+  /// Organizer: start the same circle again as a draft (same members, amount and schedule).
+  Future<void> _repeat(Circle c) => _run('repeat', () async {
+    final copy = await ref.read(circlesRepositoryProvider).repeat(c.id, newCommandId());
+    refreshLists(ref.invalidate);
+    if (mounted) await context.push(Routes.circle(copy.id));
+  }, done: context.l10n.repeatCircleDone);
+
   Future<void> _receipt(Round r) async {
     final t = context.l10n;
     final ok = await confirmDialog(context, title: t.confirmReceiptTitle, body: t.confirmReceiptBody, confirm: t.actionReceipt);
-    if (ok) await _run('receipt:${r.number}', () => _controller.receipt(r.number), done: t.receiptDone);
+    if (ok) {
+      await _run('receipt:${r.number}', () async {
+        await _controller.receipt(r.number);
+        // A good moment for the store's own rating prompt (never after an error).
+        ReviewPrompt.afterGoodMoment(ref.read(preferencesProvider));
+      }, done: t.receiptDone);
+    }
   }
 
   /// Organizer: record the selected installments in one step (method and note optional).
@@ -179,9 +194,23 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
           children: [
             if (c.status == CircleStatus.suspended)
               _Gap(InlineBanner(title: t.circleSuspendedTitle, body: t.circleSuspendedBody, tone: Tone.danger)),
-            if (c.status == CircleStatus.cancelled) _Gap(InlineBanner(title: t.circleCancelledTitle, tone: Tone.danger)),
+            if (c.status == CircleStatus.cancelled)
+              _Gap(
+                InlineBanner(
+                  title: t.circleCancelledTitle,
+                  tone: Tone.danger,
+                  action: c.isOrganizer ? AppButton.text(label: t.repeatCircle, onPressed: () => _repeat(c)) : null,
+                ),
+              ),
             if (c.status == CircleStatus.completed)
-              _Gap(InlineBanner(title: t.circleCompletedTitle, tone: Tone.success, icon: AppIcons.confirmed)),
+              _Gap(
+                InlineBanner(
+                  title: t.circleCompletedTitle,
+                  tone: Tone.success,
+                  icon: AppIcons.confirmed,
+                  action: c.isOrganizer ? AppButton.text(label: t.repeatCircle, onPressed: () => _repeat(c)) : null,
+                ),
+              ),
             if (c.status == CircleStatus.draft) _DraftCard(c),
             if (_disputable(c) case final last?)
               _Gap(

@@ -1057,6 +1057,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleted => 'Your account was deleted.';
 
   @override
+  String deleteActiveMember(String circles) {
+    return 'You are a member of $circles. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.';
+  }
+
+  @override
+  String deleteActiveOrganizer(String circles) {
+    return 'You organize $circles. Deleting your account cancels these circles and tells every member. They keep the history to look back on.';
+  }
+
+  @override
+  String get deleteConfirmActive => 'Delete anyway';
+
+  @override
+  String get rateDaira => 'Rate Daira';
+
+  @override
+  String get repeatCircle => 'Repeat this circle';
+
+  @override
+  String get repeatCircleDone =>
+      'A new draft with the same members is ready. Check the dates, then start it.';
+
+  @override
+  String ntMemberAccountDeleted(String member) {
+    return '$member deleted their account. Their place in the circle stays and you can record their payments';
+  }
+
+  @override
   String versionLabel(String version) {
     return 'Version $version';
   }

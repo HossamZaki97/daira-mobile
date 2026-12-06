@@ -8,6 +8,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
     // Reads android/app/google-services.json (kept out of git) for push notifications.
     id("com.google.gms.google-services")
+    // Crash reports (release builds only, see lib/core/crash_reports.dart).
+    id("com.google.firebase.crashlytics")
 }
 
 // Inside the Gradle script `java` is the Java extension, so File is imported instead of java.io.File.

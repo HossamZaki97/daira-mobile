@@ -1077,6 +1077,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountDeleted => 'تم حذف حسابك.';
 
   @override
+  String deleteActiveMember(String circles) {
+    return 'أنت عضو في $circles. سيبقى مكانك فيها باسم «حساب محذوف» حتى لا تتأثر الأدوار والأقساط، وسيصل للمنظّم إشعار.';
+  }
+
+  @override
+  String deleteActiveOrganizer(String circles) {
+    return 'أنت منظّم $circles. حذف حسابك يلغي هذه الجمعيات ويصل إشعار لكل الأعضاء، ويبقى سجلها عندهم للاطلاع.';
+  }
+
+  @override
+  String get deleteConfirmActive => 'احذف على أي حال';
+
+  @override
+  String get rateDaira => 'قيّم دايرة';
+
+  @override
+  String get repeatCircle => 'كرّر الجمعية';
+
+  @override
+  String get repeatCircleDone =>
+      'جهّزنا مسودة جديدة بنفس الأعضاء. راجع المواعيد ثم ابدأها.';
+
+  @override
+  String ntMemberAccountDeleted(String member) {
+    return '$member حذف حسابه. مكانه في الجمعية باقٍ ويمكنك تسجيل أقساطه';
+  }
+
+  @override
   String versionLabel(String version) {
     return 'الإصدار $version';
   }

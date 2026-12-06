@@ -72,34 +72,57 @@ class _AppShellState extends ConsumerState<AppShell> {
     final unread = ref.watch(unreadProvider).valueOrNull ?? 0;
     final badge = unread > 99 ? '99+' : '$unread';
     final shell = widget.shell;
+    Widget withBadge(IconData icon) =>
+        Badge(isLabelVisible: unread > 0, label: Text(badge), child: Icon(icon));
+    final tabs = [
+      (AppIcons.home, AppIcons.homeActive, t.tabHome, false),
+      (AppIcons.circles, AppIcons.circlesActive, t.tabCircles, false),
+      (AppIcons.notifications, AppIcons.notificationsActive, t.tabNotifications, true),
+      (AppIcons.account, AppIcons.accountActive, t.tabAccount, false),
+    ];
+    void select(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+    // Tablets in landscape (iPad, large Android): the tabs move to a side rail, so the
+    // content keeps its comfortable width without a stretched bar at the bottom.
+    if (MediaQuery.sizeOf(context).width >= Sizes.railBreakpoint) {
+      return Scaffold(
+        body: Row(
+          children: [
+            SafeArea(
+              child: NavigationRail(
+                selectedIndex: shell.currentIndex,
+                onDestinationSelected: select,
+                labelType: NavigationRailLabelType.all,
+                groupAlignment: -0.9,
+                destinations: [
+                  for (final (icon, active, label, badged) in tabs)
+                    NavigationRailDestination(
+                      icon: badged ? withBadge(icon) : Icon(icon),
+                      selectedIcon: badged ? withBadge(active) : Icon(active),
+                      label: Text(label),
+                    ),
+                ],
+              ),
+            ),
+            VerticalDivider(width: 1, thickness: 1, color: context.colors.line),
+            Expanded(child: shell),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: context.colors.line))),
         child: NavigationBar(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          onDestinationSelected: select,
           destinations: [
-            NavigationDestination(icon: const Icon(AppIcons.home), selectedIcon: const Icon(AppIcons.homeActive), label: t.tabHome),
-            NavigationDestination(
-              icon: const Icon(AppIcons.circles),
-              selectedIcon: const Icon(AppIcons.circlesActive),
-              label: t.tabCircles,
-            ),
-            NavigationDestination(
-              icon: Badge(isLabelVisible: unread > 0, label: Text(badge), child: const Icon(AppIcons.notifications)),
-              selectedIcon: Badge(
-                isLabelVisible: unread > 0,
-                label: Text(badge),
-                child: const Icon(AppIcons.notificationsActive),
+            for (final (icon, active, label, badged) in tabs)
+              NavigationDestination(
+                icon: badged ? withBadge(icon) : Icon(icon),
+                selectedIcon: badged ? withBadge(active) : Icon(active),
+                label: label,
               ),
-              label: t.tabNotifications,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.account),
-              selectedIcon: const Icon(AppIcons.accountActive),
-              label: t.tabAccount,
-            ),
           ],
         ),
       ),

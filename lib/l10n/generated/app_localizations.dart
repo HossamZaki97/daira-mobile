@@ -1748,6 +1748,48 @@ abstract class AppLocalizations {
   /// **'Your account was deleted.'**
   String get accountDeleted;
 
+  /// No description provided for @deleteActiveMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a member of {circles}. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.'**
+  String deleteActiveMember(String circles);
+
+  /// No description provided for @deleteActiveOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'You organize {circles}. Deleting your account cancels these circles and tells every member. They keep the history to look back on.'**
+  String deleteActiveOrganizer(String circles);
+
+  /// No description provided for @deleteConfirmActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete anyway'**
+  String get deleteConfirmActive;
+
+  /// No description provided for @rateDaira.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Daira'**
+  String get rateDaira;
+
+  /// No description provided for @repeatCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this circle'**
+  String get repeatCircle;
+
+  /// No description provided for @repeatCircleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'A new draft with the same members is ready. Check the dates, then start it.'**
+  String get repeatCircleDone;
+
+  /// No description provided for @ntMemberAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{member} deleted their account. Their place in the circle stays and you can record their payments'**
+  String ntMemberAccountDeleted(String member);
+
   /// No description provided for @versionLabel.
   ///
   /// In en, this message translates to:

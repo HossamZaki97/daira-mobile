@@ -729,6 +729,34 @@
   "wrongPassword": "The password is not correct.",
   "deleteForever": "Delete my account",
   "accountDeleted": "Your account was deleted.",
+  "deleteActiveMember": "You are a member of {circles}. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.",
+  "@deleteActiveMember": {
+    "placeholders": {
+      "circles": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteActiveOrganizer": "You organize {circles}. Deleting your account cancels these circles and tells every member. They keep the history to look back on.",
+  "@deleteActiveOrganizer": {
+    "placeholders": {
+      "circles": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConfirmActive": "Delete anyway",
+  "rateDaira": "Rate Daira",
+  "repeatCircle": "Repeat this circle",
+  "repeatCircleDone": "A new draft with the same members is ready. Check the dates, then start it.",
+  "ntMemberAccountDeleted": "{member} deleted their account. Their place in the circle stays and you can record their payments",
+  "@ntMemberAccountDeleted": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
   "versionLabel": "Version {version}",
   "@versionLabel": {
     "placeholders": {

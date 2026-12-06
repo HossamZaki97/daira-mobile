@@ -256,6 +256,8 @@ class Member {
     this.accountName,
     this.linkPending = false,
     this.phone,
+    this.payoutKind,
+    this.payoutValue,
   });
   factory Member.fromJson(Json json) => Member(
     id: json.str('id'),
@@ -272,6 +274,8 @@ class Member {
     accountName: json.strOrNull('account_name'),
     linkPending: json.flag('link_pending'),
     phone: json.strOrNull('phone'),
+    payoutKind: json['payout'] is Map ? (json['payout'] as Map)['kind'] as String? : null,
+    payoutValue: json['payout'] is Map ? (json['payout'] as Map)['value'] as String? : null,
   );
 
   final String id;
@@ -289,6 +293,10 @@ class Member {
 
   /// The account's own name when it differs (organizer only).
   final String? accountName;
+
+  /// Where this member receives money (instapay, wallet, iban, other), when shown to the reader.
+  final String? payoutKind;
+  final String? payoutValue;
 
   /// Organizer: a link request (by account ID) is waiting for the person.
   final bool linkPending;
@@ -374,6 +382,7 @@ class Obligation {
     this.method,
     this.note,
     this.recordedBy,
+    this.hasProof = false,
   });
 
   factory Obligation.fromJson(Json json, Money Function(int) money) => Obligation(
@@ -391,6 +400,7 @@ class Obligation {
     method: PaymentMethod.parse(json.strOrNull('method')),
     note: json.strOrNull('note'),
     recordedBy: json.strOrNull('recorded_by'),
+    hasProof: json.flag('has_proof'),
   );
 
   final String id;
@@ -413,6 +423,9 @@ class Obligation {
 
   /// `member` (reported and confirmed) or `organizer` (recorded directly).
   final String? recordedBy;
+
+  /// The payer attached a photo of the transfer.
+  final bool hasProof;
 
   bool get recordedByOrganizer => recordedBy == 'organizer';
 }

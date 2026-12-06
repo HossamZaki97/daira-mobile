@@ -293,6 +293,7 @@ FeedTone notificationTone(AppNotification n) => switch (n.kind) {
     'link_declined' => (AppIcons.unlink, t.ntLinkDeclined(actor, member)),
     'link_removed' => (AppIcons.unlink, t.ntLinkRemoved(actor, member)),
     'add_phone' => (AppIcons.devices, t.ntAddPhone),
+    'member_account_deleted' => (AppIcons.unlink, t.ntMemberAccountDeleted(member)),
     _ => (AppIcons.notifications, t.ntGeneric),
   };
 }

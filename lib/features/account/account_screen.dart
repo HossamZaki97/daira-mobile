@@ -8,6 +8,7 @@ import '../../core/api/api_exception.dart';
 import '../../core/models/account.dart';
 import '../../core/providers.dart';
 import '../../core/push.dart';
+import '../../core/review_prompt.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
 import '../common.dart';
@@ -123,6 +124,8 @@ class AccountScreen extends ConsumerWidget {
               NavRow(icon: AppIcons.info, title: t.help, onTap: () => context.push(Routes.content('help'))),
             NavRow(icon: AppIcons.document, title: t.terms, onTap: () => context.push(Routes.content('terms'))),
             NavRow(icon: AppIcons.privacy, title: t.privacy, onTap: () => context.push(Routes.content('privacy'))),
+            if (ref.watch(settingsProvider)?.update.storeUrl case final storeUrl?)
+              NavRow(icon: AppIcons.confirmed, title: t.rateDaira, onTap: () => ReviewPrompt.openStorePage(storeUrl)),
           ]),
           const SizedBox(height: Space.xl),
           group([
@@ -291,6 +294,9 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
   bool _busy = false;
   Object? _error;
 
+  /// Set when the server said the person is in an active circle; the next tap deletes anyway.
+  ApiException? _active;
+
   @override
   void dispose() {
     _password.dispose();
@@ -307,9 +313,12 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final done = context.l10n.accountDeleted;
     try {
-      await ref.read(accountRepositoryProvider).deleteAccount(_password.text);
+      await ref.read(accountRepositoryProvider).deleteAccount(_password.text, confirmActive: _active != null);
       if (mounted) Navigator.pop(context);
       if (messenger != null) showToastOn(messenger, done, tone: Tone.success);
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() => error.code == 'active_membership' ? _active = error : _error = error);
     } catch (error) {
       if (mounted) setState(() => _error = error);
     } finally {
@@ -321,13 +330,18 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
   Widget build(BuildContext context) {
     final t = context.l10n;
     final error = _error;
-    final message = error is ApiException && error.code == 'active_membership'
-        ? t.deleteBlocked
-        : error is ApiException && error.code == 'invalid_credentials'
+    final message = error is ApiException && error.code == 'invalid_credentials'
         ? t.wrongPassword
         : error == null
         ? null
         : t.error(error);
+    final active = _active;
+    final circles = (active?.details['circles'] as List?)?.whereType<String>().join('، ') ?? '';
+    final warning = active == null
+        ? null
+        : active.details['role'] == 'organizer'
+        ? t.deleteActiveOrganizer(circles)
+        : t.deleteActiveMember(circles);
     return Form(
       key: _form,
       child: Column(
@@ -338,6 +352,7 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
           const SizedBox(height: Space.xs),
           Text(t.deleteBody, style: context.text.bodyMedium?.copyWith(color: context.colors.textMuted)),
           const SizedBox(height: Space.lg),
+          if (warning != null) ...[InlineBanner(title: warning, tone: Tone.pending), const SizedBox(height: Space.md)],
           if (message != null) ...[InlineBanner(title: message, tone: Tone.danger), const SizedBox(height: Space.md)],
           AppTextField(
             controller: _password,
@@ -349,7 +364,12 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
             validator: (v) => (v ?? '').isEmpty ? t.requiredField : null,
           ),
           const SizedBox(height: Space.lg),
-          AppButton(kind: ButtonKind.danger, label: t.deleteForever, loading: _busy, onPressed: _delete),
+          AppButton(
+            kind: ButtonKind.danger,
+            label: active == null ? t.deleteForever : t.deleteConfirmActive,
+            loading: _busy,
+            onPressed: _delete,
+          ),
           const SizedBox(height: Space.xs),
           AppButton.text(label: t.cancel, onPressed: () => Navigator.pop(context)),
         ],
