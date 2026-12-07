@@ -1,3 +1,4 @@
+import 'package:daira/core/api/client_info.dart';
 import 'package:daira/core/models/account.dart';
 import 'package:daira/core/models/circle.dart';
 import 'package:daira/core/models/money.dart';
@@ -71,5 +72,12 @@ void main() {
     final again = Profile.fromJson(profile.toJson());
     expect((again.isPro, again.plan?.platform, again.plan?.expiresAt), (true, 'staff', null));
     expect(Profile.fromJson({'id': 'p2', 'name': 'Sara', 'email': 's@x.y'}).isPro, isFalse);
+  });
+
+  test('phone names for the connected-devices list are readable and ASCII', () {
+    expect(ClientInfo.iosDeviceName('Version 18.1 (Build 22B83)'), 'iPhone | iOS 18.1');
+    expect(ClientInfo.iosDeviceName('Version 17.6', tablet: true), 'iPad | iOS 17.6');
+    expect(ClientInfo.iosDeviceName('unknown'), 'iPhone');
+    expect(ClientInfo.asciiOnly('Xiaomi  Redmi · Note'), 'Xiaomi  Redmi  Note');
   });
 }

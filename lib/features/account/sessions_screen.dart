@@ -63,7 +63,8 @@ class SessionsScreen extends ConsumerWidget {
                         title: Text(s.device ?? (s.platform == 'ios' ? 'iPhone' : 'Android')),
                         subtitle: Text(
                           [
-                            if (s.appVersion != null) s.appVersion!,
+                            // Isolated left-to-right so «1.4.0 (12)» keeps its order in Arabic.
+                            if (s.appVersion != null) '\u2066${s.appVersion!}\u2069',
                             if (s.lastUsedAt != null) relativeTime(t, s.lastUsedAt!),
                           ].join(' · '),
                         ),

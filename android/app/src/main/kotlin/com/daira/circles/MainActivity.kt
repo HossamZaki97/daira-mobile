@@ -24,13 +24,21 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         // Country of the mobile network (or SIM) to suggest the currency. No permission needed.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "daira/device").setMethodCallHandler { call, result ->
-            if (call.method == "country") {
-                val telephony = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
-                val iso = listOf(telephony?.networkCountryIso, telephony?.simCountryIso)
-                    .firstOrNull { it != null && it.length == 2 }
-                result.success(iso?.uppercase())
-            } else {
-                result.notImplemented()
+            when (call.method) {
+                "country" -> {
+                    val telephony = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+                    val iso = listOf(telephony?.networkCountryIso, telephony?.simCountryIso)
+                        .firstOrNull { it != null && it.length == 2 }
+                    result.success(iso?.uppercase())
+                }
+                // Readable phone name for the connected-devices list. ASCII only (it travels in a header);
+                // the server shows "Xiaomi Redmi Note 9S | Android 12" as "Xiaomi Redmi Note 9S · Android 12".
+                "model" -> {
+                    val brand = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
+                    val model = if (Build.MODEL.startsWith(Build.MANUFACTURER, ignoreCase = true)) Build.MODEL else "$brand ${Build.MODEL}"
+                    result.success("$model | Android ${Build.VERSION.RELEASE}")
+                }
+                else -> result.notImplemented()
             }
         }
     }
