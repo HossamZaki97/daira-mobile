@@ -1981,5 +1981,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "currencySearch": "Search by name or code",
+  "currencyNone": "No currency matches.",
+  "currencySuggested": "Suggested",
+  "currencyAll": "All currencies"
 }

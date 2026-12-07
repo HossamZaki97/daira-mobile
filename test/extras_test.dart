@@ -1,9 +1,11 @@
 import 'package:daira/core/api/client_info.dart';
 import 'package:daira/core/models/account.dart';
+import 'package:daira/core/models/app_settings.dart';
 import 'package:daira/core/models/circle.dart';
 import 'package:daira/core/models/money.dart';
 import 'package:daira/design/design.dart';
 import 'package:daira/features/circles/extras.dart';
+import 'package:daira/features/create/currency_picker.dart';
 import 'package:daira/l10n/messages.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -79,5 +81,24 @@ void main() {
     expect(ClientInfo.iosDeviceName('Version 17.6', tablet: true), 'iPad | iOS 17.6');
     expect(ClientInfo.iosDeviceName('unknown'), 'iPhone');
     expect(ClientInfo.asciiOnly('Xiaomi  Redmi · Note'), 'Xiaomi  Redmi  Note');
+  });
+
+  testWidgets('currency picker: suggested first, every currency reachable, search in Arabic', (tester) async {
+    final currencies = [
+      const Currency(code: 'EGP', decimals: 2, name: 'جنيه مصري', popular: true),
+      const Currency(code: 'SAR', decimals: 2, name: 'ريال سعودي', popular: true),
+      for (var i = 0; i < 40; i++) Currency(code: 'X${i.toString().padLeft(2, '0')}', decimals: 2, name: 'عملة $i'),
+      const Currency(code: 'PKR', decimals: 2, name: 'روبية باكستاني'),
+    ];
+    await tester.pumpWidget(_host(CurrencyPicker(currencies: currencies, selected: 'EGP', suggested: const ['PKR'])));
+    expect(find.text('مقترحة'), findsOneWidget);
+    expect(find.text('روبية باكستاني'), findsOneWidget); // the country's currency is suggested
+    await tester.enterText(find.byType(TextField), 'ريال');
+    await tester.pump();
+    expect(find.text('ريال سعودي'), findsOneWidget);
+    expect(find.text('جنيه مصري'), findsNothing);
+    await tester.enterText(find.byType(TextField), '39');
+    await tester.pump();
+    expect(find.text('عملة 39'), findsOneWidget); // the last of a long list is there
   });
 }

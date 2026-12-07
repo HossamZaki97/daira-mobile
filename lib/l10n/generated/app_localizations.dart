@@ -4627,6 +4627,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active until {date}'**
   String proEnds(String date);
+
+  /// No description provided for @currencySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or code'**
+  String get currencySearch;
+
+  /// No description provided for @currencyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No currency matches.'**
+  String get currencyNone;
+
+  /// No description provided for @currencySuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get currencySuggested;
+
+  /// No description provided for @currencyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All currencies'**
+  String get currencyAll;
 }
 
 class _AppLocalizationsDelegate

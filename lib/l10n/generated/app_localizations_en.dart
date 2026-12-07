@@ -2833,4 +2833,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String proEnds(String date) {
     return 'Active until $date';
   }
+
+  @override
+  String get currencySearch => 'Search by name or code';
+
+  @override
+  String get currencyNone => 'No currency matches.';
+
+  @override
+  String get currencySuggested => 'Suggested';
+
+  @override
+  String get currencyAll => 'All currencies';
 }

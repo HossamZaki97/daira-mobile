@@ -20,9 +20,13 @@ import '../common.dart';
 import '../contacts/link_sheets.dart';
 import '../feed.dart';
 import '../state.dart';
+import 'currency_picker.dart';
 import 'wizard_parts.dart';
 
 const _lastCurrencyKey = 'last_currency';
+
+/// The phone's country when [_lastCurrencyKey] was saved: in a new country its currency is suggested again.
+const _lastCountryKey = 'last_currency_country';
 
 class _MemberDraft {
   _MemberDraft(this.id, {String name = '', this.shares = 1, this.contact}) : name = TextEditingController(text: name);
@@ -131,9 +135,13 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
 
   Currency get _currencyInfo {
     final settings = _settings;
-    // The person's choice > last currency they used > server suggestion (phone country) > default.
-    final last = ref.read(preferencesProvider).getString(_lastCurrencyKey);
-    final remembered = last != null && settings?.currency(last) != null ? last : null;
+    // The person's choice > last currency they used (in the same country) > server suggestion
+    // (phone country) > default. In a new country, its currency wins for the first circle there.
+    final preferences = ref.read(preferencesProvider);
+    final last = preferences.getString(_lastCurrencyKey);
+    final country = ref.read(clientInfoProvider).country;
+    final sameCountry = country.isEmpty || (preferences.getString(_lastCountryKey) ?? country) == country;
+    final remembered = last != null && sameCountry && settings?.currency(last) != null ? last : null;
     final code = _currency ?? remembered ?? settings?.suggestedCurrency ?? 'EGP';
     return settings?.currency(code) ?? Currency(code: code, decimals: 2);
   }
@@ -434,6 +442,7 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
       ref.invalidate(circleProvider(circle.id));
       if (!mounted) return;
       ref.read(preferencesProvider).setString(_lastCurrencyKey, _currencyInfo.code);
+      ref.read(preferencesProvider).setString(_lastCountryKey, ref.read(clientInfoProvider).country);
       showToast(context, activate ? t.circleStarted : t.draftSaved, tone: Tone.success);
       // Editing returns to the draft's page (now refreshed); a new circle opens its page.
       if (_editing) {
@@ -559,7 +568,7 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
   Widget _basics(BuildContext context) {
     final t = context.l10n;
     final settings = ref.watch(settingsProvider);
-    final currencies = settings?.currencies ?? const <Currency>[];
+    final currencies = settings?.pickable ?? const <Currency>[];
     final currency = _currencyInfo;
     return Form(
       key: _basicsForm,
@@ -603,9 +612,12 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
             onChange: currencies.length < 2 || (_draft != null && _draft!.status != CircleStatus.draft)
                 ? null
                 : () async {
-                    final picked = await showAppSheet<String>(
+                    final last = ref.read(preferencesProvider).getString(_lastCurrencyKey);
+                    final picked = await showCurrencyPicker(
                       context,
-                      builder: (_) => _CurrencySheet(currencies: currencies, selected: currency.code),
+                      currencies: currencies,
+                      selected: currency.code,
+                      suggested: [?settings?.suggestedCurrency, ?last],
                     );
                     if (picked != null && mounted) setState(() => _currency = picked);
                   },
@@ -1388,57 +1400,52 @@ class _CurrencyLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
-    final label = currency.symbol.isEmpty || currency.symbol == currency.code
-        ? currency.code
-        : '${currency.code} (${currency.symbol})';
+    final colors = context.colors;
+    final label = currency.name.isNotEmpty
+        ? '${currency.code} · ${currency.name}'
+        : (currency.symbol.isEmpty || currency.symbol == currency.code ? currency.code : '${currency.code} (${currency.symbol})');
+    final text = Text(
+      t.currencyLine(label),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: context.text.bodySmall?.copyWith(color: onChange == null ? colors.textMuted : colors.text),
+    );
+    if (onChange == null) {
+      return Padding(padding: const EdgeInsetsDirectional.only(start: Space.xs, top: Space.xs), child: text);
+    }
+    // A quiet pill: clearly tappable, but lighter than the form's real buttons.
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: Space.xs, top: Space.xxs),
-      child: Row(
-        children: [
-          Flexible(
-            child: Text(
-              t.currencyLine(label),
-              style: context.text.bodySmall?.copyWith(color: context.colors.textMuted),
+      padding: const EdgeInsets.only(top: Space.xs),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Semantics(
+          button: true,
+          label: '${t.currencyLine(label)}. ${t.change}',
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: onChange,
+            borderRadius: BorderRadius.circular(Radii.pill),
+            child: Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(Space.sm, 6, Space.xs, 6),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(Radii.pill),
+                border: Border.all(color: colors.line),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(AppIcons.cash, size: 16, color: colors.textMuted),
+                  const SizedBox(width: Space.xs),
+                  Flexible(child: text),
+                  const SizedBox(width: Space.xxs),
+                  Icon(AppIcons.expand, size: 16, color: colors.primary),
+                ],
+              ),
             ),
           ),
-          if (onChange != null) AppButton.text(label: t.change, onPressed: onChange),
-        ],
-      ),
-    );
-  }
-}
-
-class _CurrencySheet extends StatelessWidget {
-  const _CurrencySheet({required this.currencies, required this.selected});
-  final List<Currency> currencies;
-  final String selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.l10n;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(t.currency, style: context.text.titleLarge),
-        const SizedBox(height: Space.xs),
-        Text(t.currencyRare, style: context.text.bodyMedium?.copyWith(color: context.colors.textMuted)),
-        const SizedBox(height: Space.sm),
-        Flexible(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              for (final c in currencies)
-                ListTile(
-                  title: Text(c.code, textDirection: TextDirection.ltr),
-                  subtitle: c.symbol.isEmpty ? null : Text(c.symbol, textDirection: TextDirection.ltr),
-                  trailing: c.code == selected ? Icon(AppIcons.check, color: context.colors.primary) : null,
-                  onTap: () => Navigator.pop(context, c.code),
-                ),
-            ],
-          ),
         ),
-      ],
+      ),
     );
   }
 }

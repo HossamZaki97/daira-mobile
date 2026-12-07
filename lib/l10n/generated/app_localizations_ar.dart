@@ -2860,4 +2860,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String proEnds(String date) {
     return 'مفعّلة حتى $date';
   }
+
+  @override
+  String get currencySearch => 'ابحث بالاسم أو الرمز';
+
+  @override
+  String get currencyNone => 'لا توجد عملة بهذا الاسم.';
+
+  @override
+  String get currencySuggested => 'مقترحة';
+
+  @override
+  String get currencyAll => 'كل العملات';
 }

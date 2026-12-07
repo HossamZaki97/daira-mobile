@@ -753,5 +753,9 @@
   "proGivenNoEnd": "مفعّلة · هدية من فريق دايرة",
   "proGivenUntil": "مفعّلة حتى {date} · هدية من فريق دايرة",
   "proRenews": "مفعّلة · تتجدد في {date}",
-  "proEnds": "مفعّلة حتى {date}"
+  "proEnds": "مفعّلة حتى {date}",
+  "currencySearch": "ابحث بالاسم أو الرمز",
+  "currencyNone": "لا توجد عملة بهذا الاسم.",
+  "currencySuggested": "مقترحة",
+  "currencyAll": "كل العملات"
 }

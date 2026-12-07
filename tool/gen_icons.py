@@ -21,7 +21,7 @@ ICONS = {
     '// actions': None,
     'add': ('plus', False), 'remove': ('minus', False), 'close': ('x', False), 'check': ('check', False),
     'edit': ('pencil-simple', False), 'delete': ('trash', False), 'share': ('share-network', False),
-    'copy': ('copy-simple', False), 'more': ('dots-three', False), 'refresh': ('arrows-clockwise', False),
+    'copy': ('copy-simple', False), 'search': ('magnifying-glass', False), 'more': ('dots-three', False), 'refresh': ('arrows-clockwise', False),
     'drag': ('dots-six-vertical', False), 'invite': ('user-plus', False), 'ticket': ('ticket', False),
     'signOut': ('sign-out', False), 'send': ('paper-plane-tilt', False),
     '// money & circle': None,

@@ -24,6 +24,7 @@ abstract final class AppIcons {
   static const delete = IconData(0xe4a6, fontFamily: 'Phosphor'); // trash
   static const share = IconData(0xe408, fontFamily: 'Phosphor'); // share-network
   static const copy = IconData(0xe1cc, fontFamily: 'Phosphor'); // copy-simple
+  static const search = IconData(0xe30c, fontFamily: 'Phosphor'); // magnifying-glass
   static const more = IconData(0xe1fe, fontFamily: 'Phosphor'); // dots-three
   static const refresh = IconData(0xe094, fontFamily: 'Phosphor'); // arrows-clockwise
   static const drag = IconData(0xeae2, fontFamily: 'Phosphor'); // dots-six-vertical
