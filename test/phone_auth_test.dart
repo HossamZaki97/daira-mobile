@@ -99,8 +99,9 @@ class FakePhone extends PhoneAuthRepository {
   }
 }
 
-AppSettings phoneSettings({bool whatsapp = true}) => AppSettings.fromJson({
+AppSettings phoneSettings({bool whatsapp = true, bool emailLogin = false}) => AppSettings.fromJson({
   'phone_auth': {'enabled': true, 'verification_available': whatsapp},
+  'features': {'email_login': emailLogin},
   'content': ['terms', 'privacy'],
 });
 
@@ -202,11 +203,18 @@ void main() {
     expect(Profile.fromJson(profile.toJson()).phoneRequired, isTrue);
   });
 
-  testWidgets('main login uses phone and exposes email as an alternative', (tester) async {
+  testWidgets('main login is the phone; email sign-in only when Odoo turns it on', (tester) async {
     final app = await TestHarness.start(tester, settings: phoneSettings(), phoneRepository: FakePhone.new);
     app.go(Routes.signIn);
     await TestHarness.settle(tester);
     expect(find.text('Phone number'), findsOneWidget);
+    expect(find.text('Sign in with email'), findsNothing);
+  });
+
+  testWidgets('email sign-in comes back when Odoo turns it on', (tester) async {
+    final app = await TestHarness.start(tester, settings: phoneSettings(emailLogin: true), phoneRepository: FakePhone.new);
+    app.go(Routes.signIn);
+    await TestHarness.settle(tester);
     expect(find.text('Sign in with email'), findsOneWidget);
     await tapText(tester, 'Sign in with email');
     expect(find.text('Email'), findsOneWidget);

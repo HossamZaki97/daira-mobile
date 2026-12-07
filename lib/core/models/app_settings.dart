@@ -116,19 +116,30 @@ class UpdateInfo {
 }
 
 class Features {
-  const Features({this.invitations = true, this.importHistory = true, this.multiShares = true, this.turnOrder = true});
+  const Features({
+    this.invitations = true,
+    this.importHistory = true,
+    this.multiShares = true,
+    this.turnOrder = true,
+    this.emailLogin = false,
+  });
 
   factory Features.fromJson(Json json) => Features(
     invitations: json['invitations'] != false,
     importHistory: json['import_history'] != false,
     multiShares: json['multi_shares'] != false,
     turnOrder: json['turn_order'] != false,
+    emailLogin: json['email_login'] == true,
   );
 
   final bool invitations;
   final bool importHistory;
   final bool multiShares;
   final bool turnOrder;
+
+  /// «Sign in with email». Off by default: the phone number is the way in. The email screens stay
+  /// in the app, so turning this on in Odoo brings them back without an update.
+  final bool emailLogin;
 }
 
 class Currency {

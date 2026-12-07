@@ -326,18 +326,23 @@ class _PhoneAuthScreenState extends ConsumerState<PhoneAuthScreen> with WidgetsB
     );
   }
 
+  /// Email sign-in is switched in Odoo (Settings → «Email sign-in in the app»); off by default.
+  bool get _emailLogin => ref.watch(settingsProvider)?.features.emailLogin == true;
+
   /// The quiet links under the main button, at most two per screen.
   List<Widget> _links(AppLocalizations t) => switch (widget.purpose) {
     null => [
       AppButton.text(label: t.noAccountCreate, onPressed: () => context.go(Routes.signUp)),
-      const SizedBox(height: Space.lg),
-      _OrDivider(label: t.phoneOr),
-      const SizedBox(height: Space.sm),
-      AppButton.secondary(
-        label: t.phoneEmailLogin,
-        icon: AppIcons.email,
-        onPressed: () => context.push(Routes.emailSignIn),
-      ),
+      if (_emailLogin) ...[
+        const SizedBox(height: Space.lg),
+        _OrDivider(label: t.phoneOr),
+        const SizedBox(height: Space.sm),
+        AppButton.secondary(
+          label: t.phoneEmailLogin,
+          icon: AppIcons.email,
+          onPressed: () => context.push(Routes.emailSignIn),
+        ),
+      ],
     ],
     PhonePurpose.signup => [
       Text(t.signUpTerms, textAlign: TextAlign.center, style: context.text.bodySmall),
@@ -345,7 +350,7 @@ class _PhoneAuthScreenState extends ConsumerState<PhoneAuthScreen> with WidgetsB
       AppButton.text(label: t.haveAccountSignIn, onPressed: () => context.go(Routes.signIn)),
     ],
     PhonePurpose.reset => [
-      AppButton.text(label: t.phoneEmailRecovery, onPressed: () => context.push(Routes.emailForgot)),
+      if (_emailLogin) AppButton.text(label: t.phoneEmailRecovery, onPressed: () => context.push(Routes.emailForgot)),
     ],
     PhonePurpose.attach || PhonePurpose.change => const [],
   };
