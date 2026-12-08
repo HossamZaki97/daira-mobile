@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/config.dart';
+import '../core/pro_store.dart';
 import '../core/providers.dart';
 import '../core/push.dart';
 import '../design/design.dart';
@@ -49,6 +50,13 @@ class _AppShellState extends ConsumerState<AppShell> {
       },
     );
     _push.start();
+    _startStore(ref.read(sessionProvider)?.profile.plan?.enabled == true);
+  }
+
+  /// «دايرة برو»: listen to the store while subscriptions apply to the account, so purchases that
+  /// finish later (pending payment, app closed mid-purchase) still reach Odoo.
+  void _startStore(bool enabled) {
+    if (enabled) ref.read(proStoreProvider).start();
   }
 
   @override
@@ -68,6 +76,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   Widget build(BuildContext context) {
     ref.listen(pendingLinkProvider, (_, next) => _openLink(next));
     ref.listen(localeProvider, (_, _) => _push.languageChanged());
+    ref.listen(sessionProvider.select((s) => s?.profile.plan?.enabled == true), (_, enabled) => _startStore(enabled));
     final t = context.l10n;
     final unread = ref.watch(unreadProvider).valueOrNull ?? 0;
     final badge = unread > 99 ? '99+' : '$unread';

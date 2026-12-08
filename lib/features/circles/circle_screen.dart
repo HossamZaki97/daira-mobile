@@ -5,12 +5,14 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app/router.dart';
 import '../../core/api/api_client.dart' show newCommandId;
+import '../../core/api/api_exception.dart';
 import '../../core/models/circle.dart';
 import '../../core/models/money.dart';
 import '../../core/providers.dart';
 import '../../core/review_prompt.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
+import '../account/pro_sheet.dart';
 import '../common.dart';
 import '../state.dart';
 import 'extras.dart';
@@ -671,16 +673,31 @@ class _DraftCard extends ConsumerStatefulWidget {
 class _DraftCardState extends ConsumerState<_DraftCard> {
   bool _busy = false;
 
-  Future<void> _activate() async {
+  Future<void> _activate({bool confirmed = false}) async {
     final t = context.l10n;
-    final ok = await confirmDialog(context, title: t.startCircleTitle, body: t.startCircleBody, confirm: t.startCircle);
-    if (!ok || !mounted) return;
+    if (!confirmed) {
+      final ok = await confirmDialog(context, title: t.startCircleTitle, body: t.startCircleBody, confirm: t.startCircle);
+      if (!ok || !mounted) return;
+    }
     setState(() => _busy = true);
     try {
       await ref.read(circleProvider(widget.circle.id).notifier).activate(widget.circle.version);
       if (mounted) showToast(context, t.circleStarted, tone: Tone.success);
     } catch (error) {
-      if (mounted) showError(context, error);
+      if (!mounted) return;
+      if (error is ApiException && error.code == 'plan_limit') {
+        // Over the free limit: offer «دايرة برو», then start the circle once it is on.
+        setState(() => _busy = false);
+        final started = await offerProForLimit(context, ref, error);
+        if (!mounted) return;
+        if (started == true) {
+          await _activate(confirmed: true);
+        } else if (started == null) {
+          showError(context, error);
+        }
+        return;
+      }
+      showError(context, error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

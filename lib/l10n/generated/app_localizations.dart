@@ -4651,6 +4651,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All currencies'**
   String get currencyAll;
+
+  /// No description provided for @proTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited active circles for organizers'**
+  String get proTagline;
+
+  /// No description provided for @proLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You organize 1 active circle, the free limit. Your current circles carry on as usual.} other{You organize {count} active circles, the free limit. Your current circles carry on as usual.}}'**
+  String proLimitReached(int count);
+
+  /// No description provided for @proBenefitUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Start as many active circles as you need'**
+  String get proBenefitUnlimited;
+
+  /// No description provided for @proBenefitMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members never pay anything'**
+  String get proBenefitMembers;
+
+  /// No description provided for @proBenefitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording payments, reminders and payment proof stay free for everyone'**
+  String get proBenefitFree;
+
+  /// No description provided for @proYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get proYearly;
+
+  /// No description provided for @proMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get proMonthly;
+
+  /// No description provided for @proPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / year'**
+  String proPerYear(String price);
+
+  /// No description provided for @proPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String proPerMonth(String price);
+
+  /// No description provided for @proTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day free} other{{days} days free}}'**
+  String proTrialDays(int days);
+
+  /// No description provided for @proStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get proStartTrial;
+
+  /// No description provided for @proSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get proSubscribe;
+
+  /// No description provided for @proTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Free for 1 day, then {price}. Cancel before it ends and you pay nothing.} other{Free for {days} days, then {price}. Cancel before it ends and you pay nothing.}}'**
+  String proTrialNote(int days, String price);
+
+  /// No description provided for @proRenewalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription renews automatically at the same price until you cancel. Cancel any time in {store}, at least 24 hours before it renews.'**
+  String proRenewalNote(String store);
+
+  /// No description provided for @proRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get proRestore;
+
+  /// No description provided for @proNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription was found for the store account on this phone.'**
+  String get proNothingToRestore;
+
+  /// No description provided for @proActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Daira Pro is on. Thank you!'**
+  String get proActivated;
+
+  /// No description provided for @proPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is still processing the payment. Daira Pro starts as soon as it completes.'**
+  String get proPending;
+
+  /// No description provided for @proStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn\'t available right now. Try again shortly.'**
+  String get proStoreUnavailable;
+
+  /// No description provided for @proCheckUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase couldn\'t be confirmed right now. It completes on its own, or tap «Restore purchases» later.'**
+  String get proCheckUnavailable;
+
+  /// No description provided for @proManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get proManage;
+
+  /// No description provided for @proLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the free limit of active circles.'**
+  String get proLimitError;
+
+  /// No description provided for @proPurchaseInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription belongs to another Daira account.'**
+  String get proPurchaseInUse;
+
+  /// No description provided for @proPurchaseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The store didn\'t confirm this subscription.'**
+  String get proPurchaseInvalid;
 }
 
 class _AppLocalizationsDelegate

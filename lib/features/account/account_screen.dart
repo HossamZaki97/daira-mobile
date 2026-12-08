@@ -15,6 +15,7 @@ import '../common.dart';
 import '../contacts/link_sheets.dart';
 import '../state.dart';
 import '../settings/preference_controls.dart';
+import 'pro_sheet.dart';
 
 /// Profile, preferences, security, help, sign out.
 class AccountScreen extends ConsumerWidget {
@@ -68,7 +69,7 @@ class AccountScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: Space.sm),
-          if (profile?.plan case final plan? when plan.pro) ...[_ProCard(plan), const SizedBox(height: Space.sm)],
+          if (profile?.plan case final plan? when plan.pro || plan.enabled) ...[_ProCard(plan), const SizedBox(height: Space.sm)],
           if (profile?.isReview == true) InlineBanner(title: t.phoneReviewNotice, tone: Tone.info),
           const AccountIdCard(),
           SectionHeader(t.circlesAndLinks),
@@ -400,22 +401,25 @@ Widget _phoneRow(BuildContext context, WidgetRef ref, Profile? profile) {
   );
 }
 
-/// «دايرة برو» is on: where it comes from and until when. Buying and managing come with the store products.
-class _ProCard extends StatelessWidget {
+/// «دايرة برو»: on (where it comes from, until when, manage in the store), or offered when
+/// subscriptions apply to the account (one quiet card that opens the paywall).
+class _ProCard extends ConsumerWidget {
   const _ProCard(this.plan);
   final Plan plan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.l10n;
     final colors = context.colors;
     final end = plan.expiresAt;
     final status = switch (plan.platform) {
+      _ when !plan.pro => t.proTagline,
       'staff' => end == null ? t.proGivenNoEnd : t.proGivenUntil(t.date(end)),
       _ when end == null => t.proActive,
       _ => plan.autoRenew ? t.proRenews(t.date(end)) : t.proEnds(t.date(end)),
     };
     return AppCard(
+      onTap: plan.pro ? null : () => showProSheet(context, ref),
       child: Row(
         children: [
           Container(
@@ -434,6 +438,10 @@ class _ProCard extends StatelessWidget {
               ],
             ),
           ),
+          if (plan.pro && plan.fromStore)
+            AppButton.text(label: t.proManage, onPressed: () => openManageSubscription(plan))
+          else if (!plan.pro)
+            DirectionalIcon(AppIcons.forward, size: 18, color: colors.textDisabled),
         ],
       ),
     );

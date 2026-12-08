@@ -2845,4 +2845,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currencyAll => 'All currencies';
+
+  @override
+  String get proTagline => 'Unlimited active circles for organizers';
+
+  @override
+  String proLimitReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You organize $count active circles, the free limit. Your current circles carry on as usual.',
+      one:
+          'You organize 1 active circle, the free limit. Your current circles carry on as usual.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proBenefitUnlimited => 'Start as many active circles as you need';
+
+  @override
+  String get proBenefitMembers => 'Members never pay anything';
+
+  @override
+  String get proBenefitFree =>
+      'Recording payments, reminders and payment proof stay free for everyone';
+
+  @override
+  String get proYearly => 'Yearly';
+
+  @override
+  String get proMonthly => 'Monthly';
+
+  @override
+  String proPerYear(String price) {
+    return '$price / year';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String proTrialDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free',
+      one: '1 day free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proStartTrial => 'Start free trial';
+
+  @override
+  String get proSubscribe => 'Subscribe';
+
+  @override
+  String proTrialNote(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Free for $days days, then $price. Cancel before it ends and you pay nothing.',
+      one:
+          'Free for 1 day, then $price. Cancel before it ends and you pay nothing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proRenewalNote(String store) {
+    return 'The subscription renews automatically at the same price until you cancel. Cancel any time in $store, at least 24 hours before it renews.';
+  }
+
+  @override
+  String get proRestore => 'Restore purchases';
+
+  @override
+  String get proNothingToRestore =>
+      'No active subscription was found for the store account on this phone.';
+
+  @override
+  String get proActivated => 'Daira Pro is on. Thank you!';
+
+  @override
+  String get proPending =>
+      'The store is still processing the payment. Daira Pro starts as soon as it completes.';
+
+  @override
+  String get proStoreUnavailable =>
+      'The store isn\'t available right now. Try again shortly.';
+
+  @override
+  String get proCheckUnavailable =>
+      'The purchase couldn\'t be confirmed right now. It completes on its own, or tap «Restore purchases» later.';
+
+  @override
+  String get proManage => 'Manage';
+
+  @override
+  String get proLimitError =>
+      'You\'ve reached the free limit of active circles.';
+
+  @override
+  String get proPurchaseInUse =>
+      'This subscription belongs to another Daira account.';
+
+  @override
+  String get proPurchaseInvalid =>
+      'The store didn\'t confirm this subscription.';
 }

@@ -2872,4 +2872,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get currencyAll => 'كل العملات';
+
+  @override
+  String get proTagline => 'جمعيات نشطة بلا حدود لمن ينظّم';
+
+  @override
+  String proLimitReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'تنظّم $count جمعية نشطة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      few:
+          'تنظّم $count جمعيات نشطة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      two:
+          'تنظّم جمعيتين نشطتين، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      one:
+          'تنظّم جمعية نشطة واحدة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proBenefitUnlimited => 'ابدأ جمعيات نشطة بقدر ما تحتاج';
+
+  @override
+  String get proBenefitMembers => 'الأعضاء لا يدفعون شيئًا، أبدًا';
+
+  @override
+  String get proBenefitFree =>
+      'تسجيل الدفعات والتذكيرات وإثبات الدفع تبقى مجانية للجميع';
+
+  @override
+  String get proYearly => 'سنوي';
+
+  @override
+  String get proMonthly => 'شهري';
+
+  @override
+  String proPerYear(String price) {
+    return '$price / سنة';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price / شهر';
+  }
+
+  @override
+  String proTrialDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يومًا مجانًا',
+      few: '$days أيام مجانًا',
+      two: 'يومان مجانًا',
+      one: 'يوم مجانًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proStartTrial => 'ابدأ التجربة المجانية';
+
+  @override
+  String get proSubscribe => 'اشترك';
+
+  @override
+  String proTrialNote(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'التجربة المجانية $days يومًا، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      few:
+          'التجربة المجانية $days أيام، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      two:
+          'التجربة المجانية يومان، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      one:
+          'التجربة المجانية يوم واحد، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proRenewalNote(String store) {
+    return 'يتجدد الاشتراك تلقائيًا بنفس السعر حتى تلغيه. يمكنك الإلغاء في أي وقت من $store قبل موعد التجديد بـ 24 ساعة على الأقل.';
+  }
+
+  @override
+  String get proRestore => 'استرجاع المشتريات';
+
+  @override
+  String get proNothingToRestore =>
+      'لا يوجد اشتراك نشط في حساب المتجر على هذا الهاتف.';
+
+  @override
+  String get proActivated => 'دايرة برو مفعّلة. شكرًا لك!';
+
+  @override
+  String get proPending =>
+      'الدفع قيد المراجعة لدى المتجر. ستُفعَّل دايرة برو فور اكتماله.';
+
+  @override
+  String get proStoreUnavailable =>
+      'المتجر غير متاح الآن. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get proCheckUnavailable =>
+      'تعذّر تأكيد الشراء الآن. سيكتمل تلقائيًا، أو اضغط «استرجاع المشتريات» لاحقًا.';
+
+  @override
+  String get proManage => 'إدارة';
+
+  @override
+  String get proLimitError => 'وصلت إلى حد الجمعيات النشطة في النسخة المجانية.';
+
+  @override
+  String get proPurchaseInUse => 'هذا الاشتراك مرتبط بحساب دايرة آخر.';
+
+  @override
+  String get proPurchaseInvalid => 'لم يؤكد المتجر هذا الاشتراك.';
 }

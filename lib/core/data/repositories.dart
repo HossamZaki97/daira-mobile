@@ -103,6 +103,18 @@ class AccountRepository {
 
   Future<void> forgetDevice(String id) => _api.delete('/me/devices/$id');
 
+  /// After a store purchase or «Restore purchases»: Odoo checks it with the store, then the profile
+  /// is reloaded so every screen sees Pro. [storeRef] is the purchase token (Google Play) or the
+  /// transaction id (App Store).
+  Future<Profile> registerPurchase({required String platform, required String productId, required String storeRef}) async {
+    await _api.post('/me/subscriptions', body: {
+      'platform': platform,
+      'product_id': productId,
+      if (platform == 'ios') 'transaction_id': storeRef else 'purchase_token': storeRef,
+    });
+    return me();
+  }
+
   Future<HomeData> home() async => HomeData.fromJson(await _api.get('/home'));
 }
 

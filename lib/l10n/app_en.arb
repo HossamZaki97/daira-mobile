@@ -1985,5 +1985,74 @@
   "currencySearch": "Search by name or code",
   "currencyNone": "No currency matches.",
   "currencySuggested": "Suggested",
-  "currencyAll": "All currencies"
+  "currencyAll": "All currencies",
+  "proTagline": "Unlimited active circles for organizers",
+  "proLimitReached": "{count, plural, =1{You organize 1 active circle, the free limit. Your current circles carry on as usual.} other{You organize {count} active circles, the free limit. Your current circles carry on as usual.}}",
+  "@proLimitReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proBenefitUnlimited": "Start as many active circles as you need",
+  "proBenefitMembers": "Members never pay anything",
+  "proBenefitFree": "Recording payments, reminders and payment proof stay free for everyone",
+  "proYearly": "Yearly",
+  "proMonthly": "Monthly",
+  "proPerYear": "{price} / year",
+  "@proPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proPerMonth": "{price} / month",
+  "@proPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proTrialDays": "{days, plural, =1{1 day free} other{{days} days free}}",
+  "@proTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "proStartTrial": "Start free trial",
+  "proSubscribe": "Subscribe",
+  "proTrialNote": "{days, plural, =1{Free for 1 day, then {price}. Cancel before it ends and you pay nothing.} other{Free for {days} days, then {price}. Cancel before it ends and you pay nothing.}}",
+  "@proTrialNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proRenewalNote": "The subscription renews automatically at the same price until you cancel. Cancel any time in {store}, at least 24 hours before it renews.",
+  "@proRenewalNote": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "proRestore": "Restore purchases",
+  "proNothingToRestore": "No active subscription was found for the store account on this phone.",
+  "proActivated": "Daira Pro is on. Thank you!",
+  "proPending": "The store is still processing the payment. Daira Pro starts as soon as it completes.",
+  "proStoreUnavailable": "The store isn't available right now. Try again shortly.",
+  "proCheckUnavailable": "The purchase couldn't be confirmed right now. It completes on its own, or tap «Restore purchases» later.",
+  "proManage": "Manage",
+  "proLimitError": "You've reached the free limit of active circles.",
+  "proPurchaseInUse": "This subscription belongs to another Daira account.",
+  "proPurchaseInvalid": "The store didn't confirm this subscription."
 }

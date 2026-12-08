@@ -17,6 +17,7 @@ import '../../core/providers.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
 import '../common.dart';
+import '../account/pro_sheet.dart';
 import '../contacts/link_sheets.dart';
 import '../feed.dart';
 import '../state.dart';
@@ -411,10 +412,10 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
     'activate': activate,
   };
 
-  Future<void> _save({required bool activate}) async {
+  Future<void> _save({required bool activate, bool confirmed = false}) async {
     if (_busy) return;
     final t = context.l10n;
-    if (activate) {
+    if (activate && !confirmed) {
       final ok = await confirmDialog(context, title: t.startCircleTitle, body: t.startCircleBody, confirm: t.startCircle);
       if (!ok || !mounted) return;
     }
@@ -452,6 +453,18 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
       }
     } on ApiException catch (error) {
       if (!mounted) return;
+      // Over the free limit: offer «دايرة برو»; once it is on, the circle starts right away.
+      if (error.code == 'plan_limit') {
+        setState(() => _busy = false);
+        final started = await offerProForLimit(context, ref, error);
+        if (!mounted) return;
+        if (started == true) {
+          await _save(activate: true, confirmed: true);
+          return;
+        }
+        // Not offered to this account: the usual error. Closed without buying: nothing to say.
+        if (started != null) return;
+      }
       setState(() {
         _error = error;
         if (error.code == 'invalid_start_date' || error.field == 'name' || error.field == 'amount' || error.field == 'currency') {
