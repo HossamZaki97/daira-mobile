@@ -72,37 +72,12 @@ Android needs nothing extra (Gradle plugin is in the project). `tool/release.ps1
 | Payout details | *Financial info → Other financial info*: collected, optional; *App functionality* | *Financial Info → Other Financial Info*: linked, not tracking |
 | Subscriptions (in the build, off until Phase 3) | *Financial info → Purchase history*; *App functionality* | *Purchases → Purchase History*: linked, not tracking |
 
-## 4. Privacy page lines (Odoo → Daira → Content Pages → privacy)
+## 4. Terms, privacy and account deletion pages
 
-The page is edited by staff, so add these by hand. Arabic, under «ما نحفظه»:
-
-> - تقارير الأعطال: إذا تعطّل التطبيق يُرسل تقرير تقني (نوع الخطأ وطراز الهاتف وإصدار النظام والتطبيق) عبر خدمة Google Firebase Crashlytics لنصلحه، بدون اسمك أو رقمك أو بريدك.
-
-and under «من يراها», after the Firebase Cloud Messaging sentence:
-
-> تُعالج تقارير الأعطال عبر Google Firebase Crashlytics.
-
-English page, under «What we keep»:
-
-> - Crash reports: if the app crashes, a technical report (error type, phone model, system and app version) is sent through Google Firebase Crashlytics so we can fix it, without your name, number or email.
-
-Also under «ما نحفظه» (1.4):
-
-> - صور إثبات الدفع: عندما ترفق صورة بدفعة نحفظها ليراها من أرسلها ومنظم الجمعية فقط (وفريق دايرة عند طلب المساعدة)، وتُحذف تلقائيًا بعد انتهاء الجمعية بمدة محددة.
-> - بيانات الاستلام: ما تكتبه بنفسك (عنوان InstaPay أو رقم محفظة أو IBAN) ليظهر لمنظم جمعيتك. بيانات المنظم تظهر لأعضاء جمعيته.
-> - الاشتراك في دايرة برو: نوع الاشتراك وتاريخ انتهائه ومعرّف الشراء من Google Play أو App Store، لنتحقق منه مع المتجر. لا نرى بيانات بطاقتك أو وسيلة الدفع؛ الدفع يتم بالكامل عبر المتجر.
-
-and in «ما لا نجمعه», replace the words about photos with:
-
-> لا نصل إلى صورك؛ نحفظ فقط الصورة التي تختارها بنفسك لإثبات دفعة.
-
-English page, under «What we keep»:
-
-> - Payment proof photos: when you attach a photo to a payment we keep it so only you and the circle's organizer can see it (and the Daira team when helping with a problem); it is deleted automatically a set time after the circle ends.
-> - Payout details: what you type yourself (InstaPay address, wallet number or IBAN), shown to your circle's organizer. An organizer's details are shown to their circle's members.
-> - Daira Pro subscription: the plan, its end date and the purchase id from Google Play or the App Store, so we can check it with the store. We never see your card or payment method; the store handles the payment.
-
-and in «What we don't collect»: «We don't access your photos; we keep only a photo you choose yourself as payment proof.»
+The texts ship with the backend (`daira_backend/data/pages/*.txt`, Arabic and English). After the server upgrade:
+Odoo → Daira → Configuration → Content Pages → open **Terms of use**, **Privacy policy** and **Delete your Daira
+account** in turn → **Update from this release** (both languages at once; **Undo** brings the previous text back).
+Each page then shows «Same as this release». Check https://daira.rs-sa.com/daira/privacy?lang=ar and `?lang=en`.
 
 ## 5. What's new (store listings, 1.4)
 
