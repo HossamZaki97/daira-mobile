@@ -40,26 +40,47 @@ class MaintenanceScreen extends ConsumerWidget {
   }
 }
 
-/// This build is blocked: the only way forward is the store.
-class UpdateRequiredScreen extends ConsumerWidget {
+/// This build is blocked: the only way forward is the store. Calm, in Daira's look, with what is new;
+/// when the person comes back from the store the app checks again by itself.
+class UpdateRequiredScreen extends ConsumerStatefulWidget {
   const UpdateRequiredScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<UpdateRequiredScreen> createState() => _UpdateRequiredScreenState();
+}
+
+class _UpdateRequiredScreenState extends ConsumerState<UpdateRequiredScreen> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => ref.read(startupProvider.notifier).load(quiet: true));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.l10n;
     final update = ref.watch(settingsProvider)?.update;
+    final store = storeName(ref);
     return _GateScaffold(
       child: MessageView(
-        icon: AppIcons.update,
+        showMark: true,
         title: t.updateRequiredTitle,
         body: t.updateRequiredBody,
-        extra: update?.notes == null ? null : _Notes(title: t.whatsNew, notes: update!.notes!),
+        extra: _UpdateDetails(update),
         primary: AppButton(
-          label: t.updateNow,
+          label: t.updateFromStore(store),
           icon: AppIcons.update,
           onPressed: update?.storeUrl == null ? null : () => openStore(update!.storeUrl!),
         ),
-        secondary: _RetryButton(label: t.retry, text: true),
+        secondary: update?.storeUrl == null ? _RetryButton(label: t.retry, text: true) : null,
       ),
     );
   }
@@ -86,35 +107,85 @@ class OfflineScreen extends ConsumerWidget {
   }
 }
 
-/// Optional update offer, shown on top of the app until the person skips it.
-class UpdateOfferBanner extends ConsumerWidget {
-  const UpdateOfferBanner({super.key});
+bool _offeredThisRun = false;
+
+/// Optional update: one calm sheet when the app opens, once per new build («Later» skips that build).
+/// A build that becomes required on a date is offered at every start, with the date.
+Future<void> offerUpdate(BuildContext context, WidgetRef ref) async {
+  final startup = ref.read(startupProvider);
+  final update = startup.settings?.update;
+  if (_offeredThisRun || update == null || update.required || !update.available || update.storeUrl == null) return;
+  final scheduled = update.requiredFrom != null;
+  if (!scheduled && !startup.offerUpdate) return;
+  _offeredThisRun = true;
+  final later = await showAppSheet<bool>(context, builder: (_) => _UpdateSheet(update));
+  if (later != false && !scheduled) await ref.read(startupProvider.notifier).skipUpdate();
+}
+
+String storeName(WidgetRef ref) => ref.read(clientInfoProvider).platform == 'ios' ? 'App Store' : 'Google Play';
+
+class _UpdateSheet extends ConsumerWidget {
+  const _UpdateSheet(this.update);
+  final UpdateInfo update;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final startup = ref.watch(startupProvider);
-    final update = startup.settings?.update;
-    if (!startup.offerUpdate || update == null) return const SizedBox.shrink();
     final t = context.l10n;
-    final from = update.requiredFrom;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.sm),
-      child: InlineBanner(
-        icon: AppIcons.update,
-        title: t.updateAvailableTitle,
-        body: [
-          t.updateAvailableBody(update.latestVersion ?? ''),
-          if (from != null) t.updateRequiredFrom(t.date(from)),
-        ].join('\n'),
-        tone: from != null ? Tone.danger : Tone.info,
-        onDismiss: from != null ? null : () => ref.read(startupProvider.notifier).skipUpdate(),
-        action: update.storeUrl == null
-            ? null
-            : Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: AppButton.text(label: t.updateNow, onPressed: () => openStore(update.storeUrl!)),
-              ),
-      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: Space.xs),
+        const DairaMark(size: 52),
+        const SizedBox(height: Space.md),
+        Text(t.updateSheetTitle, textAlign: TextAlign.center, style: context.text.titleLarge),
+        const SizedBox(height: Space.xs),
+        Text(t.updateSheetBody, textAlign: TextAlign.center,
+            style: context.text.bodyMedium?.copyWith(color: context.colors.textMuted)),
+        const SizedBox(height: Space.md),
+        _UpdateDetails(update),
+        const SizedBox(height: Space.lg),
+        AppButton(
+          label: t.updateFromStore(storeName(ref)),
+          icon: AppIcons.update,
+          onPressed: () {
+            Navigator.pop(context, false);
+            openStore(update.storeUrl!);
+          },
+        ),
+        const SizedBox(height: Space.xs),
+        AppButton.text(label: t.updateLater, onPressed: () => Navigator.pop(context, true)),
+      ],
+    );
+  }
+}
+
+/// Version, the date it becomes required (if any) and what is new.
+class _UpdateDetails extends StatelessWidget {
+  const _UpdateDetails(this.update);
+  final UpdateInfo? update;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final info = update;
+    if (info == null) return const SizedBox.shrink();
+    final from = info.requiredFrom;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Space.xs,
+          runSpacing: Space.xs,
+          children: [
+            if (info.latestVersion != null) StatusChip(t.updateVersion(info.latestVersion!), tone: Tone.info),
+            if (from != null && !info.required)
+              StatusChip(t.updateRequiredFrom(t.date(from)), tone: Tone.pending, icon: AppIcons.clock),
+          ],
+        ),
+        if (info.notes != null) ...[const SizedBox(height: Space.md), _Notes(title: t.whatsNew, notes: info.notes!)],
+      ],
     );
   }
 }

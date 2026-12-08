@@ -15,6 +15,7 @@ import '../common.dart';
 import '../contacts/link_sheets.dart';
 import '../state.dart';
 import '../settings/preference_controls.dart';
+import '../startup/gate_screens.dart' show openStore;
 import 'pro_sheet.dart';
 
 /// Profile, preferences, security, help, sign out.
@@ -120,6 +121,14 @@ class AccountScreen extends ConsumerWidget {
           ],
           SectionHeader(t.helpAndAbout),
           group([
+            if (ref.watch(settingsProvider)?.update case final update?
+                when update.available && !update.required && update.storeUrl != null)
+              NavRow(
+                icon: AppIcons.update,
+                title: t.updateAvailableTitle,
+                value: update.latestVersion,
+                onTap: () => openStore(update.storeUrl!),
+              ),
             if (content.contains('faq'))
               NavRow(icon: AppIcons.help, title: t.faq, onTap: () => context.push(Routes.content('faq'))),
             if (content.contains('help'))

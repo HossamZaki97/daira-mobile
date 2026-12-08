@@ -122,7 +122,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRequiredBody =>
-      'This version is no longer supported. Update from the store to keep using Daira.';
+      'A new version of Daira is ready. Update to continue; your circles and data stay as they are.';
 
   @override
   String get updateAvailableTitle => 'A new version is available';
@@ -2959,4 +2959,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get proPurchaseInvalid =>
       'The store didn\'t confirm this subscription.';
+
+  @override
+  String get updateSheetTitle => 'A new version of Daira';
+
+  @override
+  String get updateSheetBody =>
+      'Update to get the latest features and improvements.';
+
+  @override
+  String updateFromStore(String store) {
+    return 'Update from $store';
+  }
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
 }

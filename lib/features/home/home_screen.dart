@@ -102,7 +102,6 @@ class _HomeBody extends ConsumerWidget {
     ];
     return PageBody(
       children: [
-        const UpdateOfferBanner(),
         if (ref.watch(sessionProvider)?.profile.isReview == true)
           InlineBanner(title: t.phoneReviewNotice, tone: Tone.info),
         const AnnouncementBanners(),

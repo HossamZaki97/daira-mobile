@@ -7,6 +7,7 @@ import '../core/pro_store.dart';
 import '../core/providers.dart';
 import '../core/push.dart';
 import '../design/design.dart';
+import '../features/startup/gate_screens.dart';
 import '../features/state.dart';
 import '../l10n/messages.dart';
 import 'router.dart';
@@ -32,7 +33,10 @@ class _AppShellState extends ConsumerState<AppShell> {
       refreshLists(ref.invalidate);
       ref.read(startupProvider.notifier).load(quiet: true);
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openLink(ref.read(pendingLinkProvider)));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openLink(ref.read(pendingLinkProvider));
+      if (mounted) offerUpdate(context, ref);
+    });
     _push = PushController(
       ref,
       onOpenCircle: (id) {
@@ -76,6 +80,8 @@ class _AppShellState extends ConsumerState<AppShell> {
   Widget build(BuildContext context) {
     ref.listen(pendingLinkProvider, (_, next) => _openLink(next));
     ref.listen(localeProvider, (_, _) => _push.languageChanged());
+    // A new build announced while the app is open (config reloads on resume).
+    ref.listen(startupProvider.select((s) => s.settings?.update.latestBuild), (_, _) => offerUpdate(context, ref));
     ref.listen(sessionProvider.select((s) => s?.profile.plan?.enabled == true), (_, enabled) => _startStore(enabled));
     final t = context.l10n;
     final unread = ref.watch(unreadProvider).valueOrNull ?? 0;

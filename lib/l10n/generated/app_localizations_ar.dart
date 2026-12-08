@@ -117,7 +117,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateRequiredBody =>
-      'هذا الإصدار لم يعد مدعومًا. حدّث التطبيق من المتجر لتواصل استخدام دايرة.';
+      'إصدار جديد من دايرة جاهز. حدّث التطبيق لتكمل، وجمعياتك وبياناتك كما هي.';
 
   @override
   String get updateAvailableTitle => 'يتوفر إصدار جديد';
@@ -2993,4 +2993,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proPurchaseInvalid => 'لم يؤكد المتجر هذا الاشتراك.';
+
+  @override
+  String get updateSheetTitle => 'إصدار جديد من دايرة';
+
+  @override
+  String get updateSheetBody =>
+      'حدّث التطبيق لتحصل على أحدث الميزات والتحسينات.';
+
+  @override
+  String updateFromStore(String store) {
+    return 'التحديث من $store';
+  }
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String updateVersion(String version) {
+    return 'الإصدار $version';
+  }
 }

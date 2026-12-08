@@ -41,7 +41,7 @@
     }
   },
   "updateRequiredTitle": "Update Daira to continue",
-  "updateRequiredBody": "This version is no longer supported. Update from the store to keep using Daira.",
+  "updateRequiredBody": "A new version of Daira is ready. Update to continue; your circles and data stay as they are.",
   "updateAvailableTitle": "A new version is available",
   "updateAvailableBody": "Version {version} is ready in the store.",
   "@updateAvailableBody": {
@@ -2054,5 +2054,24 @@
   "proManage": "Manage",
   "proLimitError": "You've reached the free limit of active circles.",
   "proPurchaseInUse": "This subscription belongs to another Daira account.",
-  "proPurchaseInvalid": "The store didn't confirm this subscription."
+  "proPurchaseInvalid": "The store didn't confirm this subscription.",
+  "updateSheetTitle": "A new version of Daira",
+  "updateSheetBody": "Update to get the latest features and improvements.",
+  "updateFromStore": "Update from {store}",
+  "@updateFromStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLater": "Later",
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

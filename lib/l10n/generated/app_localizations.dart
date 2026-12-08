@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRequiredBody.
   ///
   /// In en, this message translates to:
-  /// **'This version is no longer supported. Update from the store to keep using Daira.'**
+  /// **'A new version of Daira is ready. Update to continue; your circles and data stay as they are.'**
   String get updateRequiredBody;
 
   /// No description provided for @updateAvailableTitle.
@@ -4795,6 +4795,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The store didn\'t confirm this subscription.'**
   String get proPurchaseInvalid;
+
+  /// No description provided for @updateSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Daira'**
+  String get updateSheetTitle;
+
+  /// No description provided for @updateSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to get the latest features and improvements.'**
+  String get updateSheetBody;
+
+  /// No description provided for @updateFromStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Update from {store}'**
+  String updateFromStore(String store);
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersion(String version);
 }
 
 class _AppLocalizationsDelegate

@@ -34,7 +34,7 @@
   "maintenanceBody": "نحسّن الخدمة الآن. بياناتك في أمان — عُد بعد قليل.",
   "maintenanceUntil": "العودة المتوقعة: {until}",
   "updateRequiredTitle": "حدّث دايرة للمتابعة",
-  "updateRequiredBody": "هذا الإصدار لم يعد مدعومًا. حدّث التطبيق من المتجر لتواصل استخدام دايرة.",
+  "updateRequiredBody": "إصدار جديد من دايرة جاهز. حدّث التطبيق لتكمل، وجمعياتك وبياناتك كما هي.",
   "updateAvailableTitle": "يتوفر إصدار جديد",
   "updateAvailableBody": "الإصدار {version} متاح الآن في المتجر.",
   "updateRequiredFrom": "سيصبح إلزاميًا من {date}",
@@ -781,5 +781,10 @@
   "proManage": "إدارة",
   "proLimitError": "وصلت إلى حد الجمعيات النشطة في النسخة المجانية.",
   "proPurchaseInUse": "هذا الاشتراك مرتبط بحساب دايرة آخر.",
-  "proPurchaseInvalid": "لم يؤكد المتجر هذا الاشتراك."
+  "proPurchaseInvalid": "لم يؤكد المتجر هذا الاشتراك.",
+  "updateSheetTitle": "إصدار جديد من دايرة",
+  "updateSheetBody": "حدّث التطبيق لتحصل على أحدث الميزات والتحسينات.",
+  "updateFromStore": "التحديث من {store}",
+  "updateLater": "لاحقًا",
+  "updateVersion": "الإصدار {version}"
 }
