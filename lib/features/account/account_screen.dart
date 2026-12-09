@@ -93,7 +93,7 @@ class AccountScreen extends ConsumerWidget {
               value: ref.watch(localeProvider).languageCode == 'ar' ? t.arabic : t.english,
               onTap: () => showAppSheet<void>(
                 context,
-                builder: (_) => _ChoiceSheet(title: t.language, child: const LanguageSelector()),
+                builder: (context) => _ChoiceSheet(title: context.l10n.language, child: const LanguageSelector()),
               ),
             ),
             NavRow(
@@ -106,7 +106,7 @@ class AccountScreen extends ConsumerWidget {
               },
               onTap: () => showAppSheet<void>(
                 context,
-                builder: (_) => _ChoiceSheet(title: t.appearance, child: const ThemeSelector()),
+                builder: (context) => _ChoiceSheet(title: context.l10n.appearance, child: const ThemeSelector()),
               ),
             ),
           ]),

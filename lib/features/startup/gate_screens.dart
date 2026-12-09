@@ -264,8 +264,24 @@ class _Notes extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title, style: context.text.labelLarge),
-        const SizedBox(height: Space.xxs),
-        Text(notes, style: context.text.bodyMedium?.copyWith(color: context.colors.textMuted)),
+        const SizedBox(height: Space.xs),
+        // One point per line, each with the check mark in Daira's accent.
+        for (final line in notes.split('\n').map((l) => l.trim().replaceFirst(RegExp(r'^[-•*]\s*'), '')))
+          if (line.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.xxs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Icon(AppIcons.check, size: 16, color: context.colors.accent),
+                  ),
+                  const SizedBox(width: Space.xs),
+                  Expanded(child: Text(line, style: context.text.bodyMedium)),
+                ],
+              ),
+            ),
       ],
     ),
   );
