@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/models/app_settings.dart';
 import '../../core/providers.dart';
+import '../../core/remote_settings.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
 
@@ -28,11 +29,14 @@ class MaintenanceScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.l10n;
     final info = ref.watch(settingsProvider)?.maintenance;
+    // From the server when it answers; from Remote Config when it cannot be reached (outage).
+    final message = info != null && info.active ? info.message : null;
+    final outage = ref.watch(remoteSettingsProvider).outageMessage(context.localeName);
     return _GateScaffold(
       child: MessageView(
         icon: AppIcons.maintenance,
         title: t.maintenanceTitle,
-        body: info?.message ?? t.maintenanceBody,
+        body: message ?? outage ?? t.maintenanceBody,
         extra: info?.until == null ? null : StatusChip(t.maintenanceUntil(info!.until!), icon: AppIcons.clock),
         primary: _RetryButton(label: t.retry),
       ),
