@@ -70,7 +70,11 @@ git checkout release/1.4
    .\tool\release.ps1
    ```
 2. ☑ لو البناء نجح، آخر سطر بيبقى: `✓ Built build\app\outputs\bundle\release\app-release.aab`.
-3. ☐ انسخ فولدر `build\symbols` لمكان آمن باسم **`symbols-1.4.0+9`**. ده اللي بيخلّي تقارير الأعطال تتقري، ولو اتمسح مفيش طريقة نرجّعه.
+3. ☐ **رموز الأعطال (symbols):** دي اللي بتخلّي تقارير أعطال كود Dart في Crashlytics تتقري بأسماء الملفات والسطور. كل بناء ليه رموز خاصة بيه، ولو ضاعت مفيش طريقة نرجّعها. `release.ps1` بيعمل `build\symbols-<النسخة>.zip`، وبيطبع الأمرين دول:
+   - **Crashlytics** (أهم حاجة، وبعدها التقارير بتتترجم لوحدها). محتاج تسطّب الأداة مرة واحدة: `npm install -g firebase-tools` ثم `firebase login`. وبعدين:
+     `firebase crashlytics:symbols:upload --app=1:673488642641:android:c34ae845c078856784ce70 build\symbols`
+   - **نسخة احتياطية:** على github.com افتح daira-mobile، ثم **Releases**، ثم **Draft a new release**، واختار tag **v1.4.0**، واسحب `build\symbols-1.4.0+9.zip`، ثم **Publish**.
+   - **ما تبنيش نسخة جديدة قبل الخطوتين دول**، لأن البناء الجديد بيكتب رموز جديدة فوق القديمة.
 
 ### ب4. Google Play Console: Data safety (قبل الرفع)
 1. ☐ افتح play.google.com/console، واختار تطبيق **Daira**.

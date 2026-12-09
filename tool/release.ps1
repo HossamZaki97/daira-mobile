@@ -16,6 +16,13 @@ flutter test
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 flutter build appbundle --release --dart-define-from-file=config/prod.json --split-debug-info=build/symbols
 if ($LASTEXITCODE -ne 0) { throw 'The build failed (see above): nothing to upload. Gradle needs Java 21 (docs/RELEASE-1.4.md, section 2).' }
+# Crash symbols of this build: needed to read Dart crash reports, and different for every build.
+$version = ((Get-Content 'pubspec.yaml' | Select-String '^version:\s*(\S+)').Matches[0].Groups[1].Value)
+$zip = "build\symbols-$version.zip"
+Compress-Archive -Path 'build\symbols\*' -DestinationPath $zip -Force
+$appId = ((Get-Content 'android/app/google-services.json' -Raw | ConvertFrom-Json).client[0].client_info.mobilesdk_app_id)
 Write-Host ''
 Write-Host 'Upload: build\app\outputs\bundle\release\app-release.aab'
-Write-Host 'Keep build\symbols (crash symbols) for this version.'
+Write-Host "Crash symbols: $zip"
+Write-Host "  1. Crashlytics: firebase crashlytics:symbols:upload --app=$appId build\symbols"
+Write-Host "  2. Backup: GitHub -> daira-mobile -> Releases -> tag v$($version.Split('+')[0]) -> attach $zip"
