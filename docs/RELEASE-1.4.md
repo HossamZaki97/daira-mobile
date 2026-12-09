@@ -62,6 +62,8 @@ Android needs nothing extra (Gradle plugin is in the project). `tool/release.ps1
 
 `in_app_purchase` is new. After `pod install`: Xcode → Runner target → *Signing & Capabilities* → **+ Capability** →
 **In-App Purchase**. Nothing else changes; the paywall stays hidden until Odoo switches it on.
+`firebase_remote_config` is new too (server address / outage message from Firebase, `docs/REMOTE-CONFIG.md`):
+it only needs `pod install`.
 
 ## 3. Store disclosures (before publishing 1.4)
 

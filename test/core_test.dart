@@ -8,7 +8,9 @@ import 'package:daira/core/models/contacts.dart';
 import 'package:daira/core/models/money.dart';
 import 'package:daira/core/pro_store.dart';
 import 'package:daira/core/providers.dart';
+import 'package:daira/core/remote_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('deep links', () {
@@ -276,6 +278,42 @@ void main() {
       expect(isoDays('P2W'), 14);
       expect(isoDays('P1M'), 30);
       expect(isoDays('nonsense'), 0);
+    });
+  });
+
+  group('Remote Config (docs/REMOTE-CONFIG.md)', () {
+    test('only a plain https address is accepted', () {
+      expect(RemoteSettings.cleanUrl('https://api.example.com'), 'https://api.example.com');
+      expect(RemoteSettings.cleanUrl(' https://api.example.com/ '), 'https://api.example.com');
+      expect(RemoteSettings.cleanUrl('http://api.example.com'), isNull);
+      expect(RemoteSettings.cleanUrl('https://api.example.com/odoo'), isNull);
+      expect(RemoteSettings.cleanUrl('https://user@api.example.com'), isNull);
+      expect(RemoteSettings.cleanUrl(''), isNull);
+    });
+
+    test('outage message in the app language, the other one when only one is written', () {
+      const both = RemoteSettings(outageActive: true, outageMessageAr: 'عطل', outageMessageEn: 'Outage');
+      expect((both.outageMessage('ar'), both.outageMessage('en')), ('عطل', 'Outage'));
+      expect(const RemoteSettings(outageActive: true, outageMessageAr: 'عطل').outageMessage('en'), 'عطل');
+      expect(const RemoteSettings(outageMessageAr: 'عطل').outageMessage('ar'), isNull);
+    });
+
+    test('without Firebase the last values on this phone are used', () async {
+      SharedPreferences.setMockInitialValues({
+        'remote_settings': '{"api_base_url":"https://new.example.com","outage_active":true,"outage_message_ar":"","outage_message_en":"Back soon"}',
+      });
+      final settings = await RemoteSettings.load(await SharedPreferences.getInstance(), firebase: false);
+      expect(settings.apiBaseUrl, 'https://new.example.com');
+      expect(settings.outageMessage('ar'), 'Back soon');
+      SharedPreferences.setMockInitialValues({'remote_settings': 'not json'});
+      expect((await RemoteSettings.load(await SharedPreferences.getInstance(), firebase: false)).apiBaseUrl, isNull);
+    });
+
+    test('a moved server keeps the stored sessions', () {
+      const builtIn = AppConfig('https://daira.rs-sa.com');
+      final moved = AppConfig('https://api.example.com', scopeOrigin: builtIn.scope);
+      expect(moved.scope, builtIn.scope);
+      expect(moved.endpoint('/me').host, 'api.example.com');
     });
   });
 }

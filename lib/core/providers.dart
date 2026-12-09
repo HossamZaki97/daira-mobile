@@ -11,6 +11,7 @@ import 'config.dart';
 import 'data/repositories.dart';
 import 'data/phone_auth_repository.dart';
 import 'models/app_settings.dart';
+import 'remote_settings.dart';
 
 // ------------------------------------------------------------ wiring (overridden in main)
 final preferencesProvider = Provider<SharedPreferences>((_) => throw UnimplementedError('override in main'));
@@ -162,13 +163,19 @@ class StartupController extends Notifier<StartupState> {
     } on ApiException catch (error) {
       await minimum;
       if (!quiet) {
-        state = state.copyWith(status: error.isOffline ? StartupStatus.offline : StartupStatus.unavailable);
+        state = state.copyWith(
+          status: _outage ? StartupStatus.maintenance : error.isOffline ? StartupStatus.offline : StartupStatus.unavailable,
+        );
       }
     } catch (_) {
       await minimum;
-      if (!quiet) state = state.copyWith(status: StartupStatus.unavailable);
+      if (!quiet) state = state.copyWith(status: _outage ? StartupStatus.maintenance : StartupStatus.unavailable);
     }
   }
+
+  /// The server cannot be reached and the team announced an outage in Remote Config: show the maintenance
+  /// screen with their message instead of «Can't reach Daira».
+  bool get _outage => ref.read(remoteSettingsProvider).outageActive;
 
   /// The server answers 429 when it is busy: wait a moment and ask again before showing an error.
   Future<AppSettings> _config() async {

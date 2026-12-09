@@ -74,7 +74,7 @@ String? normalizeInviteCode(String input) {
 
 /// Where the Odoo backend lives. Set with --dart-define=ODOO_URL=https://…
 class AppConfig {
-  const AppConfig(this.baseUrl, {this.allowLocalHttp = false});
+  const AppConfig(this.baseUrl, {this.allowLocalHttp = false, this.scopeOrigin});
 
   factory AppConfig.environment() => const AppConfig(
     String.fromEnvironment('ODOO_URL', defaultValue: 'https://daira.rs-sa.com'),
@@ -86,8 +86,12 @@ class AppConfig {
   final String baseUrl;
   final bool allowLocalHttp;
 
-  /// Separates stored sessions per server.
-  String get scope => Uri.parse(baseUrl).origin;
+  /// Set when Remote Config moved the app to another address of the same server.
+  final String? scopeOrigin;
+
+  /// Separates stored sessions per server. When Remote Config moves the app to a new address of the same
+  /// server, the built-in address stays the scope, so nobody is signed out (docs/REMOTE-CONFIG.md).
+  String get scope => scopeOrigin ?? Uri.parse(baseUrl).origin;
 
   /// Builds `<server>/daira/api/v1/<path>`; refuses plain HTTP except to a
   /// private address in debug builds.
