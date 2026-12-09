@@ -87,7 +87,7 @@ git checkout release/1.4
 |---|---|
 | App info and performance | **Crash logs**، **Diagnostics** |
 | Photos and videos | **Photos** |
-| Financial info | **Other financial info**، **Purchase history** |
+| Financial info | **Other financial info** (بيانات الاستلام) |
 
 5. ☐ لكل نوع جديد، جاوب كده:
 
@@ -96,7 +96,8 @@ git checkout release/1.4
 | Crash logs، Diagnostics | Yes | **No** | Required | App functionality، Analytics |
 | Photos | Yes | **No** | Optional | App functionality |
 | Other financial info | Yes | **No** | Optional | App functionality |
-| Purchase history | Yes | **No** | Optional | App functionality |
+
+   **Purchase history ما يتعلّمش دلوقتي**، لأن الاشتراكات مقفولة ومفيش أي بيانات شراء بتتجمع. بيتضاف قبل تفعيل دايرة برو (القسم هـ).
 
 6. ☐ **Next** لحد الآخر، وبعدين **Save**، وبعدين **Submit** (أو «Send for review»).
 
@@ -158,7 +159,8 @@ git checkout release/1.4
 | Diagnostics | Crash Data | **No** | App Functionality |
 | User Content | Photos or Videos | Yes | App Functionality |
 | Financial Info | Other Financial Info | Yes | App Functionality |
-| Purchases | Purchase History | Yes | App Functionality |
+
+   **Purchases ← Purchase History ما يتضافش دلوقتي.** بيتضاف مع أول تقديم للاشتراكات (القسم هـ).
 
    وبعدين **Publish**.
 6. ☐ **App Review Information:** بيانات دخول حساب المراجعة (برقم الموبايل) تفضل زي ما هي. ما تتكتبش في أي ملف.
@@ -190,9 +192,12 @@ git checkout release/1.4
    - أرقام المنتجات.
    - **Free trial (days)**: نفس أيام التجربة المجانية للخطة السنوية في المتجرين.
    - بيانات التحقق: حساب خدمة Google Play، ومفتاح In-App Purchase من App Store.
-3. ☐ شغّل **Only for the review account**، وجرّب الشراء والاسترجاع والإلغاء بحسابات الـ sandbox على حساب المراجعة.
-4. ☐ Apple: أول اشتراك بيتقدّم للمراجعة مع نسخة من التطبيق.
-5. ☐ بعد الموافقة: شغّل **Daira Pro subscriptions**.
+3. ☐ **حدّث الإفصاحات قبل التفعيل:**
+   - Google Play ← Data safety: ضيف **Financial info ← Purchase history** (Collected، Not shared، Optional، App functionality).
+   - App Store Connect ← App Privacy: ضيف **Purchases ← Purchase History** (مربوط بالمستخدم، مش للتتبع، App Functionality).
+4. ☐ شغّل **Only for the review account**، وجرّب الشراء والاسترجاع والإلغاء بحسابات الـ sandbox على حساب المراجعة.
+5. ☐ Apple: أول اشتراك بيتقدّم للمراجعة مع نسخة من التطبيق.
+6. ☐ بعد الموافقة: شغّل **Daira Pro subscriptions**.
    - النسخ الأقدم من build 9 مفيش عليها حد مجاني أبدًا.
 
 ---
