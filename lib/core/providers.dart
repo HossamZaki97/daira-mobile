@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -135,7 +135,7 @@ class StartupController extends Notifier<StartupState> {
     // The splash stays long enough to read as one calm turn, not a flash.
     final minimum = quiet ? null : Future<void>.delayed(_splashMinimum);
     try {
-      final settings = await ref.read(appRepositoryProvider).config();
+      final settings = await _config();
       // A stored session/profile may predate enforcement. Refresh before exposing content.
       if (settings.phoneRequired && ref.read(sessionProvider) != null) {
         try {
@@ -167,6 +167,18 @@ class StartupController extends Notifier<StartupState> {
     } catch (_) {
       await minimum;
       if (!quiet) state = state.copyWith(status: StartupStatus.unavailable);
+    }
+  }
+
+  /// The server answers 429 when it is busy: wait a moment and ask again before showing an error.
+  Future<AppSettings> _config() async {
+    for (var attempt = 1; ; attempt++) {
+      try {
+        return await ref.read(appRepositoryProvider).config();
+      } on ApiException catch (error) {
+        if (error.code != 'rate_limited' || attempt == 3) rethrow;
+        await Future<void>.delayed(Duration(seconds: 3 * attempt));
+      }
     }
   }
 

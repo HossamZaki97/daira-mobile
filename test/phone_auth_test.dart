@@ -10,7 +10,7 @@ import 'package:daira/core/providers.dart';
 import 'package:daira/features/auth/phone_auth_screen.dart';
 import 'package:daira/design/theme.dart';
 import 'package:daira/l10n/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -99,8 +99,9 @@ class FakePhone extends PhoneAuthRepository {
   }
 }
 
-AppSettings phoneSettings({bool whatsapp = true}) => AppSettings.fromJson({
+AppSettings phoneSettings({bool whatsapp = true, bool emailLogin = false}) => AppSettings.fromJson({
   'phone_auth': {'enabled': true, 'verification_available': whatsapp},
+  'features': {'email_login': emailLogin},
   'content': ['terms', 'privacy'],
 });
 
@@ -202,11 +203,18 @@ void main() {
     expect(Profile.fromJson(profile.toJson()).phoneRequired, isTrue);
   });
 
-  testWidgets('main login uses phone and exposes email as an alternative', (tester) async {
+  testWidgets('main login is the phone; email sign-in only when Odoo turns it on', (tester) async {
     final app = await TestHarness.start(tester, settings: phoneSettings(), phoneRepository: FakePhone.new);
     app.go(Routes.signIn);
     await TestHarness.settle(tester);
     expect(find.text('Phone number'), findsOneWidget);
+    expect(find.text('Sign in with email'), findsNothing);
+  });
+
+  testWidgets('email sign-in comes back when Odoo turns it on', (tester) async {
+    final app = await TestHarness.start(tester, settings: phoneSettings(emailLogin: true), phoneRepository: FakePhone.new);
+    app.go(Routes.signIn);
+    await TestHarness.settle(tester);
     expect(find.text('Sign in with email'), findsOneWidget);
     await tapText(tester, 'Sign in with email');
     expect(find.text('Email'), findsOneWidget);
@@ -456,7 +464,7 @@ void main() {
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               locale: const Locale('ar'),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: DairaTheme.light,
               home: PhoneAuthScreen(key: ValueKey(purpose), purpose: purpose),
@@ -515,7 +523,7 @@ void main() {
             container: container,
             child: MaterialApp(
               locale: Locale(lang),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: dark ? DairaTheme.dark : DairaTheme.light,
               builder: (context, child) => MediaQuery(

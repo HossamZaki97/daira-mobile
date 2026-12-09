@@ -1,1 +1,3 @@
 CFBundleDisplayName = "دايرة";
+NSCameraUsageDescription = "لمسح رمز QR لحساب دايرة عند إضافة أعضاء، ولالتقاط صورة إيصال التحويل.";
+NSPhotoLibraryUsageDescription = "لاختيار صورة أو لقطة شاشة لإيصال التحويل ليراها منظّم الجمعية.";

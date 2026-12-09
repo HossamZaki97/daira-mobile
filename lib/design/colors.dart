@@ -1,5 +1,5 @@
 // Generated from design/identity-v2/design-tokens.json — edit the JSON, then regenerate.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Color roles of the Daira identity (C1: night navy + amber).
 /// Accent is only for the one primary action and round progress; status never uses accent.

@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/config.dart';
+import '../core/pro_store.dart';
 import '../core/providers.dart';
 import '../core/push.dart';
 import '../design/design.dart';
+import '../features/startup/gate_screens.dart';
 import '../features/state.dart';
 import '../l10n/messages.dart';
 import 'router.dart';
@@ -31,7 +33,10 @@ class _AppShellState extends ConsumerState<AppShell> {
       refreshLists(ref.invalidate);
       ref.read(startupProvider.notifier).load(quiet: true);
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openLink(ref.read(pendingLinkProvider)));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openLink(ref.read(pendingLinkProvider));
+      if (mounted) offerUpdate(context, ref);
+    });
     _push = PushController(
       ref,
       onOpenCircle: (id) {
@@ -49,6 +54,13 @@ class _AppShellState extends ConsumerState<AppShell> {
       },
     );
     _push.start();
+    _startStore(ref.read(sessionProvider)?.profile.plan?.enabled == true);
+  }
+
+  /// «دايرة برو»: listen to the store while subscriptions apply to the account, so purchases that
+  /// finish later (pending payment, app closed mid-purchase) still reach Odoo.
+  void _startStore(bool enabled) {
+    if (enabled) ref.read(proStoreProvider).start();
   }
 
   @override
@@ -68,38 +80,64 @@ class _AppShellState extends ConsumerState<AppShell> {
   Widget build(BuildContext context) {
     ref.listen(pendingLinkProvider, (_, next) => _openLink(next));
     ref.listen(localeProvider, (_, _) => _push.languageChanged());
+    // A new build announced while the app is open (config reloads on resume).
+    ref.listen(startupProvider.select((s) => s.settings?.update.latestBuild), (_, _) => offerUpdate(context, ref));
+    ref.listen(sessionProvider.select((s) => s?.profile.plan?.enabled == true), (_, enabled) => _startStore(enabled));
     final t = context.l10n;
     final unread = ref.watch(unreadProvider).valueOrNull ?? 0;
     final badge = unread > 99 ? '99+' : '$unread';
     final shell = widget.shell;
+    Widget withBadge(IconData icon) =>
+        Badge(isLabelVisible: unread > 0, label: Text(badge), child: Icon(icon));
+    final tabs = [
+      (AppIcons.home, AppIcons.homeActive, t.tabHome, false),
+      (AppIcons.circles, AppIcons.circlesActive, t.tabCircles, false),
+      (AppIcons.notifications, AppIcons.notificationsActive, t.tabNotifications, true),
+      (AppIcons.account, AppIcons.accountActive, t.tabAccount, false),
+    ];
+    void select(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+    // Tablets in landscape (iPad, large Android): the tabs move to a side rail, so the
+    // content keeps its comfortable width without a stretched bar at the bottom.
+    if (MediaQuery.sizeOf(context).width >= Sizes.railBreakpoint) {
+      return Scaffold(
+        body: Row(
+          children: [
+            SafeArea(
+              child: NavigationRail(
+                selectedIndex: shell.currentIndex,
+                onDestinationSelected: select,
+                labelType: NavigationRailLabelType.all,
+                groupAlignment: -0.9,
+                destinations: [
+                  for (final (icon, active, label, badged) in tabs)
+                    NavigationRailDestination(
+                      icon: badged ? withBadge(icon) : Icon(icon),
+                      selectedIcon: badged ? withBadge(active) : Icon(active),
+                      label: Text(label),
+                    ),
+                ],
+              ),
+            ),
+            VerticalDivider(width: 1, thickness: 1, color: context.colors.line),
+            Expanded(child: shell),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: context.colors.line))),
         child: NavigationBar(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          onDestinationSelected: select,
           destinations: [
-            NavigationDestination(icon: const Icon(AppIcons.home), selectedIcon: const Icon(AppIcons.homeActive), label: t.tabHome),
-            NavigationDestination(
-              icon: const Icon(AppIcons.circles),
-              selectedIcon: const Icon(AppIcons.circlesActive),
-              label: t.tabCircles,
-            ),
-            NavigationDestination(
-              icon: Badge(isLabelVisible: unread > 0, label: Text(badge), child: const Icon(AppIcons.notifications)),
-              selectedIcon: Badge(
-                isLabelVisible: unread > 0,
-                label: Text(badge),
-                child: const Icon(AppIcons.notificationsActive),
+            for (final (icon, active, label, badged) in tabs)
+              NavigationDestination(
+                icon: badged ? withBadge(icon) : Icon(icon),
+                selectedIcon: badged ? withBadge(active) : Icon(active),
+                label: label,
               ),
-              label: t.tabNotifications,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.account),
-              selectedIcon: const Icon(AppIcons.accountActive),
-              label: t.tabAccount,
-            ),
           ],
         ),
       ),

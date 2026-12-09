@@ -117,7 +117,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateRequiredBody =>
-      'هذا الإصدار لم يعد مدعومًا. حدّث التطبيق من المتجر لتواصل استخدام دايرة.';
+      'إصدار جديد من دايرة جاهز. حدّث التطبيق لتكمل، وجمعياتك وبياناتك كما هي.';
 
   @override
   String get updateAvailableTitle => 'يتوفر إصدار جديد';
@@ -1075,6 +1075,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountDeleted => 'تم حذف حسابك.';
+
+  @override
+  String deleteActiveMember(String circles) {
+    return 'أنت عضو في $circles. سيبقى مكانك فيها باسم «حساب محذوف» حتى لا تتأثر الأدوار والأقساط، وسيصل للمنظّم إشعار.';
+  }
+
+  @override
+  String deleteActiveOrganizer(String circles) {
+    return 'أنت منظّم $circles. حذف حسابك يلغي هذه الجمعيات ويصل إشعار لكل الأعضاء، ويبقى سجلها عندهم للاطلاع.';
+  }
+
+  @override
+  String get deleteConfirmActive => 'احذف على أي حال';
+
+  @override
+  String get rateDaira => 'قيّم دايرة';
+
+  @override
+  String get repeatCircle => 'كرّر الجمعية';
+
+  @override
+  String get repeatCircleDone =>
+      'جهّزنا مسودة جديدة بنفس الأعضاء. راجع المواعيد ثم ابدأها.';
+
+  @override
+  String ntMemberAccountDeleted(String member) {
+    return '$member حذف حسابه. مكانه في الجمعية باقٍ ويمكنك تسجيل أقساطه';
+  }
 
   @override
   String versionLabel(String version) {
@@ -2690,4 +2718,299 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneManualOpen => 'واتساب لم يفتح؟';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String payTo(String name) {
+    return 'ادفع لـ$name';
+  }
+
+  @override
+  String get payoutDetails => 'بيانات الاستلام';
+
+  @override
+  String get payoutDetailsOrganizerBody => 'يظهر للأعضاء وقت دفع القسط لك.';
+
+  @override
+  String get payoutDetailsMemberBody => 'يظهر للمنظّم وقت تسليمك دورك.';
+
+  @override
+  String get payoutInstapay => 'إنستاباي';
+
+  @override
+  String get payoutWallet => 'محفظة موبايل';
+
+  @override
+  String get payoutIban => 'حساب بنكي';
+
+  @override
+  String get payoutOther => 'أخرى';
+
+  @override
+  String get payoutInstapayHint => 'عنوان أو رقم إنستاباي';
+
+  @override
+  String get payoutWalletHint => 'رقم المحفظة';
+
+  @override
+  String get payoutIbanHint => 'IBAN أو رقم الحساب';
+
+  @override
+  String get payoutOtherHint => 'طريقة الدفع لك';
+
+  @override
+  String get payoutValueInvalid => 'اكتب من 3 إلى 64 حرفًا.';
+
+  @override
+  String get payoutPrivacy => 'لا يراها إلا من يدفع لك في هذه الجمعية.';
+
+  @override
+  String get payoutSaved => 'تم الحفظ';
+
+  @override
+  String get payoutRemove => 'احذف بياناتي';
+
+  @override
+  String get payoutRemoved => 'تم الحذف';
+
+  @override
+  String get proofAttach => 'صورة التحويل';
+
+  @override
+  String get proofAttachBody =>
+      'لقطة شاشة أو صورة الإيصال تساعد المنظّم على تأكيد دفعك. لا يراها إلا أنت والمنظّم.';
+
+  @override
+  String get proofAttachOptional => 'أرفق صورة التحويل';
+
+  @override
+  String get proofFromGallery => 'اختر من الصور';
+
+  @override
+  String get proofFromCamera => 'التقط صورة';
+
+  @override
+  String get proofTooLarge => 'الصورة كبيرة. جرّب لقطة شاشة بدلها.';
+
+  @override
+  String get proofPickFailed => 'تعذّر فتح الصورة. حاول مرة أخرى.';
+
+  @override
+  String get proofAttached => 'تم إرفاق الصورة';
+
+  @override
+  String get proofAttachedLabel => 'صورة التحويل مرفقة';
+
+  @override
+  String get proofView => 'عرض الصورة';
+
+  @override
+  String get proofOptions => 'خيارات الصورة';
+
+  @override
+  String get proofChange => 'غيّر الصورة';
+
+  @override
+  String get proofRemove => 'احذف الصورة';
+
+  @override
+  String get proofRemoveTitle => 'حذف الصورة؟';
+
+  @override
+  String get proofRemoveBody => 'لن يراها المنظّم بعد ذلك.';
+
+  @override
+  String get proofRemoved => 'تم حذف الصورة';
+
+  @override
+  String proofTitle(String name) {
+    return 'تحويل $name';
+  }
+
+  @override
+  String get proofNote =>
+      'تأكد من المبلغ والتاريخ في حسابك قبل التأكيد. الصور تُحذف بعد 90 يومًا من انتهاء الجمعية.';
+
+  @override
+  String get phoneSameNumber =>
+      'هذا رقمك الحالي وهو مؤكد بالفعل. لتغييره اكتب رقمًا جديدًا.';
+
+  @override
+  String get proName => 'دايرة برو';
+
+  @override
+  String get proActive => 'مفعّلة';
+
+  @override
+  String get proGivenNoEnd => 'مفعّلة · هدية من فريق دايرة';
+
+  @override
+  String proGivenUntil(String date) {
+    return 'مفعّلة حتى $date · هدية من فريق دايرة';
+  }
+
+  @override
+  String proRenews(String date) {
+    return 'مفعّلة · تتجدد في $date';
+  }
+
+  @override
+  String proEnds(String date) {
+    return 'مفعّلة حتى $date';
+  }
+
+  @override
+  String get currencySearch => 'ابحث بالاسم أو الرمز';
+
+  @override
+  String get currencyNone => 'لا توجد عملة بهذا الاسم.';
+
+  @override
+  String get currencySuggested => 'مقترحة';
+
+  @override
+  String get currencyAll => 'كل العملات';
+
+  @override
+  String get proTagline => 'جمعيات نشطة بلا حدود لمن ينظّم';
+
+  @override
+  String proLimitReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'تنظّم $count جمعية نشطة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      few:
+          'تنظّم $count جمعيات نشطة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      two:
+          'تنظّم جمعيتين نشطتين، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+      one:
+          'تنظّم جمعية نشطة واحدة، وهذا حد النسخة المجانية. جمعياتك الحالية تستمر كما هي.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proBenefitUnlimited => 'ابدأ جمعيات نشطة بقدر ما تحتاج';
+
+  @override
+  String get proBenefitMembers => 'الأعضاء لا يدفعون شيئًا، أبدًا';
+
+  @override
+  String get proBenefitFree =>
+      'تسجيل الدفعات والتذكيرات وإثبات الدفع تبقى مجانية للجميع';
+
+  @override
+  String get proYearly => 'سنوي';
+
+  @override
+  String get proMonthly => 'شهري';
+
+  @override
+  String proPerYear(String price) {
+    return '$price / سنة';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price / شهر';
+  }
+
+  @override
+  String proTrialDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يومًا مجانًا',
+      few: '$days أيام مجانًا',
+      two: 'يومان مجانًا',
+      one: 'يوم مجانًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proStartTrial => 'ابدأ التجربة المجانية';
+
+  @override
+  String get proSubscribe => 'اشترك';
+
+  @override
+  String proTrialNote(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'التجربة المجانية $days يومًا، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      few:
+          'التجربة المجانية $days أيام، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      two:
+          'التجربة المجانية يومان، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+      one:
+          'التجربة المجانية يوم واحد، ثم $price. ألغِ قبل نهايتها ولن تدفع شيئًا.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proRenewalNote(String store) {
+    return 'يتجدد الاشتراك تلقائيًا بنفس السعر حتى تلغيه. يمكنك الإلغاء في أي وقت من $store قبل موعد التجديد بـ 24 ساعة على الأقل.';
+  }
+
+  @override
+  String get proRestore => 'استرجاع المشتريات';
+
+  @override
+  String get proNothingToRestore =>
+      'لا يوجد اشتراك نشط في حساب المتجر على هذا الهاتف.';
+
+  @override
+  String get proActivated => 'دايرة برو مفعّلة. شكرًا لك!';
+
+  @override
+  String get proPending =>
+      'الدفع قيد المراجعة لدى المتجر. ستُفعَّل دايرة برو فور اكتماله.';
+
+  @override
+  String get proStoreUnavailable =>
+      'المتجر غير متاح الآن. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get proCheckUnavailable =>
+      'تعذّر تأكيد الشراء الآن. سيكتمل تلقائيًا، أو اضغط «استرجاع المشتريات» لاحقًا.';
+
+  @override
+  String get proManage => 'إدارة';
+
+  @override
+  String get proLimitError => 'وصلت إلى حد الجمعيات النشطة في النسخة المجانية.';
+
+  @override
+  String get proPurchaseInUse => 'هذا الاشتراك مرتبط بحساب دايرة آخر.';
+
+  @override
+  String get proPurchaseInvalid => 'لم يؤكد المتجر هذا الاشتراك.';
+
+  @override
+  String get updateSheetTitle => 'إصدار جديد من دايرة';
+
+  @override
+  String get updateSheetBody =>
+      'حدّث التطبيق لتحصل على أحدث الميزات والتحسينات.';
+
+  @override
+  String updateFromStore(String store) {
+    return 'التحديث من $store';
+  }
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String updateVersion(String version) {
+    return 'الإصدار $version';
+  }
 }

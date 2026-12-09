@@ -1,11 +1,20 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 import '../core/api/api_exception.dart';
 import '../core/models/circle.dart';
 import 'generated/app_localizations.dart';
 
 export 'generated/app_localizations.dart';
+
+/// Daira's texts plus Flutter's own (Material, Cupertino, widgets) from material_ui.
+/// Use this, not AppLocalizations.localizationsDelegates: the generated list still
+/// points at the old flutter_localizations classes, which material_ui widgets do not read.
+final List<LocalizationsDelegate<Object?>> appLocalizationsDelegates = [
+  AppLocalizations.delegate,
+  ...GlobalMaterialLocalizations.delegates,
+];
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -28,7 +37,7 @@ extension Messages on AppLocalizations {
       'invalid_phone_challenge' || 'phone_challenge_used' => phoneProofInvalid,
       'phone_completed' => phoneAlreadyFinished,
       'phone_required' => phoneAttachBody,
-      'phone_already_verified' => phoneConfirmed,
+      'phone_already_verified' => phoneSameNumber,
       'review_restricted' => phoneReviewRestricted,
       'unavailable' => errorUnavailable,
       'invalid_credentials' => errorCredentials,
@@ -51,6 +60,9 @@ extension Messages on AppLocalizations {
       'contact_in_use' => errorContactInUse,
       'same_circle' => errorSameCircle,
       'linked_to_different_accounts' => errorDifferentAccounts,
+      'plan_limit' => proLimitError,
+      'purchase_in_use' => proPurchaseInUse,
+      'purchase_invalid' => proPurchaseInvalid,
       'maintenance' => maintenanceTitle,
       'update_required' => updateRequiredTitle,
       _ => errorGeneric,

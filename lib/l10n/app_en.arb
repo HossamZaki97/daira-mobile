@@ -41,7 +41,7 @@
     }
   },
   "updateRequiredTitle": "Update Daira to continue",
-  "updateRequiredBody": "This version is no longer supported. Update from the store to keep using Daira.",
+  "updateRequiredBody": "A new version of Daira is ready. Update to continue; your circles and data stay as they are.",
   "updateAvailableTitle": "A new version is available",
   "updateAvailableBody": "Version {version} is ready in the store.",
   "@updateAvailableBody": {
@@ -729,6 +729,34 @@
   "wrongPassword": "The password is not correct.",
   "deleteForever": "Delete my account",
   "accountDeleted": "Your account was deleted.",
+  "deleteActiveMember": "You are a member of {circles}. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.",
+  "@deleteActiveMember": {
+    "placeholders": {
+      "circles": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteActiveOrganizer": "You organize {circles}. Deleting your account cancels these circles and tells every member. They keep the history to look back on.",
+  "@deleteActiveOrganizer": {
+    "placeholders": {
+      "circles": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConfirmActive": "Delete anyway",
+  "rateDaira": "Rate Daira",
+  "repeatCircle": "Repeat this circle",
+  "repeatCircleDone": "A new draft with the same members is ready. Check the dates, then start it.",
+  "ntMemberAccountDeleted": "{member} deleted their account. Their place in the circle stays and you can record their payments",
+  "@ntMemberAccountDeleted": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
   "versionLabel": "Version {version}",
   "@versionLabel": {
     "placeholders": {
@@ -1875,5 +1903,175 @@
   },
   "memberPhoneBody": "Only you see it. It is kept for WhatsApp reminders and linking later.",
   "waSaveAndSend": "Save and open WhatsApp",
-  "phoneManualOpen": "WhatsApp did not open?"
+  "phoneManualOpen": "WhatsApp did not open?",
+  "copy": "Copy",
+  "payTo": "Pay {name}",
+  "@payTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutDetails": "Receiving money",
+  "payoutDetailsOrganizerBody": "Members see this when they pay you their installment.",
+  "payoutDetailsMemberBody": "The organizer sees this when they hand over your turn.",
+  "payoutInstapay": "InstaPay",
+  "payoutWallet": "Mobile wallet",
+  "payoutIban": "Bank account",
+  "payoutOther": "Other",
+  "payoutInstapayHint": "InstaPay address or number",
+  "payoutWalletHint": "Wallet number",
+  "payoutIbanHint": "IBAN or account number",
+  "payoutOtherHint": "How to pay you",
+  "payoutValueInvalid": "Write 3 to 64 characters.",
+  "payoutPrivacy": "Only people in this circle who pay you can see it.",
+  "payoutSaved": "Saved",
+  "payoutRemove": "Remove my details",
+  "payoutRemoved": "Removed",
+  "proofAttach": "Photo of the transfer",
+  "proofAttachBody": "A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.",
+  "proofAttachOptional": "Attach a photo of the transfer",
+  "proofFromGallery": "Choose from photos",
+  "proofFromCamera": "Take a photo",
+  "proofTooLarge": "This photo is too large. Try a screenshot instead.",
+  "proofPickFailed": "Could not open the photo. Try again.",
+  "proofAttached": "Photo attached",
+  "proofAttachedLabel": "Transfer photo attached",
+  "proofView": "See the photo",
+  "proofOptions": "Photo options",
+  "proofChange": "Change the photo",
+  "proofRemove": "Remove the photo",
+  "proofRemoveTitle": "Remove the photo?",
+  "proofRemoveBody": "The organizer will no longer see it.",
+  "proofRemoved": "Photo removed",
+  "proofTitle": "{name}'s transfer",
+  "@proofTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proofNote": "Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.",
+  "phoneSameNumber": "This is your current number and it is already confirmed. To change it, enter a new number.",
+  "proName": "Daira Pro",
+  "proActive": "Active",
+  "proGivenNoEnd": "Active · a gift from the Daira team",
+  "proGivenUntil": "Active until {date} · a gift from the Daira team",
+  "@proGivenUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proRenews": "Active · renews on {date}",
+  "@proRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnds": "Active until {date}",
+  "@proEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "currencySearch": "Search by name or code",
+  "currencyNone": "No currency matches.",
+  "currencySuggested": "Suggested",
+  "currencyAll": "All currencies",
+  "proTagline": "Unlimited active circles for organizers",
+  "proLimitReached": "{count, plural, =1{You organize 1 active circle, the free limit. Your current circles carry on as usual.} other{You organize {count} active circles, the free limit. Your current circles carry on as usual.}}",
+  "@proLimitReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proBenefitUnlimited": "Start as many active circles as you need",
+  "proBenefitMembers": "Members never pay anything",
+  "proBenefitFree": "Recording payments, reminders and payment proof stay free for everyone",
+  "proYearly": "Yearly",
+  "proMonthly": "Monthly",
+  "proPerYear": "{price} / year",
+  "@proPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proPerMonth": "{price} / month",
+  "@proPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proTrialDays": "{days, plural, =1{1 day free} other{{days} days free}}",
+  "@proTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "proStartTrial": "Start free trial",
+  "proSubscribe": "Subscribe",
+  "proTrialNote": "{days, plural, =1{Free for 1 day, then {price}. Cancel before it ends and you pay nothing.} other{Free for {days} days, then {price}. Cancel before it ends and you pay nothing.}}",
+  "@proTrialNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proRenewalNote": "The subscription renews automatically at the same price until you cancel. Cancel any time in {store}, at least 24 hours before it renews.",
+  "@proRenewalNote": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "proRestore": "Restore purchases",
+  "proNothingToRestore": "No active subscription was found for the store account on this phone.",
+  "proActivated": "Daira Pro is on. Thank you!",
+  "proPending": "The store is still processing the payment. Daira Pro starts as soon as it completes.",
+  "proStoreUnavailable": "The store isn't available right now. Try again shortly.",
+  "proCheckUnavailable": "The purchase couldn't be confirmed right now. It completes on its own, or tap «Restore purchases» later.",
+  "proManage": "Manage",
+  "proLimitError": "You've reached the free limit of active circles.",
+  "proPurchaseInUse": "This subscription belongs to another Daira account.",
+  "proPurchaseInvalid": "The store didn't confirm this subscription.",
+  "updateSheetTitle": "A new version of Daira",
+  "updateSheetBody": "Update to get the latest features and improvements.",
+  "updateFromStore": "Update from {store}",
+  "@updateFromStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLater": "Later",
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

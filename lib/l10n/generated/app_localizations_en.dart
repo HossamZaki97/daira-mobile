@@ -122,7 +122,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRequiredBody =>
-      'This version is no longer supported. Update from the store to keep using Daira.';
+      'A new version of Daira is ready. Update to continue; your circles and data stay as they are.';
 
   @override
   String get updateAvailableTitle => 'A new version is available';
@@ -1055,6 +1055,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String deleteActiveMember(String circles) {
+    return 'You are a member of $circles. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.';
+  }
+
+  @override
+  String deleteActiveOrganizer(String circles) {
+    return 'You organize $circles. Deleting your account cancels these circles and tells every member. They keep the history to look back on.';
+  }
+
+  @override
+  String get deleteConfirmActive => 'Delete anyway';
+
+  @override
+  String get rateDaira => 'Rate Daira';
+
+  @override
+  String get repeatCircle => 'Repeat this circle';
+
+  @override
+  String get repeatCircleDone =>
+      'A new draft with the same members is ready. Check the dates, then start it.';
+
+  @override
+  String ntMemberAccountDeleted(String member) {
+    return '$member deleted their account. Their place in the circle stays and you can record their payments';
+  }
 
   @override
   String versionLabel(String version) {
@@ -2659,4 +2687,296 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneManualOpen => 'WhatsApp did not open?';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String payTo(String name) {
+    return 'Pay $name';
+  }
+
+  @override
+  String get payoutDetails => 'Receiving money';
+
+  @override
+  String get payoutDetailsOrganizerBody =>
+      'Members see this when they pay you their installment.';
+
+  @override
+  String get payoutDetailsMemberBody =>
+      'The organizer sees this when they hand over your turn.';
+
+  @override
+  String get payoutInstapay => 'InstaPay';
+
+  @override
+  String get payoutWallet => 'Mobile wallet';
+
+  @override
+  String get payoutIban => 'Bank account';
+
+  @override
+  String get payoutOther => 'Other';
+
+  @override
+  String get payoutInstapayHint => 'InstaPay address or number';
+
+  @override
+  String get payoutWalletHint => 'Wallet number';
+
+  @override
+  String get payoutIbanHint => 'IBAN or account number';
+
+  @override
+  String get payoutOtherHint => 'How to pay you';
+
+  @override
+  String get payoutValueInvalid => 'Write 3 to 64 characters.';
+
+  @override
+  String get payoutPrivacy =>
+      'Only people in this circle who pay you can see it.';
+
+  @override
+  String get payoutSaved => 'Saved';
+
+  @override
+  String get payoutRemove => 'Remove my details';
+
+  @override
+  String get payoutRemoved => 'Removed';
+
+  @override
+  String get proofAttach => 'Photo of the transfer';
+
+  @override
+  String get proofAttachBody =>
+      'A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.';
+
+  @override
+  String get proofAttachOptional => 'Attach a photo of the transfer';
+
+  @override
+  String get proofFromGallery => 'Choose from photos';
+
+  @override
+  String get proofFromCamera => 'Take a photo';
+
+  @override
+  String get proofTooLarge =>
+      'This photo is too large. Try a screenshot instead.';
+
+  @override
+  String get proofPickFailed => 'Could not open the photo. Try again.';
+
+  @override
+  String get proofAttached => 'Photo attached';
+
+  @override
+  String get proofAttachedLabel => 'Transfer photo attached';
+
+  @override
+  String get proofView => 'See the photo';
+
+  @override
+  String get proofOptions => 'Photo options';
+
+  @override
+  String get proofChange => 'Change the photo';
+
+  @override
+  String get proofRemove => 'Remove the photo';
+
+  @override
+  String get proofRemoveTitle => 'Remove the photo?';
+
+  @override
+  String get proofRemoveBody => 'The organizer will no longer see it.';
+
+  @override
+  String get proofRemoved => 'Photo removed';
+
+  @override
+  String proofTitle(String name) {
+    return '$name\'s transfer';
+  }
+
+  @override
+  String get proofNote =>
+      'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.';
+
+  @override
+  String get phoneSameNumber =>
+      'This is your current number and it is already confirmed. To change it, enter a new number.';
+
+  @override
+  String get proName => 'Daira Pro';
+
+  @override
+  String get proActive => 'Active';
+
+  @override
+  String get proGivenNoEnd => 'Active · a gift from the Daira team';
+
+  @override
+  String proGivenUntil(String date) {
+    return 'Active until $date · a gift from the Daira team';
+  }
+
+  @override
+  String proRenews(String date) {
+    return 'Active · renews on $date';
+  }
+
+  @override
+  String proEnds(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get currencySearch => 'Search by name or code';
+
+  @override
+  String get currencyNone => 'No currency matches.';
+
+  @override
+  String get currencySuggested => 'Suggested';
+
+  @override
+  String get currencyAll => 'All currencies';
+
+  @override
+  String get proTagline => 'Unlimited active circles for organizers';
+
+  @override
+  String proLimitReached(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You organize $count active circles, the free limit. Your current circles carry on as usual.',
+      one:
+          'You organize 1 active circle, the free limit. Your current circles carry on as usual.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proBenefitUnlimited => 'Start as many active circles as you need';
+
+  @override
+  String get proBenefitMembers => 'Members never pay anything';
+
+  @override
+  String get proBenefitFree =>
+      'Recording payments, reminders and payment proof stay free for everyone';
+
+  @override
+  String get proYearly => 'Yearly';
+
+  @override
+  String get proMonthly => 'Monthly';
+
+  @override
+  String proPerYear(String price) {
+    return '$price / year';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String proTrialDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free',
+      one: '1 day free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get proStartTrial => 'Start free trial';
+
+  @override
+  String get proSubscribe => 'Subscribe';
+
+  @override
+  String proTrialNote(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Free for $days days, then $price. Cancel before it ends and you pay nothing.',
+      one:
+          'Free for 1 day, then $price. Cancel before it ends and you pay nothing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proRenewalNote(String store) {
+    return 'The subscription renews automatically at the same price until you cancel. Cancel any time in $store, at least 24 hours before it renews.';
+  }
+
+  @override
+  String get proRestore => 'Restore purchases';
+
+  @override
+  String get proNothingToRestore =>
+      'No active subscription was found for the store account on this phone.';
+
+  @override
+  String get proActivated => 'Daira Pro is on. Thank you!';
+
+  @override
+  String get proPending =>
+      'The store is still processing the payment. Daira Pro starts as soon as it completes.';
+
+  @override
+  String get proStoreUnavailable =>
+      'The store isn\'t available right now. Try again shortly.';
+
+  @override
+  String get proCheckUnavailable =>
+      'The purchase couldn\'t be confirmed right now. It completes on its own, or tap «Restore purchases» later.';
+
+  @override
+  String get proManage => 'Manage';
+
+  @override
+  String get proLimitError =>
+      'You\'ve reached the free limit of active circles.';
+
+  @override
+  String get proPurchaseInUse =>
+      'This subscription belongs to another Daira account.';
+
+  @override
+  String get proPurchaseInvalid =>
+      'The store didn\'t confirm this subscription.';
+
+  @override
+  String get updateSheetTitle => 'A new version of Daira';
+
+  @override
+  String get updateSheetBody =>
+      'Update to get the latest features and improvements.';
+
+  @override
+  String updateFromStore(String store) {
+    return 'Update from $store';
+  }
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
 }

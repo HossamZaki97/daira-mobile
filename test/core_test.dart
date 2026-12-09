@@ -1,10 +1,12 @@
 import 'package:daira/app/router.dart';
 import 'package:daira/core/config.dart';
+import 'package:daira/core/models/account.dart';
 import 'package:daira/core/models/activity.dart';
 import 'package:daira/core/models/app_settings.dart';
 import 'package:daira/core/models/circle.dart';
 import 'package:daira/core/models/contacts.dart';
 import 'package:daira/core/models/money.dart';
+import 'package:daira/core/pro_store.dart';
 import 'package:daira/core/providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -241,6 +243,39 @@ void main() {
       expect(go(StartupStatus.ready, true, Routes.signIn), Routes.home);
       expect(go(StartupStatus.ready, true, Routes.splash), Routes.home);
       expect(go(StartupStatus.ready, true, Routes.home), isNull);
+    });
+  });
+
+  group('Daira Pro', () {
+    test('plan from /me: enabled, products, trial and limits survive the local copy', () {
+      final plan = Plan.fromJson({
+        'pro': false,
+        'enabled': true,
+        'products': ['daira_pro_monthly', 'daira_pro_yearly'],
+        'trial_days': 7,
+        'active_circles': 2,
+        'free_active_circles': 2,
+      });
+      final copy = Plan.fromJson(plan.toJson());
+      expect(copy.enabled, isTrue);
+      expect(copy.products, ['daira_pro_monthly', 'daira_pro_yearly']);
+      expect((copy.trialDays, copy.activeCircles, copy.freeActiveCircles), (7, 2, 2));
+      expect(copy.fromStore, isFalse);
+    });
+
+    test('older servers send no enabled flag: no paywall', () {
+      final plan = Plan.fromJson({'pro': true, 'platform': 'staff'});
+      expect(plan.enabled, isFalse);
+      expect(plan.products, isEmpty);
+      expect(Plan.fromJson({'pro': true, 'platform': 'ios'}).fromStore, isTrue);
+    });
+
+    test('Google Play trial periods', () {
+      expect(isoDays('P7D'), 7);
+      expect(isoDays('P1W'), 7);
+      expect(isoDays('P2W'), 14);
+      expect(isoDays('P1M'), 30);
+      expect(isoDays('nonsense'), 0);
     });
   });
 }

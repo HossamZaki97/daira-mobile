@@ -1,16 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app/router.dart';
+import '../../core/api/api_client.dart' show newCommandId;
+import '../../core/api/api_exception.dart';
 import '../../core/models/circle.dart';
 import '../../core/models/money.dart';
 import '../../core/providers.dart';
+import '../../core/review_prompt.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
+import '../account/pro_sheet.dart';
 import '../common.dart';
 import '../state.dart';
+import 'extras.dart';
 import 'payments.dart';
 import 'turns.dart';
 
@@ -117,10 +122,26 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
     if (ok) await _run('dispute:${r.number}', () => _controller.disputeReceipt(r.number), done: t.disputeDone);
   }
 
+  /// Organizer: start the same circle again as a draft (same members, amount and schedule).
+  Future<void> _repeat(Circle c) => _run('repeat', () async {
+    final copy = await ref.read(circlesRepositoryProvider).repeat(c.id, newCommandId());
+    refreshLists(ref.invalidate);
+    if (!mounted) return;
+    // Open the new draft right away; the toast shows on top of it (not after coming back).
+    showToast(context, context.l10n.repeatCircleDone, tone: Tone.success);
+    context.push(Routes.circle(copy.id));
+  });
+
   Future<void> _receipt(Round r) async {
     final t = context.l10n;
     final ok = await confirmDialog(context, title: t.confirmReceiptTitle, body: t.confirmReceiptBody, confirm: t.actionReceipt);
-    if (ok) await _run('receipt:${r.number}', () => _controller.receipt(r.number), done: t.receiptDone);
+    if (ok) {
+      await _run('receipt:${r.number}', () async {
+        await _controller.receipt(r.number);
+        // A good moment for the store's own rating prompt (never after an error).
+        ReviewPrompt.afterGoodMoment(ref.read(preferencesProvider));
+      }, done: t.receiptDone);
+    }
   }
 
   /// Organizer: record the selected installments in one step (method and note optional).
@@ -179,9 +200,21 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
           children: [
             if (c.status == CircleStatus.suspended)
               _Gap(InlineBanner(title: t.circleSuspendedTitle, body: t.circleSuspendedBody, tone: Tone.danger)),
-            if (c.status == CircleStatus.cancelled) _Gap(InlineBanner(title: t.circleCancelledTitle, tone: Tone.danger)),
+            if (c.status == CircleStatus.cancelled)
+              _Gap(
+                InlineBanner(
+                  title: t.circleCancelledTitle,
+                  tone: Tone.danger,
+                ),
+              ),
             if (c.status == CircleStatus.completed)
-              _Gap(InlineBanner(title: t.circleCompletedTitle, tone: Tone.success, icon: AppIcons.confirmed)),
+              _Gap(
+                InlineBanner(
+                  title: t.circleCompletedTitle,
+                  tone: Tone.success,
+                  icon: AppIcons.confirmed,
+                ),
+              ),
             if (c.status == CircleStatus.draft) _DraftCard(c),
             if (_disputable(c) case final last?)
               _Gap(
@@ -199,7 +232,7 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
 
             if (c.status != CircleStatus.draft) ...[
               const SizedBox(height: Space.md),
-              _QuickActions(c),
+              _QuickActions(c, onRepeat: () => _repeat(c)),
             ],
 
             // --- what I must do now
@@ -268,7 +301,7 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
           icon: AppIcons.pay,
           title: t.yourPayment,
           trailing: MyPaymentChip(mine.state, overdue: mine.overdue),
-          child: _MyPayment(obligation: mine, busy: _busy.contains('report:${mine.id}'), onPaid: () => _report(mine)),
+          child: _MyPayment(circle: c, obligation: mine, busy: _busy.contains('report:${mine.id}'), onPaid: () => _report(mine)),
         ),
       if (round.state == RoundState.payoutReported && round.recipientId == c.actorMemberId)
         _ActionCard(
@@ -298,6 +331,10 @@ class _CircleBodyState extends ConsumerState<_CircleBody> {
               Text(t.readyForPayoutBody(round.recipient), style: context.text.bodyMedium),
               const SizedBox(height: Space.xs),
               AmountText(round.expected, large: true),
+              if (c.member(round.recipientId) case Member(:final payoutKind?, :final payoutValue?)) ...[
+                const SizedBox(height: Space.sm),
+                PayoutDetails(title: round.recipient, kind: payoutKind, value: payoutValue),
+              ],
               const SizedBox(height: Space.md),
               AppButton(
                 label: t.actionPayout,
@@ -537,8 +574,9 @@ class _DueStrip extends StatelessWidget {
 
 /// Everything that used to hide behind ⋯, as visible tiles.
 class _QuickActions extends ConsumerWidget {
-  const _QuickActions(this.circle);
+  const _QuickActions(this.circle, {required this.onRepeat});
   final Circle circle;
+  final VoidCallback onRepeat;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -547,8 +585,11 @@ class _QuickActions extends ConsumerWidget {
     final active = c.status == CircleStatus.active;
     final turnOrder = ref.watch(settingsProvider)?.features.turnOrder ?? true;
     final controller = ref.read(circleProvider(c.id).notifier);
+    final finished = c.status == CircleStatus.completed || c.status == CircleStatus.cancelled;
     return ActionTiles(
       children: [
+        // Finished circle: starting it again is the organizer's main next step, so it comes first.
+        if (c.isOrganizer && finished) ActionTile(icon: AppIcons.repeat, label: t.repeatCircle, onTap: onRepeat),
         ActionTile(icon: AppIcons.table, label: t.installmentsTable, onTap: () => context.push(Routes.installments(c.id))),
         if (c.isOrganizer && active && turnOrder && c.futureRounds.length > 1)
           ActionTile(icon: AppIcons.reorder, label: t.turnOrder, onTap: () => context.push(Routes.turnOrder(c.id))),
@@ -564,6 +605,14 @@ class _QuickActions extends ConsumerWidget {
             label: c.muted ? t.unmuteReminders : t.muteReminders,
             onTap: () => runCircleAction(context, () => controller.mute(!c.muted), done: c.muted ? t.unmutedDone : t.mutedDone),
           ),
+        if (c.me case final me? when active || c.status == CircleStatus.suspended)
+          ActionTile(
+            icon: AppIcons.bank,
+            label: t.payoutDetails,
+            // The organizer collects the installments: nudge until members know where to pay.
+            dot: c.isOrganizer && me.payoutValue == null,
+            onTap: () => showAppSheet<void>(context, builder: (_) => PayoutSheet(circle: c, member: me)),
+          ),
         ActionTile(icon: AppIcons.history, label: t.activityLog, onTap: () => context.push(Routes.activity(c.id))),
       ],
     );
@@ -571,7 +620,8 @@ class _QuickActions extends ConsumerWidget {
 }
 
 class _MyPayment extends StatelessWidget {
-  const _MyPayment({required this.obligation, required this.busy, required this.onPaid});
+  const _MyPayment({required this.circle, required this.obligation, required this.busy, required this.onPaid});
+  final Circle circle;
   final Obligation obligation;
   final bool busy;
   final VoidCallback onPaid;
@@ -580,10 +630,16 @@ class _MyPayment extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.l10n;
     final o = obligation;
+    // Members pay the organizer: show where, when the organizer wrote it.
+    final organizer = circle.isOrganizer ? null : circle.members.where((m) => m.organizer).firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AmountText(o.amount, large: true),
+        if (organizer case Member(:final name, :final payoutKind?, :final payoutValue?)) ...[
+          const SizedBox(height: Space.sm),
+          PayoutDetails(title: t.payTo(name), kind: payoutKind, value: payoutValue),
+        ],
         if (o.state == ObligationState.pending && o.reason != null) ...[
           const SizedBox(height: Space.sm),
           InlineBanner(title: t.notReceivedReason(o.reason!), body: t.notReceivedHint, tone: Tone.danger),
@@ -595,6 +651,11 @@ class _MyPayment extends StatelessWidget {
           AppButton(label: t.actionPaid, icon: AppIcons.pay, loading: busy, onPressed: onPaid),
         ] else
           Text(t.waitingOrganizer, style: context.text.bodyMedium),
+        // Optional photo of the transfer, before or after «دفعت», until the organizer confirms.
+        if (!circle.isOrganizer) ...[
+          const SizedBox(height: Space.xs),
+          MyProof(circleId: circle.id, obligation: o),
+        ],
       ],
     );
   }
@@ -612,16 +673,31 @@ class _DraftCard extends ConsumerStatefulWidget {
 class _DraftCardState extends ConsumerState<_DraftCard> {
   bool _busy = false;
 
-  Future<void> _activate() async {
+  Future<void> _activate({bool confirmed = false}) async {
     final t = context.l10n;
-    final ok = await confirmDialog(context, title: t.startCircleTitle, body: t.startCircleBody, confirm: t.startCircle);
-    if (!ok || !mounted) return;
+    if (!confirmed) {
+      final ok = await confirmDialog(context, title: t.startCircleTitle, body: t.startCircleBody, confirm: t.startCircle);
+      if (!ok || !mounted) return;
+    }
     setState(() => _busy = true);
     try {
       await ref.read(circleProvider(widget.circle.id).notifier).activate(widget.circle.version);
       if (mounted) showToast(context, t.circleStarted, tone: Tone.success);
     } catch (error) {
-      if (mounted) showError(context, error);
+      if (!mounted) return;
+      if (error is ApiException && error.code == 'plan_limit') {
+        // Over the free limit: offer «دايرة برو», then start the circle once it is on.
+        setState(() => _busy = false);
+        final started = await offerProForLimit(context, ref, error);
+        if (!mounted) return;
+        if (started == true) {
+          await _activate(confirmed: true);
+        } else if (started == null) {
+          showError(context, error);
+        }
+        return;
+      }
+      showError(context, error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

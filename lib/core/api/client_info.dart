@@ -50,12 +50,39 @@ class ClientInfo {
       platform: platform,
       version: version,
       build: build,
-      device: Platform.operatingSystemVersion.replaceAll(RegExp(r'[^\x20-\x7E]'), ''),
+      device: await _deviceName(platform),
       country: region.length == 2 ? region.toUpperCase() : '',
     );
   }
 
   static const _device = MethodChannel('daira/device');
+
+  /// «Xiaomi Redmi Note 9S | Android 12» or «iPhone | iOS 18.1» (ASCII, it is a header); the server
+  /// shows « | » as « · » in the connected-devices list.
+  static Future<String> _deviceName(String platform) async {
+    if (platform == 'android') {
+      try {
+        final model = await _device.invokeMethod<String>('model') ?? '';
+        if (model.isNotEmpty) return asciiOnly(model);
+      } catch (_) {}
+      return 'Android';
+    }
+    if (platform == 'ios') {
+      final view = PlatformDispatcher.instance.views.firstOrNull;
+      final shortest = view == null ? 0.0 : view.physicalSize.shortestSide / view.devicePixelRatio;
+      return iosDeviceName(Platform.operatingSystemVersion, tablet: shortest >= 600);
+    }
+    return asciiOnly(Platform.operatingSystemVersion);
+  }
+
+  /// iOS reports «Version 18.1 (Build 22B83)»; people read «iPhone | iOS 18.1».
+  static String iosDeviceName(String osVersion, {bool tablet = false}) {
+    final version = RegExp(r'([0-9]+(?:\.[0-9]+)*)').firstMatch(osVersion)?.group(1);
+    final name = tablet ? 'iPad' : 'iPhone';
+    return version == null ? name : '$name | iOS $version';
+  }
+
+  static String asciiOnly(String value) => value.replaceAll(RegExp(r'[^\x20-\x7E]'), '').trim();
 
   static Future<String> _country(String platform) async {
     if (platform == 'android') {

@@ -1,1 +1,3 @@
 CFBundleDisplayName = "Daira";
+NSCameraUsageDescription = "Scan Daira account QR codes to add circle members, and take a photo of a transfer receipt.";
+NSPhotoLibraryUsageDescription = "Choose a photo or screenshot of a transfer receipt to show the circle organizer.";

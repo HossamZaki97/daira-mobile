@@ -9,6 +9,7 @@ class AppSettings {
     required this.signupEnabled,
     required this.features,
     required this.currencies,
+    this.catalog = const [],
     required this.defaultCurrency,
     required this.suggestedCurrency,
     required this.limits,
@@ -27,6 +28,7 @@ class AppSettings {
     signupEnabled: json['signup_enabled'] != false,
     features: Features.fromJson(json.obj('features')),
     currencies: [for (final c in json.list('currencies')) Currency.fromJson(c)],
+    catalog: [for (final c in json.list('currency_catalog')) Currency.fromJson(c)],
     defaultCurrency: json.str('default_currency', 'EGP'),
     suggestedCurrency: json.str('suggested_currency', json.str('default_currency', 'EGP')),
     limits: Limits.fromJson(json.obj('limits')),
@@ -43,7 +45,14 @@ class AppSettings {
   final UpdateInfo update;
   final bool signupEnabled;
   final Features features;
+  /// The popular currencies (Settings → Currencies).
   final List<Currency> currencies;
+
+  /// Every currency a circle may use, popular first, with names (servers before 1.4: empty).
+  final List<Currency> catalog;
+
+  /// What the currency picker offers.
+  List<Currency> get pickable => catalog.isNotEmpty ? catalog : currencies;
   final String defaultCurrency;
 
   /// From the phone's country when that currency is allowed, otherwise the default.
@@ -61,7 +70,7 @@ class AppSettings {
   final bool reviewEnabled;
 
   Currency? currency(String code) {
-    for (final c in currencies) {
+    for (final c in pickable) {
       if (c.code == code) return c;
     }
     return null;
@@ -116,29 +125,57 @@ class UpdateInfo {
 }
 
 class Features {
-  const Features({this.invitations = true, this.importHistory = true, this.multiShares = true, this.turnOrder = true});
+  const Features({
+    this.invitations = true,
+    this.importHistory = true,
+    this.multiShares = true,
+    this.turnOrder = true,
+    this.emailLogin = false,
+  });
 
   factory Features.fromJson(Json json) => Features(
     invitations: json['invitations'] != false,
     importHistory: json['import_history'] != false,
     multiShares: json['multi_shares'] != false,
     turnOrder: json['turn_order'] != false,
+    emailLogin: json['email_login'] == true,
   );
 
   final bool invitations;
   final bool importHistory;
   final bool multiShares;
   final bool turnOrder;
+
+  /// «Sign in with email». Off by default: the phone number is the way in. The email screens stay
+  /// in the app, so turning this on in Odoo brings them back without an update.
+  final bool emailLogin;
 }
 
 class Currency {
-  const Currency({required this.code, required this.decimals, this.symbol = ''});
-  factory Currency.fromJson(Json json) =>
-      Currency(code: json.str('code'), decimals: json.integer('decimals', 2), symbol: json.str('symbol'));
+  const Currency({required this.code, required this.decimals, this.symbol = '', this.name = '', this.popular = false});
+  factory Currency.fromJson(Json json) => Currency(
+    code: json.str('code'),
+    decimals: json.integer('decimals', 2),
+    symbol: json.str('symbol'),
+    name: json.str('name'),
+    popular: json['popular'] == true,
+  );
 
   final String code;
   final int decimals;
   final String symbol;
+
+  /// In the person's language, e.g. «روبية باكستاني»; empty from servers before 1.4.
+  final String name;
+
+  /// Listed in Settings → Currencies: shown first in the picker.
+  final bool popular;
+
+  /// For search: code, name and symbol, case-insensitive.
+  bool matches(String query) {
+    final q = query.trim().toLowerCase();
+    return q.isEmpty || code.toLowerCase().contains(q) || name.toLowerCase().contains(q) || symbol.toLowerCase() == q;
+  }
 }
 
 class Limits {

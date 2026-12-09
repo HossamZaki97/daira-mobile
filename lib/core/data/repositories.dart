@@ -85,9 +85,10 @@ class AccountRepository {
   Future<void> changePassword(String current, String next) =>
       _api.post('/me/password', body: {'current_password': current, 'new_password': next});
 
-  /// Blocked by the server while the person is in an active circle (`active_membership`).
-  Future<void> deleteAccount(String password) async {
-    await _api.delete('/me', body: {'password': password});
+  /// In an active circle the server first answers `active_membership` (role and circle names in the
+  /// error details); after the person confirms, [confirmActive] deletes anyway.
+  Future<void> deleteAccount(String password, {bool confirmActive = false}) async {
+    await _api.delete('/me', body: {'password': password, if (confirmActive) 'confirm_active': true});
     await _api.endSession();
   }
 
@@ -101,6 +102,18 @@ class AccountRepository {
       (await _api.post('/me/devices', body: {'token': token, 'platform': platform, 'lang': lang})).str('id');
 
   Future<void> forgetDevice(String id) => _api.delete('/me/devices/$id');
+
+  /// After a store purchase or «Restore purchases»: Odoo checks it with the store, then the profile
+  /// is reloaded so every screen sees Pro. [storeRef] is the purchase token (Google Play) or the
+  /// transaction id (App Store).
+  Future<Profile> registerPurchase({required String platform, required String productId, required String storeRef}) async {
+    await _api.post('/me/subscriptions', body: {
+      'platform': platform,
+      'product_id': productId,
+      if (platform == 'ios') 'transaction_id': storeRef else 'purchase_token': storeRef,
+    });
+    return me();
+  }
 
   Future<HomeData> home() async => HomeData.fromJson(await _api.get('/home'));
 }
@@ -130,6 +143,25 @@ class CirclesRepository {
   Future<Circle> activate(String id, int version, String commandId) async => Circle.fromJson(
     await _api.post('/circles/$id/activate', body: {'version': version}, idempotencyKey: commandId),
   );
+
+  /// Organizer: a new draft with the same members, amount and schedule, from a finished circle.
+  Future<Circle> repeat(String id, String commandId) async =>
+      Circle.fromJson(await _api.post('/circles/$id/repeat', body: const {}, idempotencyKey: commandId));
+
+  /// Where a member receives money; empty [kind] and [value] clear it.
+  Future<void> setPayout(String circleId, String memberId, {required String kind, required String value}) =>
+      _api.patch('/circles/$circleId/members/$memberId/payout', body: {'kind': kind, 'value': value});
+
+  /// Payer: a photo of the transfer, already compressed by the app (JPEG, base64).
+  Future<void> attachProof(String circleId, String obligationId, String base64Jpeg) =>
+      _api.post('/circles/$circleId/obligations/$obligationId/proof', body: {'image': base64Jpeg});
+
+  /// Payer or organizer: the photo as base64.
+  Future<String> readProof(String circleId, String obligationId) async =>
+      (await _api.get('/circles/$circleId/obligations/$obligationId/proof')).str('image');
+
+  Future<void> removeProof(String circleId, String obligationId) =>
+      _api.delete('/circles/$circleId/obligations/$obligationId/proof');
 
   /// Organizer: delete a draft (never a started circle).
   Future<void> deleteDraft(String id) => _api.delete('/circles/$id');

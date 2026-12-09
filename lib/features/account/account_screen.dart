@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,12 +8,15 @@ import '../../core/api/api_exception.dart';
 import '../../core/models/account.dart';
 import '../../core/providers.dart';
 import '../../core/push.dart';
+import '../../core/review_prompt.dart';
 import '../../design/design.dart';
 import '../../l10n/messages.dart';
 import '../common.dart';
 import '../contacts/link_sheets.dart';
 import '../state.dart';
 import '../settings/preference_controls.dart';
+import '../startup/gate_screens.dart' show openStore;
+import 'pro_sheet.dart';
 
 /// Profile, preferences, security, help, sign out.
 class AccountScreen extends ConsumerWidget {
@@ -67,6 +70,7 @@ class AccountScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: Space.sm),
+          if (profile?.plan case final plan? when plan.pro || plan.enabled) ...[_ProCard(plan), const SizedBox(height: Space.sm)],
           if (profile?.isReview == true) InlineBanner(title: t.phoneReviewNotice, tone: Tone.info),
           const AccountIdCard(),
           SectionHeader(t.circlesAndLinks),
@@ -89,7 +93,7 @@ class AccountScreen extends ConsumerWidget {
               value: ref.watch(localeProvider).languageCode == 'ar' ? t.arabic : t.english,
               onTap: () => showAppSheet<void>(
                 context,
-                builder: (_) => _ChoiceSheet(title: t.language, child: const LanguageSelector()),
+                builder: (context) => _ChoiceSheet(title: context.l10n.language, child: const LanguageSelector()),
               ),
             ),
             NavRow(
@@ -102,7 +106,7 @@ class AccountScreen extends ConsumerWidget {
               },
               onTap: () => showAppSheet<void>(
                 context,
-                builder: (_) => _ChoiceSheet(title: t.appearance, child: const ThemeSelector()),
+                builder: (context) => _ChoiceSheet(title: context.l10n.appearance, child: const ThemeSelector()),
               ),
             ),
           ]),
@@ -117,12 +121,22 @@ class AccountScreen extends ConsumerWidget {
           ],
           SectionHeader(t.helpAndAbout),
           group([
+            if (ref.watch(settingsProvider)?.update case final update?
+                when update.available && !update.required && update.storeUrl != null)
+              NavRow(
+                icon: AppIcons.update,
+                title: t.updateAvailableTitle,
+                value: update.latestVersion,
+                onTap: () => openStore(update.storeUrl!),
+              ),
             if (content.contains('faq'))
               NavRow(icon: AppIcons.help, title: t.faq, onTap: () => context.push(Routes.content('faq'))),
             if (content.contains('help'))
               NavRow(icon: AppIcons.info, title: t.help, onTap: () => context.push(Routes.content('help'))),
             NavRow(icon: AppIcons.document, title: t.terms, onTap: () => context.push(Routes.content('terms'))),
             NavRow(icon: AppIcons.privacy, title: t.privacy, onTap: () => context.push(Routes.content('privacy'))),
+            if (ref.watch(settingsProvider)?.update.storeUrl case final storeUrl?)
+              NavRow(icon: AppIcons.rate, title: t.rateDaira, onTap: () => ReviewPrompt.openStorePage(storeUrl)),
           ]),
           const SizedBox(height: Space.xl),
           group([
@@ -291,6 +305,9 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
   bool _busy = false;
   Object? _error;
 
+  /// Set when the server said the person is in an active circle; the next tap deletes anyway.
+  ApiException? _active;
+
   @override
   void dispose() {
     _password.dispose();
@@ -308,10 +325,18 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final done = context.l10n.accountDeleted;
     try {
-      await ref.read(accountRepositoryProvider).deleteAccount(_password.text);
+      await ref.read(accountRepositoryProvider).deleteAccount(_password.text, confirmActive: _active != null);
+      // Signing out replaces this screen and dismisses this sheet; only the confirmation is left to show.
       if (messenger != null && messenger.mounted) {
         showToastOn(messenger, done, tone: Tone.success);
       }
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        // In an active circle: show what happens, the next tap deletes anyway.
+        error.code == 'active_membership' ? _active = error : _error = error;
+        _busy = false;
+      });
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -326,13 +351,18 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
   Widget build(BuildContext context) {
     final t = context.l10n;
     final error = _error;
-    final message = error is ApiException && error.code == 'active_membership'
-        ? t.deleteBlocked
-        : error is ApiException && error.code == 'invalid_credentials'
+    final message = error is ApiException && error.code == 'invalid_credentials'
         ? t.wrongPassword
         : error == null
         ? null
         : t.error(error);
+    final active = _active;
+    final circles = (active?.details['circles'] as List?)?.whereType<String>().join('، ') ?? '';
+    final warning = active == null
+        ? null
+        : active.details['role'] == 'organizer'
+        ? t.deleteActiveOrganizer(circles)
+        : t.deleteActiveMember(circles);
     return Form(
       key: _form,
       child: Column(
@@ -343,6 +373,7 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
           const SizedBox(height: Space.xs),
           Text(t.deleteBody, style: context.text.bodyMedium?.copyWith(color: context.colors.textMuted)),
           const SizedBox(height: Space.lg),
+          if (warning != null) ...[InlineBanner(title: warning, tone: Tone.pending), const SizedBox(height: Space.md)],
           if (message != null) ...[InlineBanner(title: message, tone: Tone.danger), const SizedBox(height: Space.md)],
           AppTextField(
             controller: _password,
@@ -354,7 +385,12 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
             validator: (v) => (v ?? '').isEmpty ? t.requiredField : null,
           ),
           const SizedBox(height: Space.lg),
-          AppButton(kind: ButtonKind.danger, label: t.deleteForever, loading: _busy, onPressed: _delete),
+          AppButton(
+            kind: ButtonKind.danger,
+            label: active == null ? t.deleteForever : t.deleteConfirmActive,
+            loading: _busy,
+            onPressed: _delete,
+          ),
           const SizedBox(height: Space.xs),
           AppButton.text(label: t.cancel, onPressed: _busy ? null : () => Navigator.pop(context)),
         ],
@@ -382,4 +418,51 @@ Widget _phoneRow(BuildContext context, WidgetRef ref, Profile? profile) {
     // A confirmed number changes only through WhatsApp.
     onTap: verified && !canConfirm ? null : () => context.push(verified ? Routes.changePhone : Routes.attachPhone),
   );
+}
+
+/// «دايرة برو»: on (where it comes from, until when, manage in the store), or offered when
+/// subscriptions apply to the account (one quiet card that opens the paywall).
+class _ProCard extends ConsumerWidget {
+  const _ProCard(this.plan);
+  final Plan plan;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.l10n;
+    final colors = context.colors;
+    final end = plan.expiresAt;
+    final status = switch (plan.platform) {
+      _ when !plan.pro => t.proTagline,
+      'staff' => end == null ? t.proGivenNoEnd : t.proGivenUntil(t.date(end)),
+      _ when end == null => t.proActive,
+      _ => plan.autoRenew ? t.proRenews(t.date(end)) : t.proEnds(t.date(end)),
+    };
+    return AppCard(
+      onTap: plan.pro ? null : () => showProSheet(context, ref),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: colors.accentContainer, shape: BoxShape.circle),
+            child: Icon(AppIcons.organizer, size: 22, color: colors.primary),
+          ),
+          const SizedBox(width: Space.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.proName, style: context.text.titleSmall),
+                Text(status, style: context.text.bodySmall),
+              ],
+            ),
+          ),
+          if (plan.pro && plan.fromStore)
+            AppButton.text(label: t.proManage, onPressed: () => openManageSubscription(plan))
+          else if (!plan.pro)
+            DirectionalIcon(AppIcons.forward, size: 18, color: colors.textDisabled),
+        ],
+      ),
+    );
+  }
 }

@@ -243,7 +243,12 @@ class ApiClient {
     }
 
     final error = envelope.obj('error');
-    final failure = ApiException(error.str('code', 'unavailable'), status: status, field: error.strOrNull('field'));
+    final failure = ApiException(
+      error.str('code', 'unavailable'),
+      status: status,
+      field: error.strOrNull('field'),
+      details: error,
+    );
 
     if (auth && failure.code == 'session_expired' && !retried) {
       if (session.value != null && session.value!.accessToken != bearer) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/models/money.dart';
 import '../icons.dart';
@@ -226,6 +226,8 @@ Future<T?> showAppSheet<T>(BuildContext context, {required WidgetBuilder builder
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  // On tablets the sheet keeps the content width instead of stretching edge to edge.
+  constraints: const BoxConstraints(maxWidth: Sizes.maxContent),
   // Over the tab bar too, like every sheet in the app.
   useRootNavigator: true,
   builder: (context) => Padding(

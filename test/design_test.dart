@@ -1,14 +1,14 @@
 import 'package:daira/core/models/money.dart';
 import 'package:daira/design/design.dart';
 import 'package:daira/l10n/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _host(Widget child, {ThemeData? theme, Locale locale = const Locale('ar')}) => MaterialApp(
   theme: theme ?? DairaTheme.light,
   locale: locale,
   supportedLocales: AppLocalizations.supportedLocales,
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  localizationsDelegates: appLocalizationsDelegates,
   home: Scaffold(body: Center(child: child)),
 );
 

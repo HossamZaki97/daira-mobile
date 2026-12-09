@@ -35,6 +35,9 @@ abstract final class Sizes {
 
   /// Content never grows wider than this on tablets.
   static const double maxContent = 600;
+
+  /// From this width (tablets in landscape) the tabs become a side rail.
+  static const double railBreakpoint = 840;
 }
 
 abstract final class Motion {

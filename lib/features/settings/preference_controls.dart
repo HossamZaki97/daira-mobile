@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -29,14 +29,19 @@ class LanguageSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.l10n;
     final code = ref.watch(localeProvider).languageCode;
-    return SegmentedButton<String>(
-      showSelectedIcon: false,
-      segments: [
-        ButtonSegment(value: 'ar', label: Text(t.arabic)),
-        ButtonSegment(value: 'en', label: Text(t.english)),
-      ],
-      selected: {code},
-      onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first),
+    // العربية always on the right and English on the left, in both languages, so the choice does not
+    // jump to the other side when the app's direction flips.
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: SegmentedButton<String>(
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(value: 'ar', label: Text(t.arabic, textDirection: TextDirection.rtl)),
+          ButtonSegment(value: 'en', label: Text(t.english, textDirection: TextDirection.ltr)),
+        ],
+        selected: {code},
+        onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first),
+      ),
     );
   }
 }

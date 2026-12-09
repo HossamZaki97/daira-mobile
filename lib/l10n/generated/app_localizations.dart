@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRequiredBody.
   ///
   /// In en, this message translates to:
-  /// **'This version is no longer supported. Update from the store to keep using Daira.'**
+  /// **'A new version of Daira is ready. Update to continue; your circles and data stay as they are.'**
   String get updateRequiredBody;
 
   /// No description provided for @updateAvailableTitle.
@@ -1747,6 +1747,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account was deleted.'**
   String get accountDeleted;
+
+  /// No description provided for @deleteActiveMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a member of {circles}. Your place stays there as «Deleted account» so turns and payments are not affected, and the organizer will be told.'**
+  String deleteActiveMember(String circles);
+
+  /// No description provided for @deleteActiveOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'You organize {circles}. Deleting your account cancels these circles and tells every member. They keep the history to look back on.'**
+  String deleteActiveOrganizer(String circles);
+
+  /// No description provided for @deleteConfirmActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete anyway'**
+  String get deleteConfirmActive;
+
+  /// No description provided for @rateDaira.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Daira'**
+  String get rateDaira;
+
+  /// No description provided for @repeatCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this circle'**
+  String get repeatCircle;
+
+  /// No description provided for @repeatCircleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'A new draft with the same members is ready. Check the dates, then start it.'**
+  String get repeatCircleDone;
+
+  /// No description provided for @ntMemberAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{member} deleted their account. Their place in the circle stays and you can record their payments'**
+  String ntMemberAccountDeleted(String member);
 
   /// No description provided for @versionLabel.
   ///
@@ -4327,6 +4369,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp did not open?'**
   String get phoneManualOpen;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @payTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}'**
+  String payTo(String name);
+
+  /// No description provided for @payoutDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving money'**
+  String get payoutDetails;
+
+  /// No description provided for @payoutDetailsOrganizerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members see this when they pay you their installment.'**
+  String get payoutDetailsOrganizerBody;
+
+  /// No description provided for @payoutDetailsMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer sees this when they hand over your turn.'**
+  String get payoutDetailsMemberBody;
+
+  /// No description provided for @payoutInstapay.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay'**
+  String get payoutInstapay;
+
+  /// No description provided for @payoutWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get payoutWallet;
+
+  /// No description provided for @payoutIban.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get payoutIban;
+
+  /// No description provided for @payoutOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get payoutOther;
+
+  /// No description provided for @payoutInstapayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay address or number'**
+  String get payoutInstapayHint;
+
+  /// No description provided for @payoutWalletHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet number'**
+  String get payoutWalletHint;
+
+  /// No description provided for @payoutIbanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN or account number'**
+  String get payoutIbanHint;
+
+  /// No description provided for @payoutOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay you'**
+  String get payoutOtherHint;
+
+  /// No description provided for @payoutValueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 3 to 64 characters.'**
+  String get payoutValueInvalid;
+
+  /// No description provided for @payoutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in this circle who pay you can see it.'**
+  String get payoutPrivacy;
+
+  /// No description provided for @payoutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get payoutSaved;
+
+  /// No description provided for @payoutRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my details'**
+  String get payoutRemove;
+
+  /// No description provided for @payoutRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get payoutRemoved;
+
+  /// No description provided for @proofAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the transfer'**
+  String get proofAttach;
+
+  /// No description provided for @proofAttachBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A screenshot or photo of the receipt helps the organizer confirm your payment. Only you and the organizer see it.'**
+  String get proofAttachBody;
+
+  /// No description provided for @proofAttachOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a photo of the transfer'**
+  String get proofAttachOptional;
+
+  /// No description provided for @proofFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from photos'**
+  String get proofFromGallery;
+
+  /// No description provided for @proofFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get proofFromCamera;
+
+  /// No description provided for @proofTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large. Try a screenshot instead.'**
+  String get proofTooLarge;
+
+  /// No description provided for @proofPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the photo. Try again.'**
+  String get proofPickFailed;
+
+  /// No description provided for @proofAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached'**
+  String get proofAttached;
+
+  /// No description provided for @proofAttachedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer photo attached'**
+  String get proofAttachedLabel;
+
+  /// No description provided for @proofView.
+  ///
+  /// In en, this message translates to:
+  /// **'See the photo'**
+  String get proofView;
+
+  /// No description provided for @proofOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo options'**
+  String get proofOptions;
+
+  /// No description provided for @proofChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the photo'**
+  String get proofChange;
+
+  /// No description provided for @proofRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo'**
+  String get proofRemove;
+
+  /// No description provided for @proofRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo?'**
+  String get proofRemoveTitle;
+
+  /// No description provided for @proofRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer will no longer see it.'**
+  String get proofRemoveBody;
+
+  /// No description provided for @proofRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get proofRemoved;
+
+  /// No description provided for @proofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s transfer'**
+  String proofTitle(String name);
+
+  /// No description provided for @proofNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amount and date in your account before confirming. Photos are deleted 90 days after the circle ends.'**
+  String get proofNote;
+
+  /// No description provided for @phoneSameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your current number and it is already confirmed. To change it, enter a new number.'**
+  String get phoneSameNumber;
+
+  /// No description provided for @proName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daira Pro'**
+  String get proName;
+
+  /// No description provided for @proActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get proActive;
+
+  /// No description provided for @proGivenNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Active · a gift from the Daira team'**
+  String get proGivenNoEnd;
+
+  /// No description provided for @proGivenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date} · a gift from the Daira team'**
+  String proGivenUntil(String date);
+
+  /// No description provided for @proRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Active · renews on {date}'**
+  String proRenews(String date);
+
+  /// No description provided for @proEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String proEnds(String date);
+
+  /// No description provided for @currencySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or code'**
+  String get currencySearch;
+
+  /// No description provided for @currencyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No currency matches.'**
+  String get currencyNone;
+
+  /// No description provided for @currencySuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get currencySuggested;
+
+  /// No description provided for @currencyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All currencies'**
+  String get currencyAll;
+
+  /// No description provided for @proTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited active circles for organizers'**
+  String get proTagline;
+
+  /// No description provided for @proLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You organize 1 active circle, the free limit. Your current circles carry on as usual.} other{You organize {count} active circles, the free limit. Your current circles carry on as usual.}}'**
+  String proLimitReached(int count);
+
+  /// No description provided for @proBenefitUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Start as many active circles as you need'**
+  String get proBenefitUnlimited;
+
+  /// No description provided for @proBenefitMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members never pay anything'**
+  String get proBenefitMembers;
+
+  /// No description provided for @proBenefitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording payments, reminders and payment proof stay free for everyone'**
+  String get proBenefitFree;
+
+  /// No description provided for @proYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get proYearly;
+
+  /// No description provided for @proMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get proMonthly;
+
+  /// No description provided for @proPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / year'**
+  String proPerYear(String price);
+
+  /// No description provided for @proPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String proPerMonth(String price);
+
+  /// No description provided for @proTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day free} other{{days} days free}}'**
+  String proTrialDays(int days);
+
+  /// No description provided for @proStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get proStartTrial;
+
+  /// No description provided for @proSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get proSubscribe;
+
+  /// No description provided for @proTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Free for 1 day, then {price}. Cancel before it ends and you pay nothing.} other{Free for {days} days, then {price}. Cancel before it ends and you pay nothing.}}'**
+  String proTrialNote(int days, String price);
+
+  /// No description provided for @proRenewalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription renews automatically at the same price until you cancel. Cancel any time in {store}, at least 24 hours before it renews.'**
+  String proRenewalNote(String store);
+
+  /// No description provided for @proRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get proRestore;
+
+  /// No description provided for @proNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription was found for the store account on this phone.'**
+  String get proNothingToRestore;
+
+  /// No description provided for @proActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Daira Pro is on. Thank you!'**
+  String get proActivated;
+
+  /// No description provided for @proPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is still processing the payment. Daira Pro starts as soon as it completes.'**
+  String get proPending;
+
+  /// No description provided for @proStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn\'t available right now. Try again shortly.'**
+  String get proStoreUnavailable;
+
+  /// No description provided for @proCheckUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase couldn\'t be confirmed right now. It completes on its own, or tap «Restore purchases» later.'**
+  String get proCheckUnavailable;
+
+  /// No description provided for @proManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get proManage;
+
+  /// No description provided for @proLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the free limit of active circles.'**
+  String get proLimitError;
+
+  /// No description provided for @proPurchaseInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription belongs to another Daira account.'**
+  String get proPurchaseInUse;
+
+  /// No description provided for @proPurchaseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The store didn\'t confirm this subscription.'**
+  String get proPurchaseInvalid;
+
+  /// No description provided for @updateSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Daira'**
+  String get updateSheetTitle;
+
+  /// No description provided for @updateSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to get the latest features and improvements.'**
+  String get updateSheetBody;
+
+  /// No description provided for @updateFromStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Update from {store}'**
+  String updateFromStore(String store);
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersion(String version);
 }
 
 class _AppLocalizationsDelegate
