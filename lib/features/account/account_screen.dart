@@ -316,24 +316,34 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
 
   Future<void> _delete() async {
     if (_busy || !(_form.currentState?.validate() ?? false)) return;
+    FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _error = null;
     });
-    // Taken now: signing out replaces this screen before the confirmation is shown.
+    // Taken now: signing out replaces this screen (and dismisses this sheet) before the confirmation is shown.
     final messenger = ScaffoldMessenger.maybeOf(context);
     final done = context.l10n.accountDeleted;
     try {
       await ref.read(accountRepositoryProvider).deleteAccount(_password.text, confirmActive: _active != null);
-      if (mounted) Navigator.pop(context);
-      if (messenger != null) showToastOn(messenger, done, tone: Tone.success);
+      // Signing out replaces this screen and dismisses this sheet; only the confirmation is left to show.
+      if (messenger != null && messenger.mounted) {
+        showToastOn(messenger, done, tone: Tone.success);
+      }
     } on ApiException catch (error) {
       if (!mounted) return;
-      setState(() => error.code == 'active_membership' ? _active = error : _error = error);
+      setState(() {
+        // In an active circle: show what happens, the next tap deletes anyway.
+        error.code == 'active_membership' ? _active = error : _error = error;
+        _busy = false;
+      });
     } catch (error) {
-      if (mounted) setState(() => _error = error);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _error = error;
+          _busy = false;
+        });
+      }
     }
   }
 
@@ -382,7 +392,7 @@ class _DeleteSheetState extends ConsumerState<_DeleteSheet> {
             onPressed: _delete,
           ),
           const SizedBox(height: Space.xs),
-          AppButton.text(label: t.cancel, onPressed: () => Navigator.pop(context)),
+          AppButton.text(label: t.cancel, onPressed: _busy ? null : () => Navigator.pop(context)),
         ],
       ),
     );
