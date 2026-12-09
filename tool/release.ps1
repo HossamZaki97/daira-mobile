@@ -15,6 +15,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Fix the analyzer issues first.' }
 flutter test
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 flutter build appbundle --release --dart-define-from-file=config/prod.json --split-debug-info=build/symbols
+if ($LASTEXITCODE -ne 0) { throw 'The build failed (see above): nothing to upload. Gradle needs Java 21 (docs/RELEASE-1.4.md, section 2).' }
 Write-Host ''
 Write-Host 'Upload: build\app\outputs\bundle\release\app-release.aab'
 Write-Host 'Keep build\symbols (crash symbols) for this version.'
