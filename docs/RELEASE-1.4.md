@@ -4,10 +4,10 @@
 
 قائمة الخطوات بالترتيب. علّم ☑ قدام كل خطوة بتخلص.
 
-| القسم | الحالة |
+| القسم | الحالة (10 ديسمبر 2026) |
 |---|---|
-| أ. السيرفر والباك اند | ☐ |
-| ب. أندرويد | ☐ |
+| أ. السيرفر والباك اند | الكود `v1.4.8` على GitHub ☑ · تحديث السيرفر والصفحات ☐ |
+| ب. أندرويد | اتبنت ☑ · الرموز على Crashlytics و GitHub ☑ · Data safety ☑ · اتبعتت للمراجعة ☑ · مستنيين جوجل ⏳ |
 | ج. iOS | ☐ |
 | د. بعد ما النسخة تظهر في المتجر | ☐ |
 
@@ -70,14 +70,14 @@ git checkout release/1.4
    .\tool\release.ps1
    ```
 2. ☑ لو البناء نجح، آخر سطر بيبقى: `✓ Built build\app\outputs\bundle\release\app-release.aab`.
-3. ☐ **رموز الأعطال (symbols):** دي اللي بتخلّي تقارير أعطال كود Dart في Crashlytics تتقري بأسماء الملفات والسطور. كل بناء ليه رموز خاصة بيه، ولو ضاعت مفيش طريقة نرجّعها. `release.ps1` بيعمل `build\symbols-<النسخة>.zip`، وبيطبع الأمرين دول:
+3. ☑ **رموز الأعطال (symbols):** دي اللي بتخلّي تقارير أعطال كود Dart في Crashlytics تتقري بأسماء الملفات والسطور. كل بناء ليه رموز خاصة بيه، ولو ضاعت مفيش طريقة نرجّعها. `release.ps1` بيعمل `build\symbols-<النسخة>.zip`، وبيطبع الأمرين دول:
    - **Crashlytics** (أهم حاجة، وبعدها التقارير بتتترجم لوحدها). محتاج تسطّب الأداة مرة واحدة: `npm install -g firebase-tools` ثم `firebase login`. وبعدين:
      `firebase crashlytics:symbols:upload --app=1:673488642641:android:c34ae845c078856784ce70 build\symbols`
    - **نسخة احتياطية:** على github.com افتح daira-mobile، ثم **Releases**، ثم **Draft a new release**، واختار tag **v1.4.0**، واسحب `build\symbols-1.4.0+9.zip`، ثم **Publish**.
    - **ما تبنيش نسخة جديدة قبل الخطوتين دول**، لأن البناء الجديد بيكتب رموز جديدة فوق القديمة.
 
 ### ب4. Google Play Console: Data safety (قبل الرفع)
-1. ☐ افتح play.google.com/console، واختار تطبيق **Daira**.
+1. ☑ افتح play.google.com/console، واختار تطبيق **Daira**.
 2. ☐ في القائمة اللي على الشمال، انزل لآخرها لحد **Policy and programs** (أو «Monitor and improve» ثم «Policy and programs»)، وبعدين **App content**.
    أسهل طريقة: اكتب **Data safety** في مربع البحث اللي فوق في Play Console.
 3. ☐ في كارت **Data safety**، دوس **Manage** (أو «Start» / «Update»).
@@ -99,7 +99,9 @@ git checkout release/1.4
 
    **Purchase history ما يتعلّمش دلوقتي**، لأن الاشتراكات مقفولة ومفيش أي بيانات شراء بتتجمع. بيتضاف قبل تفعيل دايرة برو (القسم هـ).
 
-6. ☐ **Next** لحد الآخر، وبعدين **Save**، وبعدين **Submit** (أو «Send for review»).
+6. ☑ **Next** لحد الآخر، وبعدين **Save**، وبعدين **Submit** (أو «Send for review»).
+7. في صفحة **Data collection and security**: البيانات مشفّرة أثناء النقل = **Yes**، وطريقة إنشاء الحساب = **Username, password, and other authentication** (رقم الموبايل وكلمة المرور وتأكيد واتساب)، ورابط حذف الحساب = `https://daira.rs-sa.com/daira/delete-account`.
+8. لكل نوع بيانات: **Shared = No**، و **Ephemeral = No** (البيانات بتتحفظ)، وتقارير الأعطال **Required**، والصور وبيانات الاستلام **Users can choose**.
 
 ### ب5. Google Play Console: رفع النسخة
 1. ☐ القائمة اللي على الشمال، ثم **Test and release** (أو «Release»)، ثم **Production**.
@@ -108,7 +110,7 @@ git checkout release/1.4
    `D:\flutter-apps\daira_odoo\build\app\outputs\bundle\release\app-release.aab`
 4. ☐ **Release name** بيطلع لوحده `9 (1.4.0)`.
 5. ☐ في **Release notes**، الصق نص Google Play من القسم و.
-6. ☐ **Next**، وبعدين **Save**، وبعدين **Start rollout to Production**.
+6. ☑ **Next**، وبعدين **Save**، وبعدين **Start rollout to Production**. لو ظهرت رسالة «Do you want to restart your review?»، دوس **Restart review**، عشان النسخة و Data safety يتراجعوا مع بعض.
 7. ☐ استنى موافقة جوجل (من ساعات ليوم)، وبعدين كمّل القسم د.
 
 ---
