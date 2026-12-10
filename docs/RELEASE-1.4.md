@@ -1,50 +1,140 @@
-# Daira 1.4 — release notes for the team
+<div dir="rtl">
 
-> **ملخص بالعربي:** خطوات تخص نسخة 1.4: إعداد Crashlytics على iOS (فايد)، اللي يتكتب في Data safety و App Privacy، وسطور صفحة الخصوصية اللي تتضاف من Odoo. الخطة الكاملة في `docs/PLAN-1.4.md` في ريبو الباك اند.
+# إصدار دايرة 1.4.0 (9)
 
-## 1. Checks on the development machine (Hossam)
+قائمة الخطوات بالترتيب. علّم ☑ قدام كل خطوة بتخلص.
 
+| القسم | الحالة (10 ديسمبر 2026) |
+|---|---|
+| أ. السيرفر والباك اند | الكود `v1.4.8` على GitHub ☑ · تحديث السيرفر والصفحات ☐ |
+| ب. أندرويد | اتبنت ☑ · الرموز على Crashlytics و GitHub ☑ · Data safety ☑ · اتبعتت للمراجعة ☑ · مستنيين جوجل ⏳ |
+| ج. iOS | ☐ |
+| د. بعد ما النسخة تظهر في المتجر | ☐ |
+
+ملفات مرتبطة: `docs/REMOTE-CONFIG.md` (عنوان بديل ورسالة عطل)، و `docs/STORE-SUBSCRIPTIONS.md` (منتجات دايرة برو)، و `docs/PLAN-1.4.md` و `docs/HANDOFF.md` في ريبو الباك اند.
+
+---
+
+## أ. السيرفر والباك اند (قبل أي نسخة)
+
+**1. ☑ رفع الكود على GitHub** (اتعمل: `v1.4.8`). للنسخ الجاية:
 ```powershell
-cd D:\flutter-apps\daira_odoo
+cd D:\odoo19\custom\mine\daira-backend
+git checkout main
+git pull origin main
+git merge --no-ff release/1.4 -m "Daira 1.4.x (backend)"
+git tag v1.4.x
+git push origin main release/1.4 v1.4.x
 git checkout release/1.4
-flutter pub get
-flutter gen-l10n
-flutter analyze
-flutter test
 ```
 
-Try on a phone and on a tablet emulator (Android Studio → Device Manager → Pixel Tablet), portrait and landscape:
-- Account → Delete account while in an active circle: first the explanation (member / organizer), then «Delete anyway».
-- Tablet landscape: the tabs are a side rail; sheets keep the content width.
-- Account → «Rate Daira» appears only when the store link is set in Odoo for that platform.
-- A completed or cancelled circle (organizer): «Repeat this circle» is the first round button; it opens a new draft with the same members (deleted accounts left out).
-- «دايرة برو» stays hidden: with both Odoo switches off (Settings → Daira Pro) nothing changes for anyone.
-- Paywall with the review account: Odoo → Settings → Daira Pro → «Only for the review account» on, «Active circles
-  without Pro» = 1. Sign in as the review account: Account shows a «دايرة برو» card; starting a second circle opens
-  the paywall instead of an error. Until the products exist in the stores the sheet says the store is not available
-  (that is expected); buying is tested in Phase 3 with sandbox testers. Switch it off again afterwards.
+**2. ☐ تحديث السيرفر:** pull، وبعدين `-u daira_backend`، وإعادة تشغيل.
 
-The app needs the backend from `release/1.4` (local Odoo) for deletion confirmation, repeat and the new fields.
+**3. ☐ صفحات الشروط والخصوصية وحذف الحساب:**
+1. Odoo، ثم **Daira**، ثم **Configuration**، ثم **Content Pages**.
+2. افتح **شروط الاستخدام**، ودوس **«تحديث من هذا الإصدار»**، وأكّد.
+3. اعمل نفس الحكاية في **سياسة الخصوصية**، وبعدين **حذف حسابك في دايرة**.
+4. المفروض كل صفحة يبقى عليها «مطابق لهذا الإصدار». ولو احتجت ترجع، زرار **«تراجع»** بيرجّع النص القديم.
+5. افتح الصفحتين دول من المتصفح واتأكد منهم:
+   `https://daira.rs-sa.com/daira/privacy?lang=ar`
+   `https://daira.rs-sa.com/daira/terms?lang=en`
 
-**Build tools (6 Dec):** the project builds with Flutter 3.50: Android Gradle Plugin 9.3.1, Gradle 9.5.0, Kotlin
-Gradle Plugin 2.4.20, google-services 4.4.4 (`android/settings.gradle.kts`, `gradle-wrapper.properties`). Keep
-`android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` until Flutter and the plugins move to
-the new DSL. Older Flutter (3.47) also accepts these versions. iOS builds are not affected.
+**4. ☐ دايرة برو مقفولة:** Odoo، ثم **Settings**، ثم **Daira Pro**. لازم «Daira Pro subscriptions» و«Only for the review account» الاتنين يبقوا مقفولين.
 
-**Material and Cupertino as packages (6 Dec):** the app imports `package:material_ui/material_ui.dart` (and
-`cupertino_ui`) instead of `package:flutter/material.dart`, as Flutter 3.50 asks. Localizations come from
-`appLocalizationsDelegates` in `lib/l10n/messages.dart`; `lib/l10n/generated/` is left out of `flutter analyze`.
-New screens and tests import `material_ui`. Whoever builds 1.4 (Fayed for iOS) needs Flutter 3.47 or newer.
+**5. ☐ Firebase:** Firebase Console، ثم مشروع **Daira**، ثم **DevOps & Engagement**، ثم **Remote Config**. لازم `outage_active` = **false**، و `api_base_url` = **(in-app default)**.
 
-## 2. Crash reports on iOS (Fayed)
+---
 
-1. `git pull`, then in `ios/`: `pod install`.
-2. Xcode → Runner target → Build Settings → *Debug Information Format* (Release) = **DWARF with dSYM File**.
-3. Build Phases → **+** → *New Run Script Phase*, placed last, with:
+## ب. أندرويد
+
+### ب1. تجهيز الجهاز (مرة واحدة)
+- ☑ **Java 21 لازم تبقى مظبوطة**، وإلا بناء الـ release بيفشل بخطأ `List.removeLast()`:
+  ```powershell
+  flutter config --jdk-dir "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+  cd D:\flutter-apps\daira_odoo\android
+  .\gradlew --stop
+  cd ..
+  flutter doctor -v
+  ```
+  في ناتج `flutter doctor -v`، تحت Android toolchain، لازم `Java version` يبقى **21**.
+
+### ب2. الكود
+- ☑ التطبيق على main عليه tag **`v1.4.0`**، ورقمه **1.4.0+9** في `pubspec.yaml`.
+
+### ب3. بناء الملف
+1. ☑ ابني:
+   ```powershell
+   cd D:\flutter-apps\daira_odoo
+   git checkout main
+   flutter pub get
+   .\tool\release.ps1
+   ```
+2. ☑ لو البناء نجح، آخر سطر بيبقى: `✓ Built build\app\outputs\bundle\release\app-release.aab`.
+3. ☑ **رموز الأعطال (symbols):** دي اللي بتخلّي تقارير أعطال كود Dart في Crashlytics تتقري بأسماء الملفات والسطور. كل بناء ليه رموز خاصة بيه، ولو ضاعت مفيش طريقة نرجّعها. `release.ps1` بيعمل `build\symbols-<النسخة>.zip`، وبيطبع الأمرين دول:
+   - **Crashlytics** (أهم حاجة، وبعدها التقارير بتتترجم لوحدها). محتاج تسطّب الأداة مرة واحدة: `npm install -g firebase-tools` ثم `firebase login`. وبعدين:
+     `firebase crashlytics:symbols:upload --app=1:673488642641:android:c34ae845c078856784ce70 build\symbols`
+   - **نسخة احتياطية:** على github.com افتح daira-mobile، ثم **Releases**، ثم **Draft a new release**، واختار tag **v1.4.0**، واسحب `build\symbols-1.4.0+9.zip`، ثم **Publish**.
+   - **ما تبنيش نسخة جديدة قبل الخطوتين دول**، لأن البناء الجديد بيكتب رموز جديدة فوق القديمة.
+
+### ب4. Google Play Console: Data safety (قبل الرفع)
+1. ☑ افتح play.google.com/console، واختار تطبيق **Daira**.
+2. ☐ في القائمة اللي على الشمال، انزل لآخرها لحد **Policy and programs** (أو «Monitor and improve» ثم «Policy and programs»)، وبعدين **App content**.
+   أسهل طريقة: اكتب **Data safety** في مربع البحث اللي فوق في Play Console.
+3. ☐ في كارت **Data safety**، دوس **Manage** (أو «Start» / «Update»).
+4. ☐ كمّل الأسئلة لحد صفحة **Data types**، وعلّم دول جنب اللي متعلّم أصلاً:
+
+| القسم | النوع |
+|---|---|
+| App info and performance | **Crash logs**، **Diagnostics** |
+| Photos and videos | **Photos** |
+| Financial info | **Other financial info** (بيانات الاستلام) |
+
+5. ☐ لكل نوع جديد، جاوب كده:
+
+| النوع | Collected | Shared | Required / Optional | الغرض |
+|---|---|---|---|---|
+| Crash logs، Diagnostics | Yes | **No** | Required | App functionality، Analytics |
+| Photos | Yes | **No** | Optional | App functionality |
+| Other financial info | Yes | **No** | Optional | App functionality |
+
+   **Purchase history ما يتعلّمش دلوقتي**، لأن الاشتراكات مقفولة ومفيش أي بيانات شراء بتتجمع. بيتضاف قبل تفعيل دايرة برو (القسم هـ).
+
+6. ☑ **Next** لحد الآخر، وبعدين **Save**، وبعدين **Submit** (أو «Send for review»).
+7. في صفحة **Data collection and security**: البيانات مشفّرة أثناء النقل = **Yes**، وطريقة إنشاء الحساب = **Username, password, and other authentication** (رقم الموبايل وكلمة المرور وتأكيد واتساب)، ورابط حذف الحساب = `https://daira.rs-sa.com/daira/delete-account`.
+8. لكل نوع بيانات: **Shared = No**، و **Ephemeral = No** (البيانات بتتحفظ)، وتقارير الأعطال **Required**، والصور وبيانات الاستلام **Users can choose**.
+
+### ب5. Google Play Console: رفع النسخة
+1. ☐ القائمة اللي على الشمال، ثم **Test and release** (أو «Release»)، ثم **Production**.
+2. ☐ **Create new release**.
+3. ☐ في **App bundles**، ارفع:
+   `D:\flutter-apps\daira_odoo\build\app\outputs\bundle\release\app-release.aab`
+4. ☐ **Release name** بيطلع لوحده `9 (1.4.0)`.
+5. ☐ في **Release notes**، الصق نص Google Play من القسم و.
+6. ☑ **Next**، وبعدين **Save**، وبعدين **Start rollout to Production**. لو ظهرت رسالة «Do you want to restart your review?»، دوس **Restart review**، عشان النسخة و Data safety يتراجعوا مع بعض.
+7. ☐ استنى موافقة جوجل (من ساعات ليوم)، وبعدين كمّل القسم د.
+
+---
+
+## ج. iOS
+
+### ج1. الكود والأدوات
+1. ☐ Flutter **3.47 أو أحدث** (`flutter --version`).
+2. ☐ نزّل آخر كود:
+   ```sh
+   git checkout main
+   git pull origin main
+   flutter pub get
+   cd ios && pod install && cd ..
+   ```
+3. ☐ **ما تغيّرش رقم النسخة.** لازم يفضل **1.4.0 (9)** زي ما هو في `pubspec.yaml`، لأن السيرفر بيعتمد على رقم 9 في التحديث ودايرة برو. افتح `ios/Runner.xcworkspace`، ومن General اتأكد إن Version = 1.4.0 و Build = 9.
+
+### ج2. Xcode (مرة واحدة للنسخة دي)
+1. ☐ **Crashlytics، ملفات dSYM:** Runner target، ثم **Build Settings**، ثم ابحث عن *Debug Information Format*، وخلّي Release = **DWARF with dSYM File**.
+2. ☐ **Crashlytics، رفع الـ dSYM:** Runner target، ثم **Build Phases**، ثم **+**، ثم **New Run Script Phase**، واسحبها لآخر القائمة. اكتب فيها:
    ```sh
    "${PODS_ROOT}/FirebaseCrashlytics/run"
    ```
-   Input Files:
+   وفي **Input Files** ضيف الخمسة دول:
    ```
    ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}
    ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}
@@ -52,42 +142,75 @@ New screens and tests import `material_ui`. Whoever builds 1.4 (Fayed for iOS) n
    $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
    $(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)
    ```
-4. Archive as usual. The first crash from a TestFlight build should appear in Firebase → Crashlytics within minutes.
+3. ☐ **In-App Purchase:** Runner target، ثم **Signing & Capabilities**، ثم **+ Capability**، ثم **In-App Purchase**. ده لازم حتى والاشتراكات مقفولة.
+4. ☐ **Remote Config:** مش محتاج غير `pod install` اللي اتعمل في ج1.
 
-Android needs nothing extra (Gradle plugin is in the project). `tool/release.ps1` builds with
-`--split-debug-info=build/symbols`: keep that folder per version; uploading it with the Firebase CLI
-(`firebase crashlytics:symbols:upload --app=<android app id> build/symbols`) makes Dart stack traces readable.
+### ج3. البناء والتجربة
+1. ☐ **Product**، ثم **Archive**، وبعدين **Distribute App**، ثم **App Store Connect**، ثم **Upload**.
+2. ☐ جرّبه من **TestFlight**: الدخول برقم الموبايل، وفتح جمعية، وتسجيل دفعة بصورة، وحذف حساب تجريبي.
 
-## 2b. Subscriptions on iOS (Fayed, same build)
+### ج4. App Store Connect
+1. ☐ **Apps**، ثم **Daira**، ثم **+** جنب iOS App، ثم اعمل نسخة **1.4.0**.
+2. ☐ في **Build** اختار **1.4.0 (9)**.
+3. ☐ في **What's New in This Version**: النص العربي في Arabic، والإنجليزي في English، من القسم و.
+4. ☐ **Support URL:** `https://daira.rs-sa.com/daira/help`. القديم كان بيفتح صفحة الخصوصية.
+5. ☐ **App Privacy** (من القائمة اللي على الشمال)، ثم **Edit**، وضيف دول. وكلهم **Not used for tracking**:
 
-`in_app_purchase` is new. After `pod install`: Xcode → Runner target → *Signing & Capabilities* → **+ Capability** →
-**In-App Purchase**. Nothing else changes; the paywall stays hidden until Odoo switches it on.
-`firebase_remote_config` is new too (server address / outage message from Firebase, `docs/REMOTE-CONFIG.md`):
-it only needs `pod install`.
+| الفئة | النوع | مربوط بالمستخدم؟ | الغرض |
+|---|---|---|---|
+| Diagnostics | Crash Data | **No** | App Functionality |
+| User Content | Photos or Videos | Yes | App Functionality |
+| Financial Info | Other Financial Info | Yes | App Functionality |
 
-## 3. Store disclosures (before publishing 1.4)
+   **Purchases ← Purchase History ما يتضافش دلوقتي.** بيتضاف مع أول تقديم للاشتراكات (القسم هـ).
 
-| What 1.4 adds | Google Play → Data safety | App Store Connect → App Privacy |
-| --- | --- | --- |
-| Crash reports (Crashlytics) | *App info and performance*: **Crash logs**, **Diagnostics**: collected, not shared, required; purpose *App functionality*, *Analytics* | *Diagnostics → Crash Data*: not linked to the user, not used for tracking |
-| Payment proof photos | *Photos and videos → Photos*: collected, not shared, optional; *App functionality* | *User Content → Photos or Videos*: linked to the user, not tracking |
-| Payout details | *Financial info → Other financial info*: collected, optional; *App functionality* | *Financial Info → Other Financial Info*: linked, not tracking |
-| Subscriptions (in the build, off until Phase 3) | *Financial info → Purchase history*; *App functionality* | *Purchases → Purchase History*: linked, not tracking |
+   وبعدين **Publish**.
+6. ☐ **App Review Information:** بيانات دخول حساب المراجعة (برقم الموبايل) تفضل زي ما هي. ما تتكتبش في أي ملف.
+7. ☐ **Add for Review**، وبعدين **Submit**.
+8. ☐ بعد الموافقة كمّل القسم د.
 
-## 4. Terms, privacy and account deletion pages
+---
 
-The texts ship with the backend (`daira_backend/data/pages/*.txt`, Arabic and English). After the server upgrade:
-Odoo → Daira → Configuration → Content Pages → open **Terms of use**, **Privacy policy** and **Delete your Daira
-account** in turn → **Update from this release** (both languages at once; **Undo** brings the previous text back).
-Each page then shows «Same as this release». Check https://daira.rs-sa.com/daira/privacy?lang=ar and `?lang=en`.
+## د. بعد ما النسخة تظهر في المتجر (لكل منصة لوحدها)
 
-## 5. What's new (store listings, 1.4)
+1. ☐ **اتأكد إن النسخة ظاهرة** في Google Play أو App Store، وإن زرار Update ظاهر لموبايل عليه نسخة قديمة.
+2. ☐ Odoo، ثم **Daira**، ثم **Configuration**، ثم **App Releases**، ثم **New**:
+   - **Platform:** Android أو iOS.
+   - **Version:** `1.4.0`، و«الجديد» بيتملى لوحده بالعربي والإنجليزي.
+   - **Build:** `9`.
+   - **الإصدارات الأقدم:** **«إلزامي من تاريخ»**، وحط تاريخ بعد **7 أيام**.
+   - **Save**.
+3. ☐ افتح التطبيق بنسخة قديمة: المفروض تظهر ورقة التحديث، ومعاها تاريخ الإلزام.
+4. ☐ بعد التاريخ: تقدر تخليها **«إلزامي الآن»**، أو تسيبها زي ما هي، لأن بعد التاريخ هي إجبارية أصلاً.
 
-Subscriptions are off at launch, so Daira Pro is not mentioned yet.
+**مهم:** ما تضيفش النسخة في App Releases قبل ما تبقى ظاهرة في المتجر، عشان زرار التحديث ما يفتحش صفحة لسه مفيهاش النسخة الجديدة.
 
-Arabic:
+---
 
+## هـ. تفعيل دايرة برو (بعدين، لما المتجرين يجهزوا)
+
+1. ☐ المنتجات `daira_pro_monthly` و `daira_pro_yearly` تتعمل في المتجرين (`docs/STORE-SUBSCRIPTIONS.md`).
+2. ☐ Odoo، ثم **Settings**، ثم **Daira Pro**:
+   - أرقام المنتجات.
+   - **Free trial (days)**: نفس أيام التجربة المجانية للخطة السنوية في المتجرين.
+   - بيانات التحقق: حساب خدمة Google Play، ومفتاح In-App Purchase من App Store.
+3. ☐ **حدّث الإفصاحات قبل التفعيل:**
+   - Google Play ← Data safety: ضيف **Financial info ← Purchase history** (Collected، Not shared، Optional، App functionality).
+   - App Store Connect ← App Privacy: ضيف **Purchases ← Purchase History** (مربوط بالمستخدم، مش للتتبع، App Functionality).
+4. ☐ شغّل **Only for the review account**، وجرّب الشراء والاسترجاع والإلغاء بحسابات الـ sandbox على حساب المراجعة.
+5. ☐ Apple: أول اشتراك بيتقدّم للمراجعة مع نسخة من التطبيق.
+6. ☐ بعد الموافقة: شغّل **Daira Pro subscriptions**.
+   - النسخ الأقدم من build 9 مفيش عليها حد مجاني أبدًا.
+
+---
+
+## و. نص «الجديد» للمتاجر
+
+دايرة برو مش مذكورة، لأنها مقفولة وقت النشر.
+
+**Google Play** (الصقه زي ما هو):
 ```
+<ar>
 • إثبات الدفع: أرفق صورة التحويل مع الدفعة ليراها المنظم.
 • بيانات الاستلام: أضف عنوان InstaPay أو رقم المحفظة أو IBAN ليظهر في دورك مع زر «نسخ».
 • كرّر الجمعية: جمعية جديدة بنفس الأعضاء والمبلغ والمواعيد بضغطة واحدة.
@@ -95,11 +218,8 @@ Arabic:
 • شاشات أوضح على الآيباد والتابلت.
 • حذف الحساب متاح دائمًا، حتى أثناء جمعية نشطة.
 • تحسينات في الثبات والأداء.
-```
-
-English:
-
-```
+</ar>
+<en-US>
 • Payment proof: attach a photo of the transfer so the organizer can see it.
 • Payout details: add your InstaPay address, wallet number or IBAN; it shows in your round with a Copy button.
 • Repeat a circle: same members, amount and schedule in one tap.
@@ -107,13 +227,25 @@ English:
 • Clearer layout on iPad and tablets.
 • You can always delete your account, even during an active circle.
 • Stability and performance improvements.
+</en-US>
 ```
 
-## 6. Daira Pro switch-on (Phase 3, after the store products exist)
+**App Store:** نفس النصوص من غير `<ar>` و `<en-US>`. العربي في لغة Arabic، والإنجليزي في English.
 
-1. Odoo → Settings → Daira Pro: product ids, «Free trial (days)» equal to the yearly trial in both stores, purchase
-   checks (Play service account, App Store In-App Purchase key).
-2. «Only for the review account» on; buy, restore and cancel with sandbox testers (Google Play license testers,
-   App Store sandbox accounts) on the review account.
-3. Apple: the first subscriptions are submitted with an app version; App Review uses the review account.
-4. After approval: «Daira Pro subscriptions» on (the review-only switch hides itself).
+---
+
+## ز. الجديد في 1.4 (للمرجع)
+
+- **إثبات الدفع:** صورة التحويل مع الدفعة، ويشوفها العضو والمنظم بس.
+- **بيانات الاستلام:** InstaPay أو محفظة أو IBAN، مع زرار «نسخ».
+- **كرّر الجمعية** بضغطة واحدة.
+- **أي عملة**، مع بحث سريع.
+- **حذف الحساب متاح دايمًا**، حتى أثناء جمعية نشطة.
+- **التحديث:** ورقة اختيارية مرة واحدة لكل نسخة، وشاشة إجبارية بشكل دايرة.
+- **حماية من بره السيرفر:** عنوان بديل ورسالة عطل من Firebase.
+- **دايرة برو:** موجودة ومقفولة.
+- **تقارير الأعطال** بـ Crashlytics.
+- إصلاح حذف الحساب من 1.3.1.
+- الأيباد والتابلت: التبويبات على الجنب في الوضع العرضي.
+
+</div>
